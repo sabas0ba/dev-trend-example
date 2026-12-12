@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dev-trend sabas0ba/* 2026-10-19 .. 2026-12-12</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #fcfcfb; --page: #f9f9f7; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --merged: #2a78d6; --open: #1baf7a; --closed: #eb6834; --branch: #898781; --local: #898781;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #4a3aa7; --s8: #e34948;
+  --other: #c3c2b7; --target: #fff3c4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #1a1a19; --page: #0d0d0d; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --merged: #3987e5; --open: #199e70; --closed: #d95926; --branch: #898781; --local: #898781;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+    --other: #383835; --target: #3a3200;
+  }
+}
+html { background: var(--page); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0 auto; max-width: 1040px; padding: 16px 20px 48px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 28px 0 8px; }
+h3 { font-size: 14px; margin: 0 0 6px; }
+.muted { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0; color: var(--ink-2); font-size: 12px; }
+.key i { display: inline-block; width: 14px; height: 8px; margin-right: 6px; border-radius: 0 3px 3px 0; vertical-align: middle; background: var(--muted); }
+.key.merged i { background: var(--merged); } .key.open i { background: var(--open); } .key.closed i { background: var(--closed); }
+.key.branch i { background: var(--branch); } .key.local i { background: transparent; border: 1.5px dashed var(--local); box-sizing: border-box; }
+.key i.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-2); }
+.key i.dot.unpushed { background: var(--surface); border: 2px solid var(--ink-2); box-sizing: border-box; }
+.key i.sw { border-radius: 2px; } .sw.s1{background:var(--s1)} .sw.s2{background:var(--s2)} .sw.s3{background:var(--s3)} .sw.s4{background:var(--s4)}
+.sw.s5{background:var(--s5)} .sw.s6{background:var(--s6)} .sw.s7{background:var(--s7)} .sw.s8{background:var(--s8)} .sw.other{background:var(--other)}
+figure { margin: 12px 0; padding: 8px 0 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+figcaption { padding: 0 12px 4px; font-weight: 600; }
+svg { display: block; width: 100%; height: auto; font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.lane .lane-bg { fill: transparent; }
+.lane:hover .lane-bg, .lane:focus .lane-bg { fill: var(--grid); }
+.lane { outline: none; }
+.branch { fill: var(--ink); } .ref { fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.marker { fill: var(--ink-2); font-weight: 700; } .headline { fill: var(--ink-2); }
+.lane .bar { fill: var(--branch); }
+.lane.merged .bar { fill: var(--merged); } .lane.open .bar { fill: var(--open); } .lane.closed .bar { fill: var(--closed); }
+.lane.local .bar { fill: none; stroke: var(--local); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.idle { stroke: var(--axis); stroke-width: 1; stroke-dasharray: 2 4; }
+.commit { fill: var(--ink-2); stroke: var(--surface); stroke-width: 1.5; }
+.commit.unpushed { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; }
+.weekly .seg.s1{fill:var(--s1)} .weekly .seg.s2{fill:var(--s2)} .weekly .seg.s3{fill:var(--s3)} .weekly .seg.s4{fill:var(--s4)}
+.weekly .seg.s5{fill:var(--s5)} .weekly .seg.s6{fill:var(--s6)} .weekly .seg.s7{fill:var(--s7)} .weekly .seg.s8{fill:var(--s8)} .weekly .seg.other{fill:var(--other)}
+.weekly .seg:hover { opacity: 0.8; }
+.value { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.state { white-space: nowrap; } .state::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; background: var(--branch); }
+.state.merged::before { background: var(--merged); } .state.open::before { background: var(--open); } .state.closed::before { background: var(--closed); }
+.state.local::before { background: transparent; border: 1.5px dashed var(--local); box-sizing: border-box; }
+.item { margin: 12px 0; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.item:target { background: var(--target); }
+.item dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0; font-size: 13px; }
+.item dt { color: var(--muted); } .item dd { margin: 0; }
+.summary { margin: 6px 0; } .summary b { color: var(--ink-2); margin-right: 6px; }
+details summary { cursor: pointer; color: var(--ink-2); font-size: 13px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+ul { margin: 6px 0; padding-left: 20px; }
+a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+<h1>dev-trend <span class="muted">sabas0ba/*</span></h1>
+<p class="muted">2026-10-19 .. 2026-12-12 · generated 2026-12-12 15:21 UTC</p>
+<p class="legend"><span class="key merged"><i></i>M merged</span><span class="key open"><i></i>&gt; open</span><span class="key closed"><i></i>X closed</span><span class="key branch"><i></i>. branch (no PR)</span><span class="key local"><i></i>L local only</span><span class="key"><i class="dot"></i>commit</span><span class="key"><i class="dot unpushed"></i>unpushed</span></p>
+</header>
+<h2>branches and pull requests</h2>
+<figure><figcaption>deco</figcaption><svg class="lanes" viewBox="0 0 960 284" role="img" aria-label="deco のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="284"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="284"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="284"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="284"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="284"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="284"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="284"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="284"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__deco__pr-118" class="lane open">
+<title>dependabot/cargo/graphics-1472c9d87f #118 open 08-26 .. 10-28 1 commit +27 -17</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">dependabot/cargo/graphic…</text>
+<text class="ref" x="242" y="42" text-anchor="end">#118</text>
+<path class="bar" d="M250,32H372.2Q376.2,32 376.2,36V40Q376.2,44 372.2,44H250Z"/>
+<circle class="commit" cx="369.9" cy="38" r="4"/>
+<text class="marker" x="382.2" y="42">&gt;</text>
+</a>
+<a href="#item-sabas0ba__deco__pr-140" class="lane open">
+<title>dependabot/cargo/thiserror-2.0.21 #140 open 09-30 .. 10-22 1 commit +22 -22</title>
+<rect class="lane-bg" x="0" y="52" width="960" height="28"/>
+<text class="branch" x="8" y="70">dependabot/cargo/thiserr…</text>
+<text class="ref" x="242" y="70" text-anchor="end">#140</text>
+<path class="bar" d="M250,60H296.5Q300.5,60 300.5,64V68Q300.5,72 296.5,72H250Z"/>
+<circle class="commit" cx="294.2" cy="66" r="4"/>
+<text class="marker" x="306.5" y="70">&gt;</text>
+</a>
+<a href="#item-sabas0ba__deco__pr-156" class="lane merged">
+<title>claude/deco-opus-readability-htotz8 #156 merged 10-16 .. 10-22 3 commits +15629 -52</title>
+<rect class="lane-bg" x="0" y="80" width="960" height="28"/>
+<text class="branch" x="8" y="98">claude/deco-opus-readabi…</text>
+<text class="ref" x="242" y="98" text-anchor="end">#156</text>
+<path class="bar" d="M250,88H296.5Q300.5,88 300.5,92V96Q300.5,100 296.5,100H250Z"/>
+<circle class="commit" cx="268.9" cy="94" r="4"/>
+<text class="marker" x="306.5" y="98">M</text>
+</a>
+<a href="#item-sabas0ba__deco__pr-157" class="lane merged">
+<title>claude/deco-opus-readability-htotz8 #157 merged 10-26 .. 10-28 5 commits +2147 -384</title>
+<rect class="lane-bg" x="0" y="108" width="960" height="28"/>
+<text class="branch" x="8" y="126">claude/deco-opus-readabi…</text>
+<text class="ref" x="242" y="126" text-anchor="end">#157</text>
+<path class="bar" d="M338.3,116H372.2Q376.2,116 376.2,120V124Q376.2,128 372.2,128H338.3Z"/>
+<circle class="commit" cx="344.6" cy="122" r="4"/>
+<circle class="commit" cx="344.6" cy="122" r="4"/>
+<circle class="commit" cx="344.6" cy="122" r="4"/>
+<circle class="commit" cx="344.6" cy="122" r="4"/>
+<circle class="commit" cx="344.6" cy="122" r="4"/>
+<text class="marker" x="382.2" y="126">M</text>
+</a>
+<a href="#item-sabas0ba__deco__pr-158" class="lane open">
+<title>claude/deco-opus-readability-htotz8 #158 open 10-30 .. 12-12 13 commits +5300 -1855</title>
+<rect class="lane-bg" x="0" y="136" width="960" height="28"/>
+<text class="branch" x="8" y="154">claude/deco-opus-readabi…</text>
+<text class="ref" x="242" y="154" text-anchor="end">#158</text>
+<path class="bar" d="M388.8,144H940Q944,144 944,148V152Q944,156 940,156H388.8Z"/>
+<circle class="commit" cx="395.1" cy="150" r="4"/>
+<circle class="commit" cx="407.7" cy="150" r="4"/>
+<circle class="commit" cx="420.3" cy="150" r="4"/>
+<circle class="commit" cx="786.3" cy="150" r="4"/>
+<circle class="commit" cx="786.3" cy="150" r="4"/>
+<circle class="commit" cx="798.9" cy="150" r="4"/>
+<circle class="commit" cx="912.5" cy="150" r="4"/>
+<circle class="commit" cx="912.5" cy="150" r="4"/>
+<circle class="commit" cx="937.7" cy="150" r="4"/>
+<circle class="commit" cx="937.7" cy="150" r="4"/>
+<circle class="commit" cx="937.7" cy="150" r="4"/>
+<circle class="commit" cx="937.7" cy="150" r="4"/>
+<circle class="commit" cx="937.7" cy="150" r="4"/>
+<text class="marker" x="936" y="154">&gt;</text>
+</a>
+<a href="#item-sabas0ba__deco__pr-159" class="lane merged">
+<title>ci/drop-scheduled-run #159 merged 12-11 .. 12-12 2 commits +82 -102</title>
+<rect class="lane-bg" x="0" y="164" width="960" height="28"/>
+<text class="branch" x="8" y="182">ci/drop-scheduled-run</text>
+<text class="ref" x="242" y="182" text-anchor="end">#159</text>
+<path class="bar" d="M918.8,172H940Q944,172 944,176V180Q944,184 940,184H918.8Z"/>
+<circle class="commit" cx="925.1" cy="178" r="4"/>
+<circle class="commit" cx="937.7" cy="178" r="4"/>
+<text class="marker" x="936" y="182">M</text>
+</a>
+<a href="#item-sabas0ba__deco__pr-160" class="lane merged">
+<title>fix/e2e-find-language-server-example #160 merged 12-11 .. 12-12 1 commit +45 -58</title>
+<rect class="lane-bg" x="0" y="192" width="960" height="28"/>
+<text class="branch" x="8" y="210">fix/e2e-find-language-se…</text>
+<text class="ref" x="242" y="210" text-anchor="end">#160</text>
+<path class="bar" d="M918.8,200H940Q944,200 944,204V208Q944,212 940,212H918.8Z"/>
+<circle class="commit" cx="925.1" cy="206" r="4"/>
+<text class="marker" x="936" y="210">M</text>
+</a>
+<a href="#item-sabas0ba__deco__pr-161" class="lane open">
+<title>dependabot/cargo/zip-9.0.5 #161 open 12-12 .. 12-12 1 commit +2 -2</title>
+<rect class="lane-bg" x="0" y="220" width="960" height="28"/>
+<text class="branch" x="8" y="238">dependabot/cargo/zip-9.0…</text>
+<text class="ref" x="242" y="238" text-anchor="end">#161</text>
+<path class="bar" d="M931.4,228H940Q944,228 944,232V236Q944,240 940,240H931.4Z"/>
+<circle class="commit" cx="937.7" cy="234" r="4"/>
+<text class="marker" x="936" y="238">&gt;</text>
+</a>
+<a href="#item-sabas0ba__deco__pr-162" class="lane merged">
+<title>ci/dependabot-checks #162 merged 12-12 .. 12-12 1 commit +34 -8</title>
+<rect class="lane-bg" x="0" y="248" width="960" height="28"/>
+<text class="branch" x="8" y="266">ci/dependabot-checks</text>
+<text class="ref" x="242" y="266" text-anchor="end">#162</text>
+<path class="bar" d="M931.4,256H940Q944,256 944,260V264Q944,268 940,268H931.4Z"/>
+<circle class="commit" cx="937.7" cy="262" r="4"/>
+<text class="marker" x="936" y="266">M</text>
+</a>
+</svg></figure>
+<figure><figcaption>dev-trend</figcaption><svg class="lanes" viewBox="0 0 960 116" role="img" aria-label="dev-trend のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="116"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="116"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="116"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="116"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="116"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="116"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="116"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="116"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__dev-trend__pr-7" class="lane merged">
+<title>ccr-41a4c240-oompxw #7 merged 10-15 .. 10-20 6 commits +489 -146</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">ccr-41a4c240-oompxw</text>
+<text class="ref" x="242" y="42" text-anchor="end">#7</text>
+<path class="bar" d="M250,32H271.2Q275.2,32 275.2,36V40Q275.2,44 271.2,44H250Z"/>
+<text class="marker" x="281.2" y="42">M</text>
+</a>
+<a href="#item-sabas0ba__dev-trend__pr-9" class="lane closed">
+<title>ccr-41a4c240-oompxw #9 closed 10-20 .. 10-22 2 commits +65 -12</title>
+<rect class="lane-bg" x="0" y="52" width="960" height="28"/>
+<text class="branch" x="8" y="70">ccr-41a4c240-oompxw</text>
+<text class="ref" x="242" y="70" text-anchor="end">#9</text>
+<path class="bar" d="M262.6,60H296.5Q300.5,60 300.5,64V68Q300.5,72 296.5,72H262.6Z"/>
+<circle class="commit" cx="268.9" cy="66" r="4"/>
+<circle class="commit" cx="294.2" cy="66" r="4"/>
+<text class="marker" x="306.5" y="70">X</text>
+</a>
+<a href="#item-sabas0ba__dev-trend__pr-8" class="lane merged">
+<title>fix/unrelated-github-histories #8 merged 10-20 .. 10-26 2 commits +367 -21</title>
+<rect class="lane-bg" x="0" y="80" width="960" height="28"/>
+<text class="branch" x="8" y="98">fix/unrelated-github-his…</text>
+<text class="ref" x="242" y="98" text-anchor="end">#8</text>
+<path class="bar" d="M262.6,88H346.9Q350.9,88 350.9,92V96Q350.9,100 346.9,100H262.6Z"/>
+<circle class="commit" cx="268.9" cy="94" r="4"/>
+<circle class="commit" cx="268.9" cy="94" r="4"/>
+<text class="marker" x="356.9" y="98">M</text>
+</a>
+</svg></figure>
+<figure><figcaption>dev-trend-example</figcaption><svg class="lanes" viewBox="0 0 960 60" role="img" aria-label="dev-trend-example のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="60"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="60"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="60"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="60"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="60"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="60"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="60"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="60"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__dev-trend-example__pr-1" class="lane merged">
+<title>ccr-41a4c240-oompxw #1 merged 10-22 .. 10-26 2 commits +172 -6</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">ccr-41a4c240-oompxw</text>
+<text class="ref" x="242" y="42" text-anchor="end">#1</text>
+<path class="bar" d="M287.9,32H346.9Q350.9,32 350.9,36V40Q350.9,44 346.9,44H287.9Z"/>
+<circle class="commit" cx="294.2" cy="38" r="4"/>
+<circle class="commit" cx="344.6" cy="38" r="4"/>
+<text class="marker" x="356.9" y="42">M</text>
+</a>
+</svg></figure>
+<figure><figcaption>dotfiles</figcaption><svg class="lanes" viewBox="0 0 960 116" role="img" aria-label="dotfiles のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="116"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="116"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="116"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="116"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="116"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="116"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="116"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="116"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__dotfiles__pr-48" class="lane merged">
+<title>claude/pr1-continuation-amv60m #48 merged 10-15 .. 10-20 2 commits +27 -1</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">claude/pr1-continuation-…</text>
+<text class="ref" x="242" y="42" text-anchor="end">#48</text>
+<path class="bar" d="M250,32H271.2Q275.2,32 275.2,36V40Q275.2,44 271.2,44H250Z"/>
+<circle class="commit" cx="268.9" cy="38" r="4"/>
+<text class="marker" x="281.2" y="42">M</text>
+</a>
+<a href="#item-sabas0ba__dotfiles__pr-49" class="lane merged">
+<title>claude/pr1-continuation-amv60m #49 merged 10-20 .. 11-29 1 commit +1 -1</title>
+<rect class="lane-bg" x="0" y="52" width="960" height="28"/>
+<text class="branch" x="8" y="70">claude/pr1-continuation-…</text>
+<text class="ref" x="242" y="70" text-anchor="end">#49</text>
+<path class="bar" d="M262.6,60H776Q780,60 780,64V68Q780,72 776,72H262.6Z"/>
+<circle class="commit" cx="268.9" cy="66" r="4"/>
+<text class="marker" x="786" y="70">M</text>
+</a>
+<a href="#item-sabas0ba__dotfiles__pr-50" class="lane merged">
+<title>feat/antigravity-support #50 merged 10-24 .. 11-21 3 commits +199 -54</title>
+<rect class="lane-bg" x="0" y="80" width="960" height="28"/>
+<text class="branch" x="8" y="98">feat/antigravity-support</text>
+<text class="ref" x="242" y="98" text-anchor="end">#50</text>
+<path class="bar" d="M313.1,88H675Q679,88 679,92V96Q679,100 675,100H313.1Z"/>
+<circle class="commit" cx="319.4" cy="94" r="4"/>
+<circle class="commit" cx="319.4" cy="94" r="4"/>
+<circle class="commit" cx="319.4" cy="94" r="4"/>
+<text class="marker" x="685" y="98">M</text>
+</a>
+</svg></figure>
+<figure><figcaption>dowel_examples</figcaption><svg class="lanes" viewBox="0 0 960 60" role="img" aria-label="dowel_examples のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="60"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="60"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="60"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="60"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="60"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="60"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="60"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="60"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__dowel_5Fexamples__pr-37" class="lane merged">
+<title>ci/drop-scheduled-run #37 merged 12-11 .. 12-12 2 commits +8 -26</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">ci/drop-scheduled-run</text>
+<text class="ref" x="242" y="42" text-anchor="end">#37</text>
+<path class="bar" d="M918.8,32H940Q944,32 944,36V40Q944,44 940,44H918.8Z"/>
+<circle class="commit" cx="925.1" cy="38" r="4"/>
+<circle class="commit" cx="925.1" cy="38" r="4"/>
+<text class="marker" x="936" y="42">M</text>
+</a>
+</svg></figure>
+<figure><figcaption>easyfbt</figcaption><svg class="lanes" viewBox="0 0 960 88" role="img" aria-label="easyfbt のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="88"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="88"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="88"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="88"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="88"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="88"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="88"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="88"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__easyfbt__pr-2" class="lane closed">
+<title>dependabot/github_actions/actions/setup-python-7.0.0 #2 closed 08-06 .. 10-29 1 commit +3 -3</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">dependabot/github_action…</text>
+<text class="ref" x="242" y="42" text-anchor="end">#2</text>
+<path class="bar" d="M250,32H384.8Q388.8,32 388.8,36V40Q388.8,44 384.8,44H250Z"/>
+<text class="marker" x="394.8" y="42">X</text>
+</a>
+<a href="#item-sabas0ba__easyfbt__pr-8" class="lane open">
+<title>dependabot/github_actions/actions/setup-python-7.1.0 #8 open 10-29 .. 10-29 1 commit +3 -3</title>
+<rect class="lane-bg" x="0" y="52" width="960" height="28"/>
+<text class="branch" x="8" y="70">dependabot/github_action…</text>
+<text class="ref" x="242" y="70" text-anchor="end">#8</text>
+<path class="bar" d="M376.2,60H384.8Q388.8,60 388.8,64V68Q388.8,72 384.8,72H376.2Z"/>
+<circle class="commit" cx="382.5" cy="66" r="4"/>
+<text class="marker" x="394.8" y="70">&gt;</text>
+</a>
+</svg></figure>
+<figure><figcaption>kicad_skills</figcaption><svg class="lanes" viewBox="0 0 960 200" role="img" aria-label="kicad_skills のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="200"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="200"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="200"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="200"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="200"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="200"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="200"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="200"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__kicad_5Fskills__pr-34" class="lane closed">
+<title>dependabot/uv/python-8dbdf7cba2 #34 closed 10-13 .. 10-26 1 commit +123 -98</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">dependabot/uv/python-8db…</text>
+<text class="ref" x="242" y="42" text-anchor="end">#34</text>
+<path class="bar" d="M250,32H346.9Q350.9,32 350.9,36V40Q350.9,44 346.9,44H250Z"/>
+<text class="marker" x="356.9" y="42">X</text>
+</a>
+<a href="#item-sabas0ba__kicad_5Fskills__pr-35" class="lane closed">
+<title>dependabot/github_actions/actions-32e50ce78a #35 closed 10-13 .. 10-26 1 commit +5 -5</title>
+<rect class="lane-bg" x="0" y="52" width="960" height="28"/>
+<text class="branch" x="8" y="70">dependabot/github_action…</text>
+<text class="ref" x="242" y="70" text-anchor="end">#35</text>
+<path class="bar" d="M250,60H346.9Q350.9,60 350.9,64V68Q350.9,72 346.9,72H250Z"/>
+<text class="marker" x="356.9" y="70">X</text>
+</a>
+<a href="#item-sabas0ba__kicad_5Fskills__pr-36" class="lane open">
+<title>dependabot/github_actions/actions-c5c917b3c8 #36 open 10-26 .. 10-26 1 commit +7 -7</title>
+<rect class="lane-bg" x="0" y="80" width="960" height="28"/>
+<text class="branch" x="8" y="98">dependabot/github_action…</text>
+<text class="ref" x="242" y="98" text-anchor="end">#36</text>
+<path class="bar" d="M338.3,88H346.9Q350.9,88 350.9,92V96Q350.9,100 346.9,100H338.3Z"/>
+<circle class="commit" cx="344.6" cy="94" r="4"/>
+<text class="marker" x="356.9" y="98">&gt;</text>
+</a>
+<a href="#item-sabas0ba__kicad_5Fskills__pr-37" class="lane closed">
+<title>dependabot/uv/python-83746162d3 #37 closed 10-26 .. 11-02 1 commit +129 -104</title>
+<rect class="lane-bg" x="0" y="108" width="960" height="28"/>
+<text class="branch" x="8" y="126">dependabot/uv/python-837…</text>
+<text class="ref" x="242" y="126" text-anchor="end">#37</text>
+<path class="bar" d="M338.3,116H435.3Q439.3,116 439.3,120V124Q439.3,128 435.3,128H338.3Z"/>
+<circle class="commit" cx="344.6" cy="122" r="4"/>
+<text class="marker" x="445.3" y="126">X</text>
+</a>
+<a href="#item-sabas0ba__kicad_5Fskills__pr-38" class="lane closed">
+<title>dependabot/uv/python-1b0665e32c #38 closed 11-02 .. 11-30 1 commit +134 -109</title>
+<rect class="lane-bg" x="0" y="136" width="960" height="28"/>
+<text class="branch" x="8" y="154">dependabot/uv/python-1b0…</text>
+<text class="ref" x="242" y="154" text-anchor="end">#38</text>
+<path class="bar" d="M426.7,144H788.6Q792.6,144 792.6,148V152Q792.6,156 788.6,156H426.7Z"/>
+<circle class="commit" cx="433" cy="150" r="4"/>
+<text class="marker" x="798.6" y="154">X</text>
+</a>
+<a href="#item-sabas0ba__kicad_5Fskills__pr-39" class="lane open">
+<title>dependabot/uv/python-075a6b552d #39 open 11-30 .. 11-30 1 commit +221 -191</title>
+<rect class="lane-bg" x="0" y="164" width="960" height="28"/>
+<text class="branch" x="8" y="182">dependabot/uv/python-075…</text>
+<text class="ref" x="242" y="182" text-anchor="end">#39</text>
+<path class="bar" d="M780,172H788.6Q792.6,172 792.6,176V180Q792.6,184 788.6,184H780Z"/>
+<circle class="commit" cx="786.3" cy="178" r="4"/>
+<text class="marker" x="798.6" y="182">&gt;</text>
+</a>
+</svg></figure>
+<figure><figcaption>nixos-config</figcaption><svg class="lanes" viewBox="0 0 960 536" role="img" aria-label="nixos-config のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="536"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="536"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="536"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="536"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="536"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="536"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="536"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="536"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__nixos-config__pr-1" class="lane merged">
+<title>feat/add-host-e14 #1 merged 11-29 .. 11-29 4 commits +91 -3</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">feat/add-host-e14</text>
+<text class="ref" x="242" y="42" text-anchor="end">#1</text>
+<path class="bar" d="M767.3,32H776Q780,32 780,36V40Q780,44 776,44H767.3Z"/>
+<circle class="commit" cx="773.7" cy="38" r="4"/>
+<circle class="commit" cx="773.7" cy="38" r="4"/>
+<circle class="commit" cx="773.7" cy="38" r="4"/>
+<circle class="commit" cx="773.7" cy="38" r="4"/>
+<text class="marker" x="786" y="42">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-2" class="lane merged">
+<title>feat/remote-base #2 merged 11-29 .. 11-29 8 commits +239 -30</title>
+<rect class="lane-bg" x="0" y="52" width="960" height="28"/>
+<text class="branch" x="8" y="70">feat/remote-base</text>
+<text class="ref" x="242" y="70" text-anchor="end">#2</text>
+<path class="bar" d="M767.3,60H776Q780,60 780,64V68Q780,72 776,72H767.3Z"/>
+<circle class="commit" cx="773.7" cy="66" r="4"/>
+<circle class="commit" cx="773.7" cy="66" r="4"/>
+<circle class="commit" cx="773.7" cy="66" r="4"/>
+<circle class="commit" cx="773.7" cy="66" r="4"/>
+<circle class="commit" cx="773.7" cy="66" r="4"/>
+<circle class="commit" cx="773.7" cy="66" r="4"/>
+<circle class="commit" cx="773.7" cy="66" r="4"/>
+<circle class="commit" cx="773.7" cy="66" r="4"/>
+<text class="marker" x="786" y="70">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-3" class="lane merged">
+<title>feat/shell-prompt #3 merged 11-29 .. 11-29 2 commits +147 -1</title>
+<rect class="lane-bg" x="0" y="80" width="960" height="28"/>
+<text class="branch" x="8" y="98">feat/shell-prompt</text>
+<text class="ref" x="242" y="98" text-anchor="end">#3</text>
+<path class="bar" d="M767.3,88H776Q780,88 780,92V96Q780,100 776,100H767.3Z"/>
+<circle class="commit" cx="773.7" cy="94" r="4"/>
+<circle class="commit" cx="773.7" cy="94" r="4"/>
+<text class="marker" x="786" y="98">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-4" class="lane merged">
+<title>ci/eval-minimal #4 merged 11-29 .. 11-29 4 commits +299 -16</title>
+<rect class="lane-bg" x="0" y="108" width="960" height="28"/>
+<text class="branch" x="8" y="126">ci/eval-minimal</text>
+<text class="ref" x="242" y="126" text-anchor="end">#4</text>
+<path class="bar" d="M767.3,116H776Q780,116 780,120V124Q780,128 776,128H767.3Z"/>
+<circle class="commit" cx="773.7" cy="122" r="4"/>
+<circle class="commit" cx="773.7" cy="122" r="4"/>
+<circle class="commit" cx="773.7" cy="122" r="4"/>
+<circle class="commit" cx="773.7" cy="122" r="4"/>
+<text class="marker" x="786" y="126">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-5" class="lane merged">
+<title>feat/software-stacks-and-bambu-studio #5 merged 11-29 .. 11-29 9 commits +548 -71</title>
+<rect class="lane-bg" x="0" y="136" width="960" height="28"/>
+<text class="branch" x="8" y="154">feat/software-stacks-and…</text>
+<text class="ref" x="242" y="154" text-anchor="end">#5</text>
+<path class="bar" d="M767.3,144H776Q780,144 780,148V152Q780,156 776,156H767.3Z"/>
+<circle class="commit" cx="773.7" cy="150" r="4"/>
+<circle class="commit" cx="773.7" cy="150" r="4"/>
+<circle class="commit" cx="773.7" cy="150" r="4"/>
+<circle class="commit" cx="773.7" cy="150" r="4"/>
+<circle class="commit" cx="773.7" cy="150" r="4"/>
+<circle class="commit" cx="773.7" cy="150" r="4"/>
+<circle class="commit" cx="773.7" cy="150" r="4"/>
+<circle class="commit" cx="773.7" cy="150" r="4"/>
+<circle class="commit" cx="773.7" cy="150" r="4"/>
+<text class="marker" x="786" y="154">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-6" class="lane merged">
+<title>feat/gaming #6 merged 12-06 .. 12-06 4 commits +312 -8</title>
+<rect class="lane-bg" x="0" y="164" width="960" height="28"/>
+<text class="branch" x="8" y="182">feat/gaming</text>
+<text class="ref" x="242" y="182" text-anchor="end">#6</text>
+<path class="bar" d="M855.7,172H864.3Q868.3,172 868.3,176V180Q868.3,184 864.3,184H855.7Z"/>
+<circle class="commit" cx="862" cy="178" r="4"/>
+<circle class="commit" cx="862" cy="178" r="4"/>
+<circle class="commit" cx="862" cy="178" r="4"/>
+<circle class="commit" cx="862" cy="178" r="4"/>
+<text class="marker" x="874.3" y="182">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-7" class="lane merged">
+<title>feat/vrcdev-stack #7 merged 12-06 .. 12-06 1 commit +31 -2</title>
+<rect class="lane-bg" x="0" y="192" width="960" height="28"/>
+<text class="branch" x="8" y="210">feat/vrcdev-stack</text>
+<text class="ref" x="242" y="210" text-anchor="end">#7</text>
+<path class="bar" d="M855.7,200H864.3Q868.3,200 868.3,204V208Q868.3,212 864.3,212H855.7Z"/>
+<circle class="commit" cx="862" cy="206" r="4"/>
+<text class="marker" x="874.3" y="210">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-8" class="lane merged">
+<title>feat/spotify-stack #8 merged 12-06 .. 12-06 1 commit +31 -7</title>
+<rect class="lane-bg" x="0" y="220" width="960" height="28"/>
+<text class="branch" x="8" y="238">feat/spotify-stack</text>
+<text class="ref" x="242" y="238" text-anchor="end">#8</text>
+<path class="bar" d="M855.7,228H864.3Q868.3,228 868.3,232V236Q868.3,240 864.3,240H855.7Z"/>
+<circle class="commit" cx="862" cy="234" r="4"/>
+<text class="marker" x="874.3" y="238">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-9" class="lane merged">
+<title>ccr-61c344e1-7dkude #9 merged 12-06 .. 12-07 2 commits +209 -8</title>
+<rect class="lane-bg" x="0" y="248" width="960" height="28"/>
+<text class="branch" x="8" y="266">ccr-61c344e1-7dkude</text>
+<text class="ref" x="242" y="266" text-anchor="end">#9</text>
+<path class="bar" d="M855.7,256H876.9Q880.9,256 880.9,260V264Q880.9,268 876.9,268H855.7Z"/>
+<circle class="commit" cx="862" cy="262" r="4"/>
+<circle class="commit" cx="862" cy="262" r="4"/>
+<text class="marker" x="886.9" y="266">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-10" class="lane merged">
+<title>feat/telemetry-system-wide #10 merged 12-11 .. 12-12 2 commits +150 -34</title>
+<rect class="lane-bg" x="0" y="276" width="960" height="28"/>
+<text class="branch" x="8" y="294">feat/telemetry-system-wi…</text>
+<text class="ref" x="242" y="294" text-anchor="end">#10</text>
+<path class="bar" d="M918.8,284H940Q944,284 944,288V292Q944,296 940,296H918.8Z"/>
+<circle class="commit" cx="925.1" cy="290" r="4"/>
+<circle class="commit" cx="937.7" cy="290" r="4"/>
+<text class="marker" x="936" y="294">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-11" class="lane merged">
+<title>feat/orca #11 merged 12-12 .. 12-12 2 commits +334 -3</title>
+<rect class="lane-bg" x="0" y="304" width="960" height="28"/>
+<text class="branch" x="8" y="322">feat/orca</text>
+<text class="ref" x="242" y="322" text-anchor="end">#11</text>
+<path class="bar" d="M931.4,312H940Q944,312 944,316V320Q944,324 940,324H931.4Z"/>
+<circle class="commit" cx="937.7" cy="318" r="4"/>
+<circle class="commit" cx="937.7" cy="318" r="4"/>
+<text class="marker" x="936" y="322">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-12" class="lane merged">
+<title>fix/starship-1.28.0 #12 merged 12-12 .. 12-12 1 commit +13 -8</title>
+<rect class="lane-bg" x="0" y="332" width="960" height="28"/>
+<text class="branch" x="8" y="350">fix/starship-1.28.0</text>
+<text class="ref" x="242" y="350" text-anchor="end">#12</text>
+<path class="bar" d="M931.4,340H940Q944,340 944,344V348Q944,352 940,352H931.4Z"/>
+<circle class="commit" cx="937.7" cy="346" r="4"/>
+<text class="marker" x="936" y="350">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-14" class="lane merged">
+<title>feat/vm-container-verify #14 merged 12-12 .. 12-12 3 commits +313 -0</title>
+<rect class="lane-bg" x="0" y="360" width="960" height="28"/>
+<text class="branch" x="8" y="378">feat/vm-container-verify</text>
+<text class="ref" x="242" y="378" text-anchor="end">#14</text>
+<path class="bar" d="M931.4,368H940Q944,368 944,372V376Q944,380 940,380H931.4Z"/>
+<circle class="commit" cx="937.7" cy="374" r="4"/>
+<circle class="commit" cx="937.7" cy="374" r="4"/>
+<circle class="commit" cx="937.7" cy="374" r="4"/>
+<text class="marker" x="936" y="378">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-15" class="lane merged">
+<title>fix/vm-container-followup #15 merged 12-12 .. 12-12 2 commits +21 -18</title>
+<rect class="lane-bg" x="0" y="388" width="960" height="28"/>
+<text class="branch" x="8" y="406">fix/vm-container-followu…</text>
+<text class="ref" x="242" y="406" text-anchor="end">#15</text>
+<path class="bar" d="M931.4,396H940Q944,396 944,400V404Q944,408 940,408H931.4Z"/>
+<circle class="commit" cx="937.7" cy="402" r="4"/>
+<circle class="commit" cx="937.7" cy="402" r="4"/>
+<text class="marker" x="936" y="406">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-16" class="lane merged">
+<title>docs/reorganize-documentation #16 merged 12-12 .. 12-12 1 commit +354 -353</title>
+<rect class="lane-bg" x="0" y="416" width="960" height="28"/>
+<text class="branch" x="8" y="434">docs/reorganize-document…</text>
+<text class="ref" x="242" y="434" text-anchor="end">#16</text>
+<path class="bar" d="M931.4,424H940Q944,424 944,428V432Q944,436 940,436H931.4Z"/>
+<circle class="commit" cx="937.7" cy="430" r="4"/>
+<text class="marker" x="936" y="434">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-17" class="lane merged">
+<title>feat/steam-flatpak #17 merged 12-12 .. 12-12 1 commit +111 -66</title>
+<rect class="lane-bg" x="0" y="444" width="960" height="28"/>
+<text class="branch" x="8" y="462">feat/steam-flatpak</text>
+<text class="ref" x="242" y="462" text-anchor="end">#17</text>
+<path class="bar" d="M931.4,452H940Q944,452 944,456V460Q944,464 940,464H931.4Z"/>
+<circle class="commit" cx="937.7" cy="458" r="4"/>
+<text class="marker" x="936" y="462">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-18" class="lane merged">
+<title>fix/orca-wayland-clipboard #18 merged 12-12 .. 12-12 1 commit +5 -1</title>
+<rect class="lane-bg" x="0" y="472" width="960" height="28"/>
+<text class="branch" x="8" y="490">fix/orca-wayland-clipboa…</text>
+<text class="ref" x="242" y="490" text-anchor="end">#18</text>
+<path class="bar" d="M931.4,480H940Q944,480 944,484V488Q944,492 940,492H931.4Z"/>
+<circle class="commit" cx="937.7" cy="486" r="4"/>
+<text class="marker" x="936" y="490">M</text>
+</a>
+<a href="#item-sabas0ba__nixos-config__pr-19" class="lane merged">
+<title>feat/binary-viewers #19 merged 12-12 .. 12-12 1 commit +4 -1</title>
+<rect class="lane-bg" x="0" y="500" width="960" height="28"/>
+<text class="branch" x="8" y="518">feat/binary-viewers</text>
+<text class="ref" x="242" y="518" text-anchor="end">#19</text>
+<path class="bar" d="M931.4,508H940Q944,508 944,512V516Q944,520 940,520H931.4Z"/>
+<circle class="commit" cx="937.7" cy="514" r="4"/>
+<text class="marker" x="936" y="518">M</text>
+</a>
+</svg></figure>
+<figure><figcaption>printables</figcaption><svg class="lanes" viewBox="0 0 960 144" role="img" aria-label="printables のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="144"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="144"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="144"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="144"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="144"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="144"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="144"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="144"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__printables__pr-10" class="lane merged">
+<title>ccr-44dc0b6e-df7haj #10 merged 10-20 .. 10-20 2 commits +739 -25</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">ccr-44dc0b6e-df7haj</text>
+<text class="ref" x="242" y="42" text-anchor="end">#10</text>
+<path class="bar" d="M262.6,32H271.2Q275.2,32 275.2,36V40Q275.2,44 271.2,44H262.6Z"/>
+<circle class="commit" cx="268.9" cy="38" r="4"/>
+<circle class="commit" cx="268.9" cy="38" r="4"/>
+<text class="marker" x="281.2" y="42">M</text>
+</a>
+<a href="#item-sabas0ba__printables__pr-11" class="lane merged">
+<title>fix/cmf-watch-dock-fit #11 merged 10-24 .. 10-24 2 commits +184 -186</title>
+<rect class="lane-bg" x="0" y="52" width="960" height="28"/>
+<text class="branch" x="8" y="70">fix/cmf-watch-dock-fit</text>
+<text class="ref" x="242" y="70" text-anchor="end">#11</text>
+<path class="bar" d="M313.1,60H321.7Q325.7,60 325.7,64V68Q325.7,72 321.7,72H313.1Z"/>
+<circle class="commit" cx="319.4" cy="66" r="4"/>
+<circle class="commit" cx="319.4" cy="66" r="4"/>
+<text class="marker" x="331.7" y="70">M</text>
+</a>
+<a href="#item-sabas0ba__printables__pr-12" class="lane merged">
+<title>ccr-47ebc950-w8bwz7 #12 merged 10-24 .. 10-26 3 commits +16669 -4630</title>
+<rect class="lane-bg" x="0" y="80" width="960" height="28"/>
+<text class="branch" x="8" y="98">ccr-47ebc950-w8bwz7</text>
+<text class="ref" x="242" y="98" text-anchor="end">#12</text>
+<path class="bar" d="M313.1,88H346.9Q350.9,88 350.9,92V96Q350.9,100 346.9,100H313.1Z"/>
+<circle class="commit" cx="319.4" cy="94" r="4"/>
+<circle class="commit" cx="319.4" cy="94" r="4"/>
+<circle class="commit" cx="319.4" cy="94" r="4"/>
+<text class="marker" x="356.9" y="98">M</text>
+</a>
+<a href="#item-sabas0ba__printables__pr-13" class="lane open">
+<title>dependabot/uv/uv-059cbac841 #13 open 11-29 .. 11-29 1 commit +24 -19</title>
+<rect class="lane-bg" x="0" y="108" width="960" height="28"/>
+<text class="branch" x="8" y="126">dependabot/uv/uv-059cbac…</text>
+<text class="ref" x="242" y="126" text-anchor="end">#13</text>
+<path class="bar" d="M767.3,116H776Q780,116 780,120V124Q780,128 776,128H767.3Z"/>
+<circle class="commit" cx="773.7" cy="122" r="4"/>
+<text class="marker" x="786" y="126">&gt;</text>
+</a>
+</svg></figure>
+<figure><figcaption>stone</figcaption><svg class="lanes" viewBox="0 0 960 200" role="img" aria-label="stone のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="200"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="200"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="200"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="200"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="200"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="200"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="200"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="200"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__stone__pr-117" class="lane merged">
+<title>claude/opus5-phrasing-cleanup-1w4uvj #117 merged 10-21 .. 10-22 8 commits +17279 -361</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">claude/opus5-phrasing-cl…</text>
+<text class="ref" x="242" y="42" text-anchor="end">#117</text>
+<path class="bar" d="M275.2,32H296.5Q300.5,32 300.5,36V40Q300.5,44 296.5,44H275.2Z"/>
+<circle class="commit" cx="281.5" cy="38" r="4"/>
+<circle class="commit" cx="281.5" cy="38" r="4"/>
+<circle class="commit" cx="281.5" cy="38" r="4"/>
+<circle class="commit" cx="281.5" cy="38" r="4"/>
+<circle class="commit" cx="281.5" cy="38" r="4"/>
+<circle class="commit" cx="281.5" cy="38" r="4"/>
+<circle class="commit" cx="281.5" cy="38" r="4"/>
+<circle class="commit" cx="281.5" cy="38" r="4"/>
+<text class="marker" x="306.5" y="42">M</text>
+</a>
+<a href="#item-sabas0ba__stone__pr-118" class="lane merged">
+<title>claude/opus5-phrasing-cleanup-1w4uvj #118 merged 10-22 .. 10-24 7 commits +3145 -88</title>
+<rect class="lane-bg" x="0" y="52" width="960" height="28"/>
+<text class="branch" x="8" y="70">claude/opus5-phrasing-cl…</text>
+<text class="ref" x="242" y="70" text-anchor="end">#118</text>
+<path class="bar" d="M287.9,60H321.7Q325.7,60 325.7,64V68Q325.7,72 321.7,72H287.9Z"/>
+<circle class="commit" cx="294.2" cy="66" r="4"/>
+<circle class="commit" cx="294.2" cy="66" r="4"/>
+<circle class="commit" cx="294.2" cy="66" r="4"/>
+<circle class="commit" cx="294.2" cy="66" r="4"/>
+<circle class="commit" cx="294.2" cy="66" r="4"/>
+<circle class="commit" cx="294.2" cy="66" r="4"/>
+<circle class="commit" cx="294.2" cy="66" r="4"/>
+<text class="marker" x="331.7" y="70">M</text>
+</a>
+<a href="#item-sabas0ba__stone__pr-119" class="lane merged">
+<title>claude/opus5-phrasing-cleanup-1w4uvj #119 merged 10-26 .. 10-28 3 commits +2655 -21</title>
+<rect class="lane-bg" x="0" y="80" width="960" height="28"/>
+<text class="branch" x="8" y="98">claude/opus5-phrasing-cl…</text>
+<text class="ref" x="242" y="98" text-anchor="end">#119</text>
+<path class="bar" d="M338.3,88H372.2Q376.2,88 376.2,92V96Q376.2,100 372.2,100H338.3Z"/>
+<circle class="commit" cx="344.6" cy="94" r="4"/>
+<circle class="commit" cx="344.6" cy="94" r="4"/>
+<circle class="commit" cx="344.6" cy="94" r="4"/>
+<text class="marker" x="382.2" y="98">M</text>
+</a>
+<a href="#item-sabas0ba__stone__pr-120" class="lane merged">
+<title>claude/opus5-phrasing-cleanup-1w4uvj #120 merged 10-28 .. 12-01 6 commits +6309 -1742</title>
+<rect class="lane-bg" x="0" y="108" width="960" height="28"/>
+<text class="branch" x="8" y="126">claude/opus5-phrasing-cl…</text>
+<text class="ref" x="242" y="126" text-anchor="end">#120</text>
+<path class="bar" d="M363.6,116H801.2Q805.2,116 805.2,120V124Q805.2,128 801.2,128H363.6Z"/>
+<circle class="commit" cx="369.9" cy="122" r="4"/>
+<circle class="commit" cx="395.1" cy="122" r="4"/>
+<circle class="commit" cx="407.7" cy="122" r="4"/>
+<circle class="commit" cx="407.7" cy="122" r="4"/>
+<circle class="commit" cx="407.7" cy="122" r="4"/>
+<circle class="commit" cx="798.9" cy="122" r="4"/>
+<text class="marker" x="811.2" y="126">M</text>
+</a>
+<a href="#item-sabas0ba__stone__pr-121" class="lane merged">
+<title>claude/opus5-phrasing-cleanup-1w4uvj #121 merged 12-01 .. 12-12 4 commits +6157 -91</title>
+<rect class="lane-bg" x="0" y="136" width="960" height="28"/>
+<text class="branch" x="8" y="154">claude/opus5-phrasing-cl…</text>
+<text class="ref" x="242" y="154" text-anchor="end">#121</text>
+<path class="bar" d="M792.6,144H940Q944,144 944,148V152Q944,156 940,156H792.6Z"/>
+<circle class="commit" cx="798.9" cy="150" r="4"/>
+<circle class="commit" cx="798.9" cy="150" r="4"/>
+<circle class="commit" cx="798.9" cy="150" r="4"/>
+<circle class="commit" cx="912.5" cy="150" r="4"/>
+<text class="marker" x="936" y="154">M</text>
+</a>
+<a href="#item-sabas0ba__stone__pr-122" class="lane merged">
+<title>ci/drop-scheduled-run #122 merged 12-11 .. 12-12 1 commit +19 -14</title>
+<rect class="lane-bg" x="0" y="164" width="960" height="28"/>
+<text class="branch" x="8" y="182">ci/drop-scheduled-run</text>
+<text class="ref" x="242" y="182" text-anchor="end">#122</text>
+<path class="bar" d="M918.8,172H940Q944,172 944,176V180Q944,184 940,184H918.8Z"/>
+<circle class="commit" cx="925.1" cy="178" r="4"/>
+<text class="marker" x="936" y="182">M</text>
+</a>
+</svg></figure>
+<figure><figcaption>tang_primer_20k_case</figcaption><svg class="lanes" viewBox="0 0 960 60" role="img" aria-label="tang_primer_20k_case のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="60"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="60"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="60"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="60"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="60"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="60"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="60"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="60"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__tang_5Fprimer_5F20k_5Fcase__pr-2" class="lane open">
+<title>dependabot/pip/pip-11b375465a #2 open 11-29 .. 11-29 1 commit +1 -1</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">dependabot/pip/pip-11b37…</text>
+<text class="ref" x="242" y="42" text-anchor="end">#2</text>
+<path class="bar" d="M767.3,32H776Q780,32 780,36V40Q780,44 776,44H767.3Z"/>
+<circle class="commit" cx="773.7" cy="38" r="4"/>
+<text class="marker" x="786" y="42">&gt;</text>
+</a>
+</svg></figure>
+<figure><figcaption>typedsolid</figcaption><svg class="lanes" viewBox="0 0 960 172" role="img" aria-label="typedsolid のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="172"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="172"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="172"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="172"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="172"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="172"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="172"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="172"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__typedsolid__pr-29" class="lane merged">
+<title>claude/pr-nashi-code-kakunin-1s5kxw #29 merged 10-13 .. 10-21 4 commits +3499 -90</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">claude/pr-nashi-code-kak…</text>
+<text class="ref" x="242" y="42" text-anchor="end">#29</text>
+<path class="bar" d="M250,32H283.9Q287.9,32 287.9,36V40Q287.9,44 283.9,44H250Z"/>
+<text class="marker" x="293.9" y="42">M</text>
+</a>
+<a href="#item-sabas0ba__typedsolid__pr-30" class="lane merged">
+<title>claude/pr-nashi-code-kakunin-1s5kxw #30 merged 10-21 .. 10-22 1 commit +432 -34</title>
+<rect class="lane-bg" x="0" y="52" width="960" height="28"/>
+<text class="branch" x="8" y="70">claude/pr-nashi-code-kak…</text>
+<text class="ref" x="242" y="70" text-anchor="end">#30</text>
+<path class="bar" d="M275.2,60H296.5Q300.5,60 300.5,64V68Q300.5,72 296.5,72H275.2Z"/>
+<circle class="commit" cx="281.5" cy="66" r="4"/>
+<text class="marker" x="306.5" y="70">M</text>
+</a>
+<a href="#item-sabas0ba__typedsolid__pr-31" class="lane merged">
+<title>claude/pr-nashi-code-kakunin-1s5kxw #31 merged 10-22 .. 10-26 2 commits +1354 -55</title>
+<rect class="lane-bg" x="0" y="80" width="960" height="28"/>
+<text class="branch" x="8" y="98">claude/pr-nashi-code-kak…</text>
+<text class="ref" x="242" y="98" text-anchor="end">#31</text>
+<path class="bar" d="M287.9,88H346.9Q350.9,88 350.9,92V96Q350.9,100 346.9,100H287.9Z"/>
+<circle class="commit" cx="294.2" cy="94" r="4"/>
+<circle class="commit" cx="294.2" cy="94" r="4"/>
+<text class="marker" x="356.9" y="98">M</text>
+</a>
+<a href="#item-sabas0ba__typedsolid__pr-32" class="lane merged">
+<title>claude/pr-nashi-code-kakunin-1s5kxw #32 merged 10-26 .. 10-30 2 commits +2159 -662</title>
+<rect class="lane-bg" x="0" y="108" width="960" height="28"/>
+<text class="branch" x="8" y="126">claude/pr-nashi-code-kak…</text>
+<text class="ref" x="242" y="126" text-anchor="end">#32</text>
+<path class="bar" d="M338.3,116H397.4Q401.4,116 401.4,120V124Q401.4,128 397.4,128H338.3Z"/>
+<circle class="commit" cx="344.6" cy="122" r="4"/>
+<circle class="commit" cx="369.9" cy="122" r="4"/>
+<text class="marker" x="407.4" y="126">M</text>
+</a>
+<a href="#item-sabas0ba__typedsolid__pr-33" class="lane merged">
+<title>claude/pr-nashi-code-kakunin-1s5kxw #33 merged 12-01 .. 12-01 2 commits +2984 -2006</title>
+<rect class="lane-bg" x="0" y="136" width="960" height="28"/>
+<text class="branch" x="8" y="154">claude/pr-nashi-code-kak…</text>
+<text class="ref" x="242" y="154" text-anchor="end">#33</text>
+<path class="bar" d="M792.6,144H801.2Q805.2,144 805.2,148V152Q805.2,156 801.2,156H792.6Z"/>
+<circle class="commit" cx="798.9" cy="150" r="4"/>
+<circle class="commit" cx="798.9" cy="150" r="4"/>
+<text class="marker" x="811.2" y="154">M</text>
+</a>
+</svg></figure>
+<figure><figcaption>variscite</figcaption><svg class="lanes" viewBox="0 0 960 88" role="img" aria-label="variscite のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="88"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="88"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="88"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="88"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="88"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="88"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="88"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="88"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__variscite__pr-7" class="lane merged">
+<title>feat/tang-linux-boot #7 merged 10-11 .. 11-29 14 commits +10129 -1341</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">feat/tang-linux-boot</text>
+<text class="ref" x="242" y="42" text-anchor="end">#7</text>
+<path class="bar" d="M250,32H776Q780,32 780,36V40Q780,44 776,44H250Z"/>
+<text class="marker" x="786" y="42">M</text>
+</a>
+<a href="#item-sabas0ba__variscite__pr-8" class="lane merged">
+<title>ci/drop-scheduled-run #8 merged 12-11 .. 12-12 1 commit +8 -9</title>
+<rect class="lane-bg" x="0" y="52" width="960" height="28"/>
+<text class="branch" x="8" y="70">ci/drop-scheduled-run</text>
+<text class="ref" x="242" y="70" text-anchor="end">#8</text>
+<path class="bar" d="M918.8,60H940Q944,60 944,64V68Q944,72 940,72H918.8Z"/>
+<circle class="commit" cx="925.1" cy="66" r="4"/>
+<text class="marker" x="936" y="70">M</text>
+</a>
+</svg></figure>
+<figure><figcaption>vrc_sabaprops</figcaption><svg class="lanes" viewBox="0 0 960 60" role="img" aria-label="vrc_sabaprops のスイムレーン">
+<line class="grid" x1="250" y1="24" x2="250" y2="60"/>
+<text class="axis" x="253" y="16">10-19</text>
+<line class="grid" x1="338.3" y1="24" x2="338.3" y2="60"/>
+<text class="axis" x="341.3" y="16">10-26</text>
+<line class="grid" x1="426.7" y1="24" x2="426.7" y2="60"/>
+<text class="axis" x="429.7" y="16">11-02</text>
+<line class="grid" x1="515" y1="24" x2="515" y2="60"/>
+<text class="axis" x="518" y="16">11-09</text>
+<line class="grid" x1="603.3" y1="24" x2="603.3" y2="60"/>
+<text class="axis" x="606.3" y="16">11-16</text>
+<line class="grid" x1="691.6" y1="24" x2="691.6" y2="60"/>
+<text class="axis" x="694.6" y="16">11-23</text>
+<line class="grid" x1="780" y1="24" x2="780" y2="60"/>
+<text class="axis" x="783" y="16">11-30</text>
+<line class="grid" x1="868.3" y1="24" x2="868.3" y2="60"/>
+<text class="axis" x="871.3" y="16">12-07</text>
+<a href="#item-sabas0ba__vrc_5Fsabaprops__pr-34" class="lane merged">
+<title>feat/liquid-contact-transfer #34 merged 10-12 .. 11-29 10 commits +4041 -70</title>
+<rect class="lane-bg" x="0" y="24" width="960" height="28"/>
+<text class="branch" x="8" y="42">feat/liquid-contact-tran…</text>
+<text class="ref" x="242" y="42" text-anchor="end">#34</text>
+<path class="bar" d="M250,32H776Q780,32 780,36V40Q780,44 776,44H250Z"/>
+<text class="marker" x="786" y="42">M</text>
+</a>
+</svg></figure>
+<h2>weekly commits</h2>
+<figure><p class="legend"><span class="key"><i class="sw s1"></i>claude-usage-tray</span><span class="key"><i class="sw s2"></i>deco</span><span class="key"><i class="sw s3"></i>dev-trend</span><span class="key"><i class="sw s4"></i>dev-trend-example</span><span class="key"><i class="sw s5"></i>dotfiles</span><span class="key"><i class="sw s6"></i>dowel</span><span class="key"><i class="sw s7"></i>dowel_examples</span><span class="key"><i class="sw s8"></i>easyfbt</span><span class="key"><i class="sw other"></i>Other</span></p><svg class="weekly" viewBox="0 0 960 180" role="img" aria-label="週次コミット数">
+<line class="grid" x1="48" y1="152" x2="944" y2="152"/>
+<text class="axis" x="42" y="156" text-anchor="end">0</text>
+<line class="grid" x1="48" y1="80" x2="944" y2="80"/>
+<text class="axis" x="42" y="84" text-anchor="end">50</text>
+<line class="grid" x1="48" y1="8" x2="944" y2="8"/>
+<text class="axis" x="42" y="12" text-anchor="end">100</text>
+<text class="axis" x="104" y="170" text-anchor="middle">W43</text>
+<rect class="seg s2" x="92" y="149.1" width="24" height="2.9"><title>W43 deco: 2</title></rect>
+<rect class="seg s3" x="92" y="144.8" width="24" height="2.3"><title>W43 dev-trend: 3</title></rect>
+<rect class="seg s4" x="92" y="141.9" width="24" height="0.9"><title>W43 dev-trend-example: 2</title></rect>
+<rect class="seg s5" x="92" y="133.3" width="24" height="6.6"><title>W43 dotfiles: 6</title></rect>
+<rect class="seg other" x="92" y="91.5" width="24" height="39.8"><title>W43 Other: 29</title></rect>
+<text class="value" x="104" y="87.5" text-anchor="middle">42</text>
+<text class="axis" x="216" y="170" text-anchor="middle">W44</text>
+<rect class="seg s2" x="204" y="143.4" width="24" height="8.6"><title>W44 deco: 6</title></rect>
+<rect class="seg s3" x="204" y="141.9" width="24" height="0"><title>W44 dev-trend: 1</title></rect>
+<rect class="seg s4" x="204" y="139" width="24" height="0.9"><title>W44 dev-trend-example: 2</title></rect>
+<rect class="seg other" x="204" y="121.8" width="24" height="15.3"><title>W44 Other: 12</title></rect>
+<text class="value" x="216" y="117.8" text-anchor="middle">21</text>
+<text class="axis" x="328" y="170" text-anchor="middle">W45</text>
+<text class="axis" x="440" y="170" text-anchor="middle">W46</text>
+<rect class="seg other" x="428" y="150.6" width="24" height="1.4"><title>W46 Other: 1</title></rect>
+<text class="value" x="440" y="146.6" text-anchor="middle">1</text>
+<text class="axis" x="552" y="170" text-anchor="middle">W47</text>
+<rect class="seg s5" x="540" y="150.6" width="24" height="1.4"><title>W47 dotfiles: 1</title></rect>
+<rect class="seg other" x="540" y="149.1" width="24" height="0"><title>W47 Other: 1</title></rect>
+<text class="value" x="552" y="145.1" text-anchor="middle">2</text>
+<text class="axis" x="664" y="170" text-anchor="middle">W48</text>
+<rect class="seg s5" x="652" y="150.6" width="24" height="1.4"><title>W48 dotfiles: 1</title></rect>
+<rect class="seg other" x="652" y="10.9" width="24" height="137.7"><title>W48 Other: 97</title></rect>
+<text class="value" x="664" y="6.9" text-anchor="middle">98</text>
+<text class="axis" x="776" y="170" text-anchor="middle">W49</text>
+<rect class="seg other" x="764" y="126.1" width="24" height="25.9"><title>W49 Other: 18</title></rect>
+<text class="value" x="776" y="122.1" text-anchor="middle">18</text>
+<text class="axis" x="888" y="170" text-anchor="middle">W50</text>
+<rect class="seg s2" x="876" y="141.9" width="24" height="10.1"><title>W50 deco: 7</title></rect>
+<rect class="seg s7" x="876" y="137.6" width="24" height="2.3"><title>W50 dowel_examples: 3</title></rect>
+<rect class="seg other" x="876" y="93" width="24" height="42.6"><title>W50 Other: 31</title></rect>
+<text class="value" x="888" y="89" text-anchor="middle">41</text>
+</svg></figure>
+<details><summary>表で見る</summary><table class="weekly-table"><thead><tr><th>repo</th><th>W43</th><th>W44</th><th>W45</th><th>W46</th><th>W47</th><th>W48</th><th>W49</th><th>W50</th><th>total</th></tr></thead><tbody><tr><th scope="row">claude-usage-tray</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">deco</th><td class="num">2</td><td class="num">6</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">7</td><td class="num">15</td></tr><tr><th scope="row">dev-trend</th><td class="num">3</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4</td></tr><tr><th scope="row">dev-trend-example</th><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4</td></tr><tr><th scope="row">dotfiles</th><td class="num">6</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">8</td></tr><tr><th scope="row">dowel</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">dowel_examples</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">3</td></tr><tr><th scope="row">easyfbt</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">font8x16-workbench</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">hello_veryl</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">hoshizora</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">kicad_skills</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">my-stackchan</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">nixos-config</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">94</td><td class="num">11</td><td class="num">24</td><td class="num">129</td></tr><tr><th scope="row">pages-style</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">printables</th><td class="num">9</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">10</td></tr><tr><th scope="row">qemu_custom_dev</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">retrix</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">rpi-provision</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">rv32mbt</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">sabas0ba</th><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">6</td></tr><tr><th scope="row">stl-viewer</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">stone</th><td class="num">17</td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td class="num">4</td><td class="num">35</td></tr><tr><th scope="row">tang_nano_9k_case</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">tang_primer_20k_case</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">test_vrc_sabax</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">text-watermark-sample</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">tig</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">typedsolid</th><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">5</td></tr><tr><th scope="row">variscite</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">2</td><td class="num">3</td></tr><tr><th scope="row">vivado-container-suite</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">vr-dummy-headset</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">vrc_sabaaccessory</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">vrc_sabaprops</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr><tr><th scope="row">vrc_sabashader</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><th scope="row">vrc_sabatools</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr></tbody></table></details>
+<h2>items</h2>
+<table class="items"><thead><tr><th>repo</th><th>branch</th><th>ref</th><th>state</th><th>period</th><th>commits</th><th>+/-</th><th>comments</th><th>review</th><th>開発</th></tr></thead><tbody><tr><td>deco</td><td><a href="#item-sabas0ba__deco__pr-118">dependabot/cargo/graphics-1472c9d87f</a></td><td>#118</td><td><span class="state open">&gt; open</span></td><td>08-26 .. 10-28</td><td class="num">1</td><td class="num">+27 -17</td><td class="num">0</td><td></td><td></td></tr><tr><td>deco</td><td><a href="#item-sabas0ba__deco__pr-140">dependabot/cargo/thiserror-2.0.21</a></td><td>#140</td><td><span class="state open">&gt; open</span></td><td>09-30 .. 10-22</td><td class="num">1</td><td class="num">+22 -22</td><td class="num">0</td><td></td><td></td></tr><tr><td>deco</td><td><a href="#item-sabas0ba__deco__pr-156">claude/deco-opus-readability-htotz8</a></td><td>#156</td><td><span class="state merged">M merged</span></td><td>10-16 .. 10-22</td><td class="num">3</td><td class="num">+15629 -52</td><td class="num">6</td><td></td><td></td></tr><tr><td>deco</td><td><a href="#item-sabas0ba__deco__pr-157">claude/deco-opus-readability-htotz8</a></td><td>#157</td><td><span class="state merged">M merged</span></td><td>10-26 .. 10-28</td><td class="num">5</td><td class="num">+2147 -384</td><td class="num">5</td><td></td><td></td></tr><tr><td>deco</td><td><a href="#item-sabas0ba__deco__pr-158">claude/deco-opus-readability-htotz8</a></td><td>#158</td><td><span class="state open">&gt; open</span></td><td>10-30 .. 12-12</td><td class="num">13</td><td class="num">+5300 -1855</td><td class="num">11</td><td></td><td></td></tr><tr><td>deco</td><td><a href="#item-sabas0ba__deco__pr-159">ci/drop-scheduled-run</a></td><td>#159</td><td><span class="state merged">M merged</span></td><td>12-11 .. 12-12</td><td class="num">2</td><td class="num">+82 -102</td><td class="num">1</td><td></td><td></td></tr><tr><td>deco</td><td><a href="#item-sabas0ba__deco__pr-160">fix/e2e-find-language-server-example</a></td><td>#160</td><td><span class="state merged">M merged</span></td><td>12-11 .. 12-12</td><td class="num">1</td><td class="num">+45 -58</td><td class="num">0</td><td></td><td></td></tr><tr><td>deco</td><td><a href="#item-sabas0ba__deco__pr-161">dependabot/cargo/zip-9.0.5</a></td><td>#161</td><td><span class="state open">&gt; open</span></td><td>12-12 .. 12-12</td><td class="num">1</td><td class="num">+2 -2</td><td class="num">0</td><td></td><td></td></tr><tr><td>deco</td><td><a href="#item-sabas0ba__deco__pr-162">ci/dependabot-checks</a></td><td>#162</td><td><span class="state merged">M merged</span></td><td>12-12 .. 12-12</td><td class="num">1</td><td class="num">+34 -8</td><td class="num">0</td><td></td><td></td></tr><tr><td>dev-trend</td><td><a href="#item-sabas0ba__dev-trend__pr-7">ccr-41a4c240-oompxw</a></td><td>#7</td><td><span class="state merged">M merged</span></td><td>10-15 .. 10-20</td><td class="num">6</td><td class="num">+489 -146</td><td class="num">3</td><td></td><td></td></tr><tr><td>dev-trend</td><td><a href="#item-sabas0ba__dev-trend__pr-9">ccr-41a4c240-oompxw</a></td><td>#9</td><td><span class="state closed">X closed</span></td><td>10-20 .. 10-22</td><td class="num">2</td><td class="num">+65 -12</td><td class="num">5</td><td></td><td></td></tr><tr><td>dev-trend</td><td><a href="#item-sabas0ba__dev-trend__pr-8">fix/unrelated-github-histories</a></td><td>#8</td><td><span class="state merged">M merged</span></td><td>10-20 .. 10-26</td><td class="num">2</td><td class="num">+367 -21</td><td class="num">2</td><td></td><td></td></tr><tr><td>dev-trend-example</td><td><a href="#item-sabas0ba__dev-trend-example__pr-1">ccr-41a4c240-oompxw</a></td><td>#1</td><td><span class="state merged">M merged</span></td><td>10-22 .. 10-26</td><td class="num">2</td><td class="num">+172 -6</td><td class="num">4</td><td></td><td></td></tr><tr><td>dotfiles</td><td><a href="#item-sabas0ba__dotfiles__pr-48">claude/pr1-continuation-amv60m</a></td><td>#48</td><td><span class="state merged">M merged</span></td><td>10-15 .. 10-20</td><td class="num">2</td><td class="num">+27 -1</td><td class="num">4</td><td></td><td></td></tr><tr><td>dotfiles</td><td><a href="#item-sabas0ba__dotfiles__pr-49">claude/pr1-continuation-amv60m</a></td><td>#49</td><td><span class="state merged">M merged</span></td><td>10-20 .. 11-29</td><td class="num">1</td><td class="num">+1 -1</td><td class="num">1</td><td></td><td></td></tr><tr><td>dotfiles</td><td><a href="#item-sabas0ba__dotfiles__pr-50">feat/antigravity-support</a></td><td>#50</td><td><span class="state merged">M merged</span></td><td>10-24 .. 11-21</td><td class="num">3</td><td class="num">+199 -54</td><td class="num">2</td><td></td><td></td></tr><tr><td>dowel_examples</td><td><a href="#item-sabas0ba__dowel_5Fexamples__pr-37">ci/drop-scheduled-run</a></td><td>#37</td><td><span class="state merged">M merged</span></td><td>12-11 .. 12-12</td><td class="num">2</td><td class="num">+8 -26</td><td class="num">1</td><td></td><td></td></tr><tr><td>easyfbt</td><td><a href="#item-sabas0ba__easyfbt__pr-2">dependabot/github_actions/actions/setup-python-7.0.0</a></td><td>#2</td><td><span class="state closed">X closed</span></td><td>08-06 .. 10-29</td><td class="num">1</td><td class="num">+3 -3</td><td class="num">1</td><td></td><td></td></tr><tr><td>easyfbt</td><td><a href="#item-sabas0ba__easyfbt__pr-8">dependabot/github_actions/actions/setup-python-7.1.0</a></td><td>#8</td><td><span class="state open">&gt; open</span></td><td>10-29 .. 10-29</td><td class="num">1</td><td class="num">+3 -3</td><td class="num">0</td><td></td><td></td></tr><tr><td>kicad_skills</td><td><a href="#item-sabas0ba__kicad_5Fskills__pr-34">dependabot/uv/python-8dbdf7cba2</a></td><td>#34</td><td><span class="state closed">X closed</span></td><td>10-13 .. 10-26</td><td class="num">1</td><td class="num">+123 -98</td><td class="num">1</td><td></td><td></td></tr><tr><td>kicad_skills</td><td><a href="#item-sabas0ba__kicad_5Fskills__pr-35">dependabot/github_actions/actions-32e50ce78a</a></td><td>#35</td><td><span class="state closed">X closed</span></td><td>10-13 .. 10-26</td><td class="num">1</td><td class="num">+5 -5</td><td class="num">1</td><td></td><td></td></tr><tr><td>kicad_skills</td><td><a href="#item-sabas0ba__kicad_5Fskills__pr-36">dependabot/github_actions/actions-c5c917b3c8</a></td><td>#36</td><td><span class="state open">&gt; open</span></td><td>10-26 .. 10-26</td><td class="num">1</td><td class="num">+7 -7</td><td class="num">0</td><td></td><td></td></tr><tr><td>kicad_skills</td><td><a href="#item-sabas0ba__kicad_5Fskills__pr-37">dependabot/uv/python-83746162d3</a></td><td>#37</td><td><span class="state closed">X closed</span></td><td>10-26 .. 11-02</td><td class="num">1</td><td class="num">+129 -104</td><td class="num">1</td><td></td><td></td></tr><tr><td>kicad_skills</td><td><a href="#item-sabas0ba__kicad_5Fskills__pr-38">dependabot/uv/python-1b0665e32c</a></td><td>#38</td><td><span class="state closed">X closed</span></td><td>11-02 .. 11-30</td><td class="num">1</td><td class="num">+134 -109</td><td class="num">1</td><td></td><td></td></tr><tr><td>kicad_skills</td><td><a href="#item-sabas0ba__kicad_5Fskills__pr-39">dependabot/uv/python-075a6b552d</a></td><td>#39</td><td><span class="state open">&gt; open</span></td><td>11-30 .. 11-30</td><td class="num">1</td><td class="num">+221 -191</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-1">feat/add-host-e14</a></td><td>#1</td><td><span class="state merged">M merged</span></td><td>11-29 .. 11-29</td><td class="num">4</td><td class="num">+91 -3</td><td class="num">1</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-2">feat/remote-base</a></td><td>#2</td><td><span class="state merged">M merged</span></td><td>11-29 .. 11-29</td><td class="num">8</td><td class="num">+239 -30</td><td class="num">3</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-3">feat/shell-prompt</a></td><td>#3</td><td><span class="state merged">M merged</span></td><td>11-29 .. 11-29</td><td class="num">2</td><td class="num">+147 -1</td><td class="num">3</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-4">ci/eval-minimal</a></td><td>#4</td><td><span class="state merged">M merged</span></td><td>11-29 .. 11-29</td><td class="num">4</td><td class="num">+299 -16</td><td class="num">1</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-5">feat/software-stacks-and-bambu-studio</a></td><td>#5</td><td><span class="state merged">M merged</span></td><td>11-29 .. 11-29</td><td class="num">9</td><td class="num">+548 -71</td><td class="num">1</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-6">feat/gaming</a></td><td>#6</td><td><span class="state merged">M merged</span></td><td>12-06 .. 12-06</td><td class="num">4</td><td class="num">+312 -8</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-7">feat/vrcdev-stack</a></td><td>#7</td><td><span class="state merged">M merged</span></td><td>12-06 .. 12-06</td><td class="num">1</td><td class="num">+31 -2</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-8">feat/spotify-stack</a></td><td>#8</td><td><span class="state merged">M merged</span></td><td>12-06 .. 12-06</td><td class="num">1</td><td class="num">+31 -7</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-9">ccr-61c344e1-7dkude</a></td><td>#9</td><td><span class="state merged">M merged</span></td><td>12-06 .. 12-07</td><td class="num">2</td><td class="num">+209 -8</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-10">feat/telemetry-system-wide</a></td><td>#10</td><td><span class="state merged">M merged</span></td><td>12-11 .. 12-12</td><td class="num">2</td><td class="num">+150 -34</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-11">feat/orca</a></td><td>#11</td><td><span class="state merged">M merged</span></td><td>12-12 .. 12-12</td><td class="num">2</td><td class="num">+334 -3</td><td class="num">1</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-12">fix/starship-1.28.0</a></td><td>#12</td><td><span class="state merged">M merged</span></td><td>12-12 .. 12-12</td><td class="num">1</td><td class="num">+13 -8</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-14">feat/vm-container-verify</a></td><td>#14</td><td><span class="state merged">M merged</span></td><td>12-12 .. 12-12</td><td class="num">3</td><td class="num">+313 -0</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-15">fix/vm-container-followup</a></td><td>#15</td><td><span class="state merged">M merged</span></td><td>12-12 .. 12-12</td><td class="num">2</td><td class="num">+21 -18</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-16">docs/reorganize-documentation</a></td><td>#16</td><td><span class="state merged">M merged</span></td><td>12-12 .. 12-12</td><td class="num">1</td><td class="num">+354 -353</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-17">feat/steam-flatpak</a></td><td>#17</td><td><span class="state merged">M merged</span></td><td>12-12 .. 12-12</td><td class="num">1</td><td class="num">+111 -66</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-18">fix/orca-wayland-clipboard</a></td><td>#18</td><td><span class="state merged">M merged</span></td><td>12-12 .. 12-12</td><td class="num">1</td><td class="num">+5 -1</td><td class="num">0</td><td></td><td></td></tr><tr><td>nixos-config</td><td><a href="#item-sabas0ba__nixos-config__pr-19">feat/binary-viewers</a></td><td>#19</td><td><span class="state merged">M merged</span></td><td>12-12 .. 12-12</td><td class="num">1</td><td class="num">+4 -1</td><td class="num">0</td><td></td><td></td></tr><tr><td>printables</td><td><a href="#item-sabas0ba__printables__pr-10">ccr-44dc0b6e-df7haj</a></td><td>#10</td><td><span class="state merged">M merged</span></td><td>10-20 .. 10-20</td><td class="num">2</td><td class="num">+739 -25</td><td class="num">1</td><td></td><td></td></tr><tr><td>printables</td><td><a href="#item-sabas0ba__printables__pr-11">fix/cmf-watch-dock-fit</a></td><td>#11</td><td><span class="state merged">M merged</span></td><td>10-24 .. 10-24</td><td class="num">2</td><td class="num">+184 -186</td><td class="num">2</td><td></td><td></td></tr><tr><td>printables</td><td><a href="#item-sabas0ba__printables__pr-12">ccr-47ebc950-w8bwz7</a></td><td>#12</td><td><span class="state merged">M merged</span></td><td>10-24 .. 10-26</td><td class="num">3</td><td class="num">+16669 -4630</td><td class="num">1</td><td></td><td></td></tr><tr><td>printables</td><td><a href="#item-sabas0ba__printables__pr-13">dependabot/uv/uv-059cbac841</a></td><td>#13</td><td><span class="state open">&gt; open</span></td><td>11-29 .. 11-29</td><td class="num">1</td><td class="num">+24 -19</td><td class="num">0</td><td></td><td></td></tr><tr><td>stone</td><td><a href="#item-sabas0ba__stone__pr-117">claude/opus5-phrasing-cleanup-1w4uvj</a></td><td>#117</td><td><span class="state merged">M merged</span></td><td>10-21 .. 10-22</td><td class="num">8</td><td class="num">+17279 -361</td><td class="num">11</td><td></td><td></td></tr><tr><td>stone</td><td><a href="#item-sabas0ba__stone__pr-118">claude/opus5-phrasing-cleanup-1w4uvj</a></td><td>#118</td><td><span class="state merged">M merged</span></td><td>10-22 .. 10-24</td><td class="num">7</td><td class="num">+3145 -88</td><td class="num">12</td><td></td><td></td></tr><tr><td>stone</td><td><a href="#item-sabas0ba__stone__pr-119">claude/opus5-phrasing-cleanup-1w4uvj</a></td><td>#119</td><td><span class="state merged">M merged</span></td><td>10-26 .. 10-28</td><td class="num">3</td><td class="num">+2655 -21</td><td class="num">3</td><td></td><td></td></tr><tr><td>stone</td><td><a href="#item-sabas0ba__stone__pr-120">claude/opus5-phrasing-cleanup-1w4uvj</a></td><td>#120</td><td><span class="state merged">M merged</span></td><td>10-28 .. 12-01</td><td class="num">6</td><td class="num">+6309 -1742</td><td class="num">7</td><td></td><td></td></tr><tr><td>stone</td><td><a href="#item-sabas0ba__stone__pr-121">claude/opus5-phrasing-cleanup-1w4uvj</a></td><td>#121</td><td><span class="state merged">M merged</span></td><td>12-01 .. 12-12</td><td class="num">4</td><td class="num">+6157 -91</td><td class="num">1</td><td></td><td></td></tr><tr><td>stone</td><td><a href="#item-sabas0ba__stone__pr-122">ci/drop-scheduled-run</a></td><td>#122</td><td><span class="state merged">M merged</span></td><td>12-11 .. 12-12</td><td class="num">1</td><td class="num">+19 -14</td><td class="num">0</td><td></td><td></td></tr><tr><td>tang_primer_20k_case</td><td><a href="#item-sabas0ba__tang_5Fprimer_5F20k_5Fcase__pr-2">dependabot/pip/pip-11b375465a</a></td><td>#2</td><td><span class="state open">&gt; open</span></td><td>11-29 .. 11-29</td><td class="num">1</td><td class="num">+1 -1</td><td class="num">0</td><td></td><td></td></tr><tr><td>typedsolid</td><td><a href="#item-sabas0ba__typedsolid__pr-29">claude/pr-nashi-code-kakunin-1s5kxw</a></td><td>#29</td><td><span class="state merged">M merged</span></td><td>10-13 .. 10-21</td><td class="num">4</td><td class="num">+3499 -90</td><td class="num">3</td><td></td><td></td></tr><tr><td>typedsolid</td><td><a href="#item-sabas0ba__typedsolid__pr-30">claude/pr-nashi-code-kakunin-1s5kxw</a></td><td>#30</td><td><span class="state merged">M merged</span></td><td>10-21 .. 10-22</td><td class="num">1</td><td class="num">+432 -34</td><td class="num">1</td><td></td><td></td></tr><tr><td>typedsolid</td><td><a href="#item-sabas0ba__typedsolid__pr-31">claude/pr-nashi-code-kakunin-1s5kxw</a></td><td>#31</td><td><span class="state merged">M merged</span></td><td>10-22 .. 10-26</td><td class="num">2</td><td class="num">+1354 -55</td><td class="num">4</td><td></td><td></td></tr><tr><td>typedsolid</td><td><a href="#item-sabas0ba__typedsolid__pr-32">claude/pr-nashi-code-kakunin-1s5kxw</a></td><td>#32</td><td><span class="state merged">M merged</span></td><td>10-26 .. 10-30</td><td class="num">2</td><td class="num">+2159 -662</td><td class="num">3</td><td></td><td></td></tr><tr><td>typedsolid</td><td><a href="#item-sabas0ba__typedsolid__pr-33">claude/pr-nashi-code-kakunin-1s5kxw</a></td><td>#33</td><td><span class="state merged">M merged</span></td><td>12-01 .. 12-01</td><td class="num">2</td><td class="num">+2984 -2006</td><td class="num">3</td><td></td><td></td></tr><tr><td>variscite</td><td><a href="#item-sabas0ba__variscite__pr-7">feat/tang-linux-boot</a></td><td>#7</td><td><span class="state merged">M merged</span></td><td>10-11 .. 11-29</td><td class="num">14</td><td class="num">+10129 -1341</td><td class="num">13</td><td></td><td></td></tr><tr><td>variscite</td><td><a href="#item-sabas0ba__variscite__pr-8">ci/drop-scheduled-run</a></td><td>#8</td><td><span class="state merged">M merged</span></td><td>12-11 .. 12-12</td><td class="num">1</td><td class="num">+8 -9</td><td class="num">0</td><td></td><td></td></tr><tr><td>vrc_sabaprops</td><td><a href="#item-sabas0ba__vrc_5Fsabaprops__pr-34">feat/liquid-contact-transfer</a></td><td>#34</td><td><span class="state merged">M merged</span></td><td>10-12 .. 11-29</td><td class="num">10</td><td class="num">+4041 -70</td><td class="num">4</td><td></td><td></td></tr></tbody></table>
+<h2>details</h2>
+<section class="item" id="item-sabas0ba__deco__pr-118"><h3><span class="state open">&gt;</span> dependabot/cargo/graphics-1472c9d87f <span class="muted">#118 open 08-26 .. 10-28 1 commit +27 -17</span></h3><dl><dt>repo</dt><dd>sabas0ba/deco</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>b76052a0d642</code></dd><dt>ahead / behind</dt><dd>1 / 7</dd><dt>title</dt><dd>build: bump wgpu from 30.0.0 to 30.0.1 in the graphics group across 1 directory</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>build 1</dd><dt>paths</dt><dd>.</dd></dl><details><summary>commits (1)</summary><ul><li><code>b76052a</code> 2026-10-28 build: bump wgpu <span class="muted">+27 -17</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__deco__pr-140"><h3><span class="state open">&gt;</span> dependabot/cargo/thiserror-2.0.21 <span class="muted">#140 open 09-30 .. 10-22 1 commit +22 -22</span></h3><dl><dt>repo</dt><dd>sabas0ba/deco</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>23d5737d22f6</code></dd><dt>ahead / behind</dt><dd>1 / 13</dd><dt>title</dt><dd>build: bump thiserror from 2.0.20 to 2.0.21</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>build 1</dd><dt>paths</dt><dd>.</dd></dl><details><summary>commits (1)</summary><ul><li><code>23d5737</code> 2026-10-22 build: bump thiserror from 2.0.20 to 2.0.21 <span class="muted">+22 -22</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__deco__pr-156"><h3><span class="state merged">M</span> claude/deco-opus-readability-htotz8 <span class="muted">#156 merged 10-16 .. 10-22 3 commits +15629 -52</span></h3><dl><dt>repo</dt><dd>sabas0ba/deco</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>2b8f9a460a96</code></dd><dt>title</dt><dd>feat: files.encoding with an in-house WHATWG implementation</dd><dt>comments</dt><dd>6</dd><dt>commit types</dt><dd>build 1, feat 1, fix 1</dd><dt>paths</dt><dd>crates/deco-encoding, crates/deco-tui, crates/deco-e2e</dd></dl><details><summary>commits (3)</summary><ul><li><code>32da19e</code> 2026-10-16 fix(encoding): save user-defined Shift_JIS, keep reload encoding <span class="muted">+65 -12</span></li><li><code>7f94c5d</code> 2026-10-16 feat: read and write files in the encoding files.encoding names <span class="muted">+15504 -32</span></li><li><code>2b8f9a4</code> 2026-10-20 build(deps): update zip to 9.0.3 <span class="muted">+60 -8</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__deco__pr-157"><h3><span class="state merged">M</span> claude/deco-opus-readability-htotz8 <span class="muted">#157 merged 10-26 .. 10-28 5 commits +2147 -384</span></h3><dl><dt>repo</dt><dd>sabas0ba/deco</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>7ebb737c9556</code></dd><dt>title</dt><dd>feat: encoding commands, remote tree changes, terminals, incremental LSP sync</dd><dt>comments</dt><dd>5</dd><dt>commit types</dt><dd>feat 4, fix 1</dd><dt>paths</dt><dd>crates/deco-editor, crates/deco-remote, crates/deco-tui</dd></dl><details><summary>commits (5)</summary><ul><li><code>285d2cf</code> 2026-10-26 fix: read remote folders by kind, refuse encodings in remote sessions <span class="muted">+125 -7</span></li><li><code>4473c46</code> 2026-10-26 feat(remote): create, rename and delete from the tree on the remote <span class="muted">+758 -184</span></li><li><code>7ebb737</code> 2026-10-26 feat(lsp): send changed ranges to servers that ask for them <span class="muted">+310 -14</span></li><li><code>b17d437</code> 2026-10-26 feat(encoding): reopen or save a file in a chosen encoding <span class="muted">+477 -30</span></li><li><code>fbdfcff</code> 2026-10-26 feat(terminal): run several terminals in the panel <span class="muted">+477 -149</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__deco__pr-158"><h3><span class="state open">&gt;</span> claude/deco-opus-readability-htotz8 <span class="muted">#158 open 10-30 .. 12-12 13 commits +5300 -1855</span></h3><dl><dt>repo</dt><dd>sabas0ba/deco</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>208cde733acd</code></dd><dt>ahead / behind</dt><dd>13 / 2</dd><dt>title</dt><dd>feat: GPU frontend on the shared renderer, and the mouse in both frontends</dd><dt>comments</dt><dd>11</dd><dt>commit types</dt><dd>fix 7, chore 2, feat 2, ci 1, test 1</dd><dt>paths</dt><dd>crates/deco-gui, xtask/src, crates/deco-tui</dd></dl><details><summary>commits (13)</summary><ul><li><code>485c4b3</code> 2026-10-30 feat(gui): draw the terminal frontend&#x27;s screen in the window <span class="muted">+693 -1559</span></li><li><code>87ceb3a</code> 2026-10-31 feat: the mouse in both frontends <span class="muted">+2024 -37</span></li><li><code>bdf383b</code> 2026-11-01 fix: keep the wheel&#x27;s scroll, clusters in the grid, tab and button hits <span class="muted">+115 -55</span></li><li><code>01d062e</code> 2026-11-30 test(gui): run the window in a container and record what it shows <span class="muted">+1936 -10</span></li><li><code>1ef6c36</code> 2026-11-30 fix(gui): draw the text, in a monospace face <span class="muted">+206 -19</span></li><li><code>a3ae897</code> 2026-12-01 fix(test): find example binaries with Cargo&#x27;s new build layout <span class="muted">+48 -57</span></li><li><code>3dc4218</code> 2026-12-10 fix(tui): give the terminal back when a release build panics <span class="muted">+98 -22</span></li><li><code>bf0a52f</code> 2026-12-10 fix(gui): report a release or drag outside the grid at its edge <span class="muted">+55 -2</span></li><li><code>208cde7</code> 2026-12-12 chore: merge main to take the removal of the scheduled run from #159 <span class="muted">+37 -44</span></li><li><code>7fc80fe</code> 2026-12-12 fix(xtask): build gui-check on hosts without std::os::unix <span class="muted">+17 -4</span></li><li><code>cda8bce</code> 2026-12-12 ci(xtask): repeat the end of deco.log when gui-check fails <span class="muted">+23 -0</span></li><li><code>e7a4863</code> 2026-12-12 chore: merge main to take the test fix from #160 <span class="muted">+41 -45</span></li><li><code>fad98f9</code> 2026-12-12 fix(gui): open the palette with the Linux keymap in the chrome test <span class="muted">+7 -1</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__deco__pr-159"><h3><span class="state merged">M</span> ci/drop-scheduled-run <span class="muted">#159 merged 12-11 .. 12-12 2 commits +82 -102</span></h3><dl><dt>repo</dt><dd>sabas0ba/deco</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>3efe4cf9d68d</code></dd><dt>title</dt><dd>ci: stop the daily scheduled run</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>ci 1, other 1</dd><dt>paths</dt><dd>.github/workflows, crates/deco-e2e, crates/deco-lsp</dd></dl><details><summary>commits (2)</summary><ul><li><code>b63f86d</code> 2026-12-11 ci: stop the daily scheduled run <span class="muted">+37 -44</span></li><li><code>3efe4cf</code> 2026-12-12 Merge remote-tracking branch &#x27;origin/main&#x27; into ci/drop-scheduled-run <span class="muted">+45 -58</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__deco__pr-160"><h3><span class="state merged">M</span> fix/e2e-find-language-server-example <span class="muted">#160 merged 12-11 .. 12-12 1 commit +45 -58</span></h3><dl><dt>repo</dt><dd>sabas0ba/deco</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>5526c1590c5d</code></dd><dt>title</dt><dd>test: find example binaries under the newer Cargo layout</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>test 1</dd><dt>paths</dt><dd>crates/deco-e2e, crates/deco-lsp</dd></dl><details><summary>commits (1)</summary><ul><li><code>5526c15</code> 2026-12-11 test: find example binaries under the newer Cargo layout <span class="muted">+45 -58</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__deco__pr-161"><h3><span class="state open">&gt;</span> dependabot/cargo/zip-9.0.5 <span class="muted">#161 open 12-12 .. 12-12 1 commit +2 -2</span></h3><dl><dt>repo</dt><dd>sabas0ba/deco</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>87e27c0987a5</code></dd><dt>ahead / behind</dt><dd>1 / 2</dd><dt>title</dt><dd>build: bump zip from 9.0.3 to 9.0.5</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>build 1</dd><dt>paths</dt><dd>.</dd></dl><details><summary>commits (1)</summary><ul><li><code>87e27c0</code> 2026-12-12 build: bump zip from 9.0.3 to 9.0.5 <span class="muted">+2 -2</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__deco__pr-162"><h3><span class="state merged">M</span> ci/dependabot-checks <span class="muted">#162 merged 12-12 .. 12-12 1 commit +34 -8</span></h3><dl><dt>repo</dt><dd>sabas0ba/deco</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>f64f7c62cf31</code></dd><dt>title</dt><dd>ci: run msrv and supply-chain on dependabot cargo updates</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>ci 1</dd><dt>paths</dt><dd>.github/workflows, .</dd></dl><details><summary>commits (1)</summary><ul><li><code>f64f7c6</code> 2026-12-12 ci: run msrv and supply-chain on dependabot cargo updates <span class="muted">+34 -8</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__dev-trend__pr-7"><h3><span class="state merged">M</span> ccr-41a4c240-oompxw <span class="muted">#7 merged 10-15 .. 10-20 6 commits +489 -146</span></h3><dl><dt>repo</dt><dd>sabas0ba/dev-trend</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>2f52e70feb4a</code></dd><dt>title</dt><dd>feat: composite actions for report generation in a separate repository (stage 7)</dd><dt>comments</dt><dd>3</dd><dt>commit types</dt><dd>ci 2, build 1, docs 1, refactor 1, test 1</dd><dt>paths</dt><dd>.github/workflows, scripts, docs</dd></dl><details><summary>commits (6)</summary><ul><li><code>2577af4</code> 2026-10-15 test: verify script conventions and repository config <span class="muted">+17 -0</span></li><li><code>2f52e70</code> 2026-10-15 refactor: provide composite actions instead of an in-repo report workflow <span class="muted">+180 -116</span></li><li><code>528f462</code> 2026-10-15 ci: run the summarize step between prepare and render <span class="muted">+44 -15</span></li><li><code>877cbf5</code> 2026-10-15 build: run shellcheck in lint and format scripts with shfmt <span class="muted">+7 -4</span></li><li><code>97d1761</code> 2026-10-15 ci: add weekly report workflow and data branch scripts <span class="muted">+213 -0</span></li><li><code>a32bdb7</code> 2026-10-15 docs: describe the report workflow and mark stage 7 complete <span class="muted">+28 -11</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__dev-trend__pr-9"><h3><span class="state closed">X</span> ccr-41a4c240-oompxw <span class="muted">#9 closed 10-20 .. 10-22 2 commits +65 -12</span></h3><dl><dt>repo</dt><dd>sabas0ba/dev-trend</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>b5905072e8d1</code></dd><dt>title</dt><dd>fix: skip branches without a common ancestor instead of failing</dd><dt>comments</dt><dd>5</dd><dt>commit types</dt><dd>fix 2</dd><dt>paths</dt><dd>src/devtrend, tests, tests/fixtures</dd></dl><details><summary>commits (2)</summary><ul><li><code>63a0473</code> 2026-10-20 fix: skip branches without a common ancestor instead of failing <span class="muted">+44 -9</span></li><li><code>b590507</code> 2026-10-22 fix: treat only the no-common-ancestor 404 as an orphan branch <span class="muted">+21 -3</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__dev-trend__pr-8"><h3><span class="state merged">M</span> fix/unrelated-github-histories <span class="muted">#8 merged 10-20 .. 10-26 2 commits +367 -21</span></h3><dl><dt>repo</dt><dd>sabas0ba/dev-trend</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>e484e0b216a3</code></dd><dt>title</dt><dd>fix: continue collection when Git histories are unrelated</dd><dt>comments</dt><dd>2</dd><dt>commit types</dt><dd>fix 2</dd><dt>paths</dt><dd>tests, src/devtrend, tests/fixtures</dd></dl><details><summary>commits (2)</summary><ul><li><code>7bd02bc</code> 2026-10-20 fix: continue collection for unrelated Git histories <span class="muted">+246 -10</span></li><li><code>e484e0b</code> 2026-10-20 fix: exclude unrelated branches from snapshot recovery <span class="muted">+121 -11</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__dev-trend-example__pr-1"><h3><span class="state merged">M</span> ccr-41a4c240-oompxw <span class="muted">#1 merged 10-22 .. 10-26 2 commits +172 -6</span></h3><dl><dt>repo</dt><dd>sabas0ba/dev-trend-example</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>af0825dd7c69</code></dd><dt>title</dt><dd>ci: publish the public dev-trend report with GitHub Pages</dd><dt>comments</dt><dd>4</dd><dt>commit types</dt><dd>ci 2</dd><dt>paths</dt><dd>., .github/workflows, docs</dd></dl><details><summary>commits (2)</summary><ul><li><code>ffcbc7e</code> 2026-10-22 ci: publish the public dev-trend report with GitHub Pages <span class="muted">+167 -1</span></li><li><code>af0825d</code> 2026-10-26 ci: pin dev-trend actions to the main commit with the unrelated-history fix <span class="muted">+5 -5</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__dotfiles__pr-48"><h3><span class="state merged">M</span> claude/pr1-continuation-amv60m <span class="muted">#48 merged 10-15 .. 10-20 2 commits +27 -1</span></h3><dl><dt>repo</dt><dd>sabas0ba/dotfiles</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>fb4a22c9c30c</code></dd><dt>title</dt><dd>feat(home): add the agent home target for tidyy sandbox containers</dd><dt>comments</dt><dd>4</dd><dt>commit types</dt><dd>docs 1, feat 1</dd><dt>paths</dt><dd>docs, .</dd></dl><details><summary>commits (2)</summary><ul><li><code>125c299</code> 2026-10-15 feat(home): add the agent home target for tidyy sandbox containers <span class="muted">+13 -0</span></li><li><code>fb4a22c</code> 2026-10-20 docs(home): document the tidyy --home-files route for the agent target <span class="muted">+14 -1</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__dotfiles__pr-49"><h3><span class="state merged">M</span> claude/pr1-continuation-amv60m <span class="muted">#49 merged 10-20 .. 11-29 1 commit +1 -1</span></h3><dl><dt>repo</dt><dd>sabas0ba/dotfiles</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>5a9fd03ddcbf</code></dd><dt>title</dt><dd>docs(home): note that replacing the agent volume discards agent state</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>docs 1</dd><dt>paths</dt><dd>docs</dd></dl><details><summary>commits (1)</summary><ul><li><code>5a9fd03</code> 2026-10-20 docs(home): note that replacing the agent volume discards agent state <span class="muted">+1 -1</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__dotfiles__pr-50"><h3><span class="state merged">M</span> feat/antigravity-support <span class="muted">#50 merged 10-24 .. 11-21 3 commits +199 -54</span></h3><dl><dt>repo</dt><dd>sabas0ba/dotfiles</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>ee769ffdb142</code></dd><dt>title</dt><dd>feat: Antigravity 向けの共通規約入口と設定・telemetry 手順を追加する</dd><dt>comments</dt><dd>2</dd><dt>commit types</dt><dd>fix 2, feat 1</dd><dt>paths</dt><dd>docs, scripts, nix</dd></dl><details><summary>commits (3)</summary><ul><li><code>368b509</code> 2026-10-24 feat: Antigravity 向けの共通規約入口と設定・telemetry 手順を追加する <span class="muted">+120 -18</span></li><li><code>c9eac2e</code> 2026-10-24 fix(antigravity): correct telemetry guidance and cloud rules deployment <span class="muted">+48 -31</span></li><li><code>ee769ff</code> 2026-10-24 fix(antigravity): tighten permission guidance, trust scope, and rules size check <span class="muted">+31 -5</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__dowel_5Fexamples__pr-37"><h3><span class="state merged">M</span> ci/drop-scheduled-run <span class="muted">#37 merged 12-11 .. 12-12 2 commits +8 -26</span></h3><dl><dt>repo</dt><dd>sabas0ba/dowel_examples</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>4e818c78b873</code></dd><dt>title</dt><dd>ci: stop the monthly scheduled release check</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>ci 2</dd><dt>paths</dt><dd>.github/workflows, docs</dd></dl><details><summary>commits (2)</summary><ul><li><code>337bbbc</code> 2026-12-11 ci: stop the monthly scheduled release check <span class="muted">+5 -25</span></li><li><code>4e818c7</code> 2026-12-11 ci: pin the verify runner to ubuntu-24.04 <span class="muted">+3 -1</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__easyfbt__pr-2"><h3><span class="state closed">X</span> dependabot/github_actions/actions/setup-python-7.0.0 <span class="muted">#2 closed 08-06 .. 10-29 1 commit +3 -3</span></h3><dl><dt>repo</dt><dd>sabas0ba/easyfbt</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>812dd540a3a0</code></dd><dt>title</dt><dd>Build(deps): Bump actions/setup-python from 6.3.0 to 7.0.0</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>other 1</dd><dt>paths</dt><dd>.github/workflows</dd></dl><details><summary>commits (1)</summary><ul><li><code>812dd54</code> 2026-08-06 Build(deps): Bump actions/setup-python from 6.3.0 to 7.0.0 <span class="muted">+3 -3</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__easyfbt__pr-8"><h3><span class="state open">&gt;</span> dependabot/github_actions/actions/setup-python-7.1.0 <span class="muted">#8 open 10-29 .. 10-29 1 commit +3 -3</span></h3><dl><dt>repo</dt><dd>sabas0ba/easyfbt</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>f4abde313436</code></dd><dt>ahead / behind</dt><dd>1 / 0</dd><dt>title</dt><dd>Build(deps): Bump actions/setup-python from 6.3.0 to 7.1.0</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>other 1</dd><dt>paths</dt><dd>.github/workflows</dd></dl><details><summary>commits (1)</summary><ul><li><code>f4abde3</code> 2026-10-29 Build(deps): Bump actions/setup-python from 6.3.0 to 7.1.0 <span class="muted">+3 -3</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__kicad_5Fskills__pr-34"><h3><span class="state closed">X</span> dependabot/uv/python-8dbdf7cba2 <span class="muted">#34 closed 10-13 .. 10-26 1 commit +123 -98</span></h3><dl><dt>repo</dt><dd>sabas0ba/kicad_skills</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>ca620b78b933</code></dd><dt>title</dt><dd>deps: bump the python group across 1 directory with 4 updates</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>other 1</dd><dt>paths</dt><dd>., docker</dd></dl><details><summary>commits (1)</summary><ul><li><code>ca620b7</code> 2026-10-13 deps: bump the python group across 1 directory with 4 updates <span class="muted">+123 -98</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__kicad_5Fskills__pr-35"><h3><span class="state closed">X</span> dependabot/github_actions/actions-32e50ce78a <span class="muted">#35 closed 10-13 .. 10-26 1 commit +5 -5</span></h3><dl><dt>repo</dt><dd>sabas0ba/kicad_skills</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>224bfe3d9a28</code></dd><dt>title</dt><dd>ci: bump the actions group across 1 directory with 2 updates</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>ci 1</dd><dt>paths</dt><dd>.github/workflows</dd></dl><details><summary>commits (1)</summary><ul><li><code>224bfe3</code> 2026-10-13 ci: bump the actions group across 1 directory with 2 updates <span class="muted">+5 -5</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__kicad_5Fskills__pr-36"><h3><span class="state open">&gt;</span> dependabot/github_actions/actions-c5c917b3c8 <span class="muted">#36 open 10-26 .. 10-26 1 commit +7 -7</span></h3><dl><dt>repo</dt><dd>sabas0ba/kicad_skills</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>d9e53028a17b</code></dd><dt>ahead / behind</dt><dd>1 / 0</dd><dt>title</dt><dd>ci: bump the actions group across 1 directory with 3 updates</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>ci 1</dd><dt>paths</dt><dd>.github/workflows</dd></dl><details><summary>commits (1)</summary><ul><li><code>d9e5302</code> 2026-10-26 ci: bump the actions group across 1 directory with 3 updates <span class="muted">+7 -7</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__kicad_5Fskills__pr-37"><h3><span class="state closed">X</span> dependabot/uv/python-83746162d3 <span class="muted">#37 closed 10-26 .. 11-02 1 commit +129 -104</span></h3><dl><dt>repo</dt><dd>sabas0ba/kicad_skills</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>36a7d7b61b60</code></dd><dt>title</dt><dd>deps: bump the python group across 1 directory with 5 updates</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>other 1</dd><dt>paths</dt><dd>., docker</dd></dl><details><summary>commits (1)</summary><ul><li><code>36a7d7b</code> 2026-10-26 deps: bump the python group across 1 directory with 5 updates <span class="muted">+129 -104</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__kicad_5Fskills__pr-38"><h3><span class="state closed">X</span> dependabot/uv/python-1b0665e32c <span class="muted">#38 closed 11-02 .. 11-30 1 commit +134 -109</span></h3><dl><dt>repo</dt><dd>sabas0ba/kicad_skills</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>d9920e02d617</code></dd><dt>title</dt><dd>deps: bump the python group across 1 directory with 6 updates</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>other 1</dd><dt>paths</dt><dd>., docker</dd></dl><details><summary>commits (1)</summary><ul><li><code>d9920e0</code> 2026-11-02 deps: bump the python group across 1 directory with 6 updates <span class="muted">+134 -109</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__kicad_5Fskills__pr-39"><h3><span class="state open">&gt;</span> dependabot/uv/python-075a6b552d <span class="muted">#39 open 11-30 .. 11-30 1 commit +221 -191</span></h3><dl><dt>repo</dt><dd>sabas0ba/kicad_skills</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>a09676735551</code></dd><dt>ahead / behind</dt><dd>1 / 0</dd><dt>title</dt><dd>deps: bump the python group across 1 directory with 8 updates</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>other 1</dd><dt>paths</dt><dd>., docker</dd></dl><details><summary>commits (1)</summary><ul><li><code>a096767</code> 2026-11-30 deps: bump the python group across 1 directory with 8 updates <span class="muted">+221 -191</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-1"><h3><span class="state merged">M</span> feat/add-host-e14 <span class="muted">#1 merged 11-29 .. 11-29 4 commits +91 -3</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>160b095605b1</code></dd><dt>title</dt><dd>feat(e14): ThinkPad E14 Gen 5 ホスト構成を追加する</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>feat 3, docs 1</dd><dt>paths</dt><dd>hosts/e14, ., docs</dd></dl><details><summary>commits (4)</summary><ul><li><code>01c3c4a</code> 2026-11-29 feat(e14): Secure Boot と TPM2 自動解除の設定を追加する <span class="muted">+6 -0</span></li><li><code>160b095</code> 2026-11-29 docs(setup): TPM2 の PIN オプション記載を任意運用に合わせて整理する <span class="muted">+2 -2</span></li><li><code>8085032</code> 2026-11-29 feat(e14): 指紋センサとカバー・電源ボタンの電源管理設定を追加する <span class="muted">+21 -0</span></li><li><code>92e774c</code> 2026-11-29 feat(e14): e14 ホストの初期構成を追加する <span class="muted">+62 -1</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-2"><h3><span class="state merged">M</span> feat/remote-base <span class="muted">#2 merged 11-29 .. 11-29 8 commits +239 -30</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>417e23a55ecc</code></dd><dt>title</dt><dd>feat(remote): オンデマンド SSH・ファイル転送・RDP 基盤と Alt+Tab ウィンドウ切替を追加する</dd><dt>comments</dt><dd>3</dd><dt>commit types</dt><dd>feat 6, docs 1, fix 1</dd><dt>paths</dt><dd>modules/nixos, docs, home</dd></dl><details><summary>commits (8)</summary><ul><li><code>3bdb7d1</code> 2026-11-29 feat(home): リモート作業用に rsync・sshfs・gnome-connections を追加する <span class="muted">+5 -2</span></li><li><code>417e23a</code> 2026-11-29 fix(ssh): TCP 22 のファイアウォール許可を sshd の起動状態へ連動させる <span class="muted">+93 -10</span></li><li><code>55c14d2</code> 2026-11-29 feat(ssh): e14 のリモート接続用 SSH 公開鍵を登録する <span class="muted">+1 -0</span></li><li><code>686ffa6</code> 2026-11-29 feat(ssh): Avahi mDNS と programs.ssh でホスト名によるローカル接続を有効化する <span class="muted">+57 -15</span></li><li><code>8b503f9</code> 2026-11-29 feat(ssh): o25l のリモート接続用 SSH 公開鍵を登録する <span class="muted">+3 -1</span></li><li><code>8ba8f74</code> 2026-11-29 feat(ssh): 公開鍵専用・通常停止のオンデマンド SSH モジュールを追加する <span class="muted">+32 -0</span></li><li><code>d19602b</code> 2026-11-29 feat(home): Alt+Tab を全ウィンドウの最近使用順・プレビュー表示へ変更する <span class="muted">+11 -0</span></li><li><code>e70d0de</code> 2026-11-29 docs: e14 導入完了の反映とオンデマンド SSH・RDP 運用手順を追記する <span class="muted">+37 -2</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-3"><h3><span class="state merged">M</span> feat/shell-prompt <span class="muted">#3 merged 11-29 .. 11-29 2 commits +147 -1</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>51277285aa80</code></dd><dt>title</dt><dd>feat(shell): Starship v1.27.0 による 2 行プロンプトと nixos-config rev・sshd 状態表示を追加する</dd><dt>comments</dt><dd>3</dd><dt>commit types</dt><dd>feat 2</dd><dt>paths</dt><dd>modules/home, pkgs, .</dd></dl><details><summary>commits (2)</summary><ul><li><code>08c5970</code> 2026-11-29 feat(pkgs): 脆弱性修正済みの Starship v1.27.0 を digest 固定パッケージとして追加する <span class="muted">+41 -0</span></li><li><code>5127728</code> 2026-11-29 feat(shell): Starship 2 行プロンプトと適用中 nixos-config rev 表示を追加する <span class="muted">+106 -1</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-4"><h3><span class="state merged">M</span> ci/eval-minimal <span class="muted">#4 merged 11-29 .. 11-29 4 commits +299 -16</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>f24f08e0d7d5</code></dd><dt>title</dt><dd>ci: 最小構成評価チェック eval-minimal と 2 VM E2E テストを追加する</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>fix 2, ci 1, test 1</dd><dt>paths</dt><dd>tests, .github/workflows, .</dd></dl><details><summary>commits (4)</summary><ul><li><code>462b3c9</code> 2026-11-29 fix(base): btrfs マウントが存在するホストのみ autoScrub を既定有効化する <span class="muted">+8 -2</span></li><li><code>722d56c</code> 2026-11-29 test(e2e): 2 VM 構成の NixOS E2E テストと E2E CI ワークフローを追加する <span class="muted">+244 -0</span></li><li><code>871382e</code> 2026-11-29 ci(flake): base.nix・ssh.nix の最小構成評価チェック eval-minimal を追加する <span class="muted">+24 -0</span></li><li><code>f24f08e</code> 2026-11-29 fix(e2e): ssh の stdin 奪取によるデッドロックを防ぎ各層へタイムアウトを設定する <span class="muted">+23 -14</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-5"><h3><span class="state merged">M</span> feat/software-stacks-and-bambu-studio <span class="muted">#5 merged 11-29 .. 11-29 9 commits +548 -71</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>bd5d9cde0b0b</code></dd><dt>title</dt><dd>feat: ソフトウェアスタック分割、Bambu Studio・Discord・VS Code v1.147.0・Antigravity IDE v2.7.0・direnv 対応を追加する</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>feat 5, docs 2, fix 2</dd><dt>paths</dt><dd>pkgs, modules/home, .</dd></dl><details><summary>commits (9)</summary><ul><li><code>0491eef</code> 2026-11-29 feat(home): communication スタックを追加し Discord 1.0.159 を導入する <span class="muted">+29 -3</span></li><li><code>3338877</code> 2026-11-29 feat(direnv): nix-direnv の GC 耐性設定と本リポジトリ向け .envrc を追加する <span class="muted">+7 -0</span></li><li><code>431084a</code> 2026-11-29 feat(home): ソフトウェア構成を用途別スタックへ分割し 3dp スタックと openssl を追加する <span class="muted">+112 -23</span></li><li><code>5119eb3</code> 2026-11-29 feat(dev): VS Code を digest 固定の v1.147.0 へ更新する <span class="muted">+47 -3</span></li><li><code>5cd7d56</code> 2026-11-29 docs: README の構成一覧を表形式へ整理し Mermaid 記法の互換性を上げる <span class="muted">+15 -30</span></li><li><code>7b364d7</code> 2026-11-29 feat(3dp): Bambu Studio v02.09.01.70 の digest 固定 AppImage パッケージを追加する <span class="muted">+88 -0</span></li><li><code>7d84c10</code> 2026-11-29 docs: README と docs/index.md に Mermaid の構成図・モジュール依存関係図を追加する <span class="muted">+155 -9</span></li><li><code>bd5d9cd</code> 2026-11-29 fix(gnome): Tiling Assistant でタイルグループの一括前面化（enable-raise-tile-group）を無効化する <span class="muted">+2 -0</span></li><li><code>ce5bf1c</code> 2026-11-29 fix(dev): 証明書期限切れの antigravity 1.23.2 を Antigravity IDE v2.7.0 へ更新する <span class="muted">+93 -3</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-6"><h3><span class="state merged">M</span> feat/gaming <span class="muted">#6 merged 12-06 .. 12-06 4 commits +312 -8</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>4823d016540f</code></dd><dt>title</dt><dd>feat(gaming): 専用ユーザで隔離した Steam・VRChat・WiVRn 環境を追加する</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>feat 3, docs 1</dd><dt>paths</dt><dd>docs, modules/nixos, pkgs</dd></dl><details><summary>commits (4)</summary><ul><li><code>4823d01</code> 2026-12-06 feat(gaming): 専用ユーザに WayVR（playspace mover）を追加する <span class="muted">+6 -1</span></li><li><code>d6319c4</code> 2026-12-06 docs: ゲーム環境の隔離方針と運用手順を追加する <span class="muted">+133 -4</span></li><li><code>d7e63b4</code> 2026-12-06 feat(gaming): 専用ユーザで隔離した Steam・WiVRn 構成を追加し o25l で有効化する <span class="muted">+3 -3</span></li><li><code>dcaeb30</code> 2026-12-06 feat(pkgs): VRChat 動画プレーヤ向けの Proton-RTSP を digest 固定で追加する <span class="muted">+170 -0</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-7"><h3><span class="state merged">M</span> feat/vrcdev-stack <span class="muted">#7 merged 12-06 .. 12-06 1 commit +31 -2</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>6e98038007b2</code></dd><dt>title</dt><dd>feat(stacks): VRChat コンテンツ開発用の vrcdev スタック（Unity Hub・ALCOM）を追加する</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>feat 1</dd><dt>paths</dt><dd>modules/home, ., docs</dd></dl><details><summary>commits (1)</summary><ul><li><code>6e98038</code> 2026-12-06 feat(stacks): VRChat コンテンツ開発用の vrcdev スタック（Unity Hub・ALCOM）を追加する <span class="muted">+31 -2</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-8"><h3><span class="state merged">M</span> feat/spotify-stack <span class="muted">#8 merged 12-06 .. 12-06 1 commit +31 -7</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>c471fd8bd1e4</code></dd><dt>title</dt><dd>feat(stacks): 既定無効の media スタック（Spotify）を追加する</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>feat 1</dd><dt>paths</dt><dd>modules/home, ., docs</dd></dl><details><summary>commits (1)</summary><ul><li><code>c471fd8</code> 2026-12-06 feat(stacks): 既定無効の media スタック（Spotify）を追加する <span class="muted">+31 -7</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-9"><h3><span class="state merged">M</span> ccr-61c344e1-7dkude <span class="muted">#9 merged 12-06 .. 12-07 2 commits +209 -8</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>a88aaf9b1188</code></dd><dt>title</dt><dd>feat(dev): Antigravity アプリ v2.38.0 を追加する</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>feat 1, refactor 1</dd><dt>paths</dt><dd>pkgs, ., docs</dd></dl><details><summary>commits (2)</summary><ul><li><code>63483e9</code> 2026-12-06 refactor(dev): Antigravity IDE の互換 antigravity symlink を削除する <span class="muted">+1 -6</span></li><li><code>a88aaf9</code> 2026-12-06 feat(dev): Antigravity アプリ v2.38.0 を digest 固定で追加する <span class="muted">+208 -2</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-10"><h3><span class="state merged">M</span> feat/telemetry-system-wide <span class="muted">#10 merged 12-11 .. 12-12 2 commits +150 -34</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>cdc763c7661d</code></dd><dt>title</dt><dd>feat(telemetry): system 層で telemetry 無効化を全ユーザ・GUI セッションへ適用する</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>feat 2</dd><dt>paths</dt><dd>modules/nixos, ., tests</dd></dl><details><summary>commits (2)</summary><ul><li><code>c65581c</code> 2026-12-11 feat(telemetry): system 層で telemetry 無効化を全ユーザ・GUI セッションへ適用する <span class="muted">+71 -3</span></li><li><code>cdc763c</code> 2026-12-12 feat(telemetry): ホスト単位で pam_env から外す変数を指定できるようにする <span class="muted">+79 -31</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-11"><h3><span class="state merged">M</span> feat/orca <span class="muted">#11 merged 12-12 .. 12-12 2 commits +334 -3</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>610b7744a23b</code></dd><dt>title</dt><dd>feat(dev): Orca v1.4.290 を追加し telemetry を無効化する</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>feat 2</dd><dt>paths</dt><dd>pkgs, modules/home, modules/nixos</dd></dl><details><summary>commits (2)</summary><ul><li><code>610b774</code> 2026-12-12 feat(home): Orca の初期設定を初回起動前に配置する <span class="muted">+119 -0</span></li><li><code>eaa1b18</code> 2026-12-12 feat(dev): Orca v1.4.290 を追加し telemetry を無効化する <span class="muted">+215 -3</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-12"><h3><span class="state merged">M</span> fix/starship-1.28.0 <span class="muted">#12 merged 12-12 .. 12-12 1 commit +13 -8</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>85443adf2cc4</code></dd><dt>title</dt><dd>fix(pkgs): Starship を脆弱性修正済みの v1.28.0 へ更新する</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>fix 1</dd><dt>paths</dt><dd>pkgs, ., docs</dd></dl><details><summary>commits (1)</summary><ul><li><code>85443ad</code> 2026-12-12 fix(pkgs): Starship を脆弱性修正済みの v1.28.0 へ更新する <span class="muted">+13 -8</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-14"><h3><span class="state merged">M</span> feat/vm-container-verify <span class="muted">#14 merged 12-12 .. 12-12 3 commits +313 -0</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>0a79414737a6</code></dd><dt>title</dt><dd>feat: ホスト構成の VM とユーザ環境のコンテナによる手元検証を追加する</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>feat 2, docs 1</dd><dt>paths</dt><dd>container, modules/nixos, .</dd></dl><details><summary>commits (3)</summary><ul><li><code>0a79414</code> 2026-12-12 docs: VM・コンテナによる手元検証の手順を追加する <span class="muted">+66 -0</span></li><li><code>4e5bb13</code> 2026-12-12 feat(container): home/user.nix を検証する OCI イメージを追加する <span class="muted">+153 -0</span></li><li><code>8c214c1</code> 2026-12-12 feat(vm): 実ホスト構成を QEMU VM として起動する app を追加する <span class="muted">+94 -0</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-15"><h3><span class="state merged">M</span> fix/vm-container-followup <span class="muted">#15 merged 12-12 .. 12-12 2 commits +21 -18</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>b08e8ccceb37</code></dd><dt>title</dt><dd>fix: VM ディスクの保存先とコンテナのスタック無効化を見直す</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>fix 2</dd><dt>paths</dt><dd>container, ., docs</dd></dl><details><summary>commits (2)</summary><ul><li><code>b08e8cc</code> 2026-12-12 fix(container): 無効化するスタックを options.stacks から取得する <span class="muted">+4 -15</span></li><li><code>ef4cd5a</code> 2026-12-12 fix(vm): VM ディスクの既定の保存先を実行ディレクトリに依存させない <span class="muted">+17 -3</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-16"><h3><span class="state merged">M</span> docs/reorganize-documentation <span class="muted">#16 merged 12-12 .. 12-12 1 commit +354 -353</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>a5b62317616c</code></dd><dt>title</dt><dd>docs: ドキュメントの重複を整理し仕様と手順を構造化する</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>docs 1</dd><dt>paths</dt><dd>docs, .</dd></dl><details><summary>commits (1)</summary><ul><li><code>a5b6231</code> 2026-12-12 docs: ドキュメントの重複を整理し仕様と手順を構造化する <span class="muted">+354 -353</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-17"><h3><span class="state merged">M</span> feat/steam-flatpak <span class="muted">#17 merged 12-12 .. 12-12 1 commit +111 -66</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>7bb805205a5c</code></dd><dt>title</dt><dd>feat(gaming): Steam を Flatpak へ一本化し権限 override を宣言的に固定する</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>feat 1</dd><dt>paths</dt><dd>modules/nixos, docs, .</dd></dl><details><summary>commits (1)</summary><ul><li><code>7bb8052</code> 2026-12-12 feat(gaming): Steam を Flatpak へ一本化し権限 override を宣言的に固定する <span class="muted">+111 -66</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-18"><h3><span class="state merged">M</span> fix/orca-wayland-clipboard <span class="muted">#18 merged 12-12 .. 12-12 1 commit +5 -1</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>b4da9f5fc81d</code></dd><dt>title</dt><dd>fix(orca): orca-wayland-clipboard の dlopen 依存（gtk3・wayland）を追加する</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>fix 1</dd><dt>paths</dt><dd>pkgs</dd></dl><details><summary>commits (1)</summary><ul><li><code>b4da9f5</code> 2026-12-12 fix(orca): orca-wayland-clipboard の dlopen 依存（gtk3・wayland）を追加する <span class="muted">+5 -1</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__nixos-config__pr-19"><h3><span class="state merged">M</span> feat/binary-viewers <span class="muted">#19 merged 12-12 .. 12-12 1 commit +4 -1</span></h3><dl><dt>repo</dt><dd>sabas0ba/nixos-config</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>2fb809b851bb</code></dd><dt>title</dt><dd>feat(home): バイナリ解析ツール（ImHex・hexyl・fq）を追加する</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>feat 1</dd><dt>paths</dt><dd>modules/home</dd></dl><details><summary>commits (1)</summary><ul><li><code>2fb809b</code> 2026-12-12 feat(home): バイナリ解析ツール（ImHex・hexyl・fq）を追加する <span class="muted">+4 -1</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__printables__pr-10"><h3><span class="state merged">M</span> ccr-44dc0b6e-df7haj <span class="muted">#10 merged 10-20 .. 10-20 2 commits +739 -25</span></h3><dl><dt>repo</dt><dd>sabas0ba/printables</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>6ce7922e7612</code></dd><dt>title</dt><dd>feat: add the CMF Watch 3 Pro charging dock</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>feat 2</dd><dt>paths</dt><dd>cmf-watch-3-pro-charging-dock, scripts, .</dd></dl><details><summary>commits (2)</summary><ul><li><code>15e7b6f</code> 2026-10-20 feat: add the CMF Watch 3 Pro charging dock <span class="muted">+500 -0</span></li><li><code>6ce7922</code> 2026-10-20 feat(cmf-watch-3-pro-charging-dock): add retaining lips to the cable channel <span class="muted">+239 -25</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__printables__pr-11"><h3><span class="state merged">M</span> fix/cmf-watch-dock-fit <span class="muted">#11 merged 10-24 .. 10-24 2 commits +184 -186</span></h3><dl><dt>repo</dt><dd>sabas0ba/printables</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>38dd473975c5</code></dd><dt>title</dt><dd>fix(cmf-watch-3-pro-charging-dock): fit the dock to the measured watch back, head and crown</dd><dt>comments</dt><dd>2</dd><dt>commit types</dt><dd>fix 2</dd><dt>paths</dt><dd>cmf-watch-3-pro-charging-dock, .</dd></dl><details><summary>commits (2)</summary><ul><li><code>38dd473</code> 2026-10-24 fix(cmf-watch-3-pro-charging-dock): deepen the head pocket and clear the crown <span class="muted">+41 -27</span></li><li><code>55fb033</code> 2026-10-24 fix(cmf-watch-3-pro-charging-dock): move the head under the pads near the case rim <span class="muted">+143 -159</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__printables__pr-12"><h3><span class="state merged">M</span> ccr-47ebc950-w8bwz7 <span class="muted">#12 merged 10-24 .. 10-26 3 commits +16669 -4630</span></h3><dl><dt>repo</dt><dd>sabas0ba/printables</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>3405d2bc831b</code></dd><dt>title</dt><dd>feat(slipper-stand): widen the holder sole slot and extend the upper-tier tongue (v0.4)</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>feat 2, other 1</dd><dt>paths</dt><dd>slipper-stand/output, cmf-watch-3-pro-charging-dock, slipper-stand/docs</dd></dl><details><summary>commits (3)</summary><ul><li><code>3405d2b</code> 2026-10-24 Merge remote-tracking branch &#x27;origin/main&#x27; into ccr-47ebc950-w8bwz7 <span class="muted">+164 -166</span></li><li><code>69a4560</code> 2026-10-24 feat(slipper-stand): widen the holder sole slot to 52 mm <span class="muted">+4494 -4446</span></li><li><code>eba4522</code> 2026-10-24 feat(slipper-stand): extend the upper-tier holder tongue by 18 mm <span class="muted">+12011 -18</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__printables__pr-13"><h3><span class="state open">&gt;</span> dependabot/uv/uv-059cbac841 <span class="muted">#13 open 11-29 .. 11-29 1 commit +24 -19</span></h3><dl><dt>repo</dt><dd>sabas0ba/printables</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>20cda9e96677</code></dd><dt>ahead / behind</dt><dd>1 / 0</dd><dt>title</dt><dd>build(deps): bump the uv group across 1 directory with 2 updates</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>build 1</dd><dt>paths</dt><dd>.</dd></dl><details><summary>commits (1)</summary><ul><li><code>20cda9e</code> 2026-11-29 build(deps): bump the uv group across 1 directory with 2 updates <span class="muted">+24 -19</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__stone__pr-117"><h3><span class="state merged">M</span> claude/opus5-phrasing-cleanup-1w4uvj <span class="muted">#117 merged 10-21 .. 10-22 8 commits +17279 -361</span></h3><dl><dt>repo</dt><dd>sabas0ba/stone</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>dc43e9f0ce77</code></dd><dt>title</dt><dd>feat(stage018): psABI toolchain (M2–M6): link and boot Linux 5.4 with our tools</dd><dt>comments</dt><dd>11</dd><dt>commit types</dt><dd>feat 4, docs 2, chore 1, fix 1</dd><dt>paths</dt><dd>stage018, tests/stage018, tools</dd></dl><details><summary>commits (8)</summary><ul><li><code>6ef04ad</code> 2026-10-21 fix(stage018): address nld1 review findings <span class="muted">+133 -20</span></li><li><code>9227966</code> 2026-10-21 chore(stage018): add the SPDX sidecar for ncc1.c <span class="muted">+1 -0</span></li><li><code>b0eee91</code> 2026-10-21 feat(stage018): GNU extensions and inline asm in ncc1 (M4) <span class="muted">+1701 -80</span></li><li><code>bb574c2</code> 2026-10-21 docs(stage018): record M2 results for nld1 <span class="muted">+28 -2</span></li><li><code>bd2a68e</code> 2026-10-21 feat(stage018): add the nld1 linker and a bare-metal test runtime <span class="muted">+2945 -54</span></li><li><code>c19c2aa</code> 2026-10-21 docs(stage018): record M3 results for ncc1 <span class="muted">+30 -2</span></li><li><code>cfc0a00</code> 2026-10-21 feat(stage018): add the ncc1 C compiler for psABI ilp32 (M3) <span class="muted">+7339 -3</span></li><li><code>dc43e9f</code> 2026-10-21 feat(stage018): link and boot Linux with our toolchain (M5, M6) <span class="muted">+5102 -200</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__stone__pr-118"><h3><span class="state merged">M</span> claude/opus5-phrasing-cleanup-1w4uvj <span class="muted">#118 merged 10-22 .. 10-24 7 commits +3145 -88</span></h3><dl><dt>repo</dt><dd>sabas0ba/stone</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>317c07799e84</code></dd><dt>title</dt><dd>Stage 19 S1: npp1 preprocessor and the in-stone build plan</dd><dt>comments</dt><dd>12</dd><dt>commit types</dt><dd>fix 3, docs 2, feat 1, test 1</dd><dt>paths</dt><dd>stage019, tools, tests/stage019</dd></dl><details><summary>commits (7)</summary><ul><li><code>06c6aba</code> 2026-10-22 fix(stage019): address review findings and pool npp1 allocations <span class="muted">+166 -49</span></li><li><code>1b7fa29</code> 2026-10-22 feat(stage019): add npp1, a C89 preprocessor for building Linux in stone <span class="muted">+2808 -10</span></li><li><code>317c077</code> 2026-10-22 test(stage019): keep leading spaces in the asm check; record S1 done <span class="muted">+4 -3</span></li><li><code>63d918b</code> 2026-10-22 docs(stage019): record decisions on the in-stone build plan <span class="muted">+10 -11</span></li><li><code>6f9614a</code> 2026-10-22 fix(stage018): make kb18cc probes and kb18 builds reproducible <span class="muted">+88 -11</span></li><li><code>785beaa</code> 2026-10-22 fix(stage019): do not evaluate unused #if operands <span class="muted">+30 -4</span></li><li><code>80a128b</code> 2026-10-22 docs(stage019): plan for building Linux inside stone <span class="muted">+39 -0</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__stone__pr-119"><h3><span class="state merged">M</span> claude/opus5-phrasing-cleanup-1w4uvj <span class="muted">#119 merged 10-26 .. 10-28 3 commits +2655 -21</span></h3><dl><dt>repo</dt><dd>sabas0ba/stone</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>2dd6d9876ff3</code></dd><dt>title</dt><dd>Stage 19 S2: ncc driver and kernel30</dd><dt>comments</dt><dd>3</dd><dt>commit types</dt><dd>fix 2, feat 1</dd><dt>paths</dt><dd>stage019, tools, tests/stage019</dd></dl><details><summary>commits (3)</summary><ul><li><code>2dd6d98</code> 2026-10-26 fix(stage019): copy files named inside -Wl, in ncc19.sh; record S2 results <span class="muted">+16 -2</span></li><li><code>4b54982</code> 2026-10-26 fix(stage019): pass standalone -MD/-MMD and -MF to npp1 in its form <span class="muted">+37 -2</span></li><li><code>78345dd</code> 2026-10-26 feat(stage019): add the ncc driver and kernel30 for in-stone builds <span class="muted">+2602 -17</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__stone__pr-120"><h3><span class="state merged">M</span> claude/opus5-phrasing-cleanup-1w4uvj <span class="muted">#120 merged 10-28 .. 12-01 6 commits +6309 -1742</span></h3><dl><dt>repo</dt><dd>sabas0ba/stone</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>4587e6029f73</code></dd><dt>title</dt><dd>feat(stage019): S3 mk21, make for Kbuild</dd><dt>comments</dt><dd>7</dd><dt>commit types</dt><dd>feat 2, fix 2, chore 1, test 1</dd><dt>paths</dt><dd>stage019, tests/stage019, tools</dd></dl><details><summary>commits (6)</summary><ul><li><code>2dfd970</code> 2026-10-28 chore(stage019): copy mk20 to mk21 and record the S3 design <span class="muted">+1777 -0</span></li><li><code>df19cbd</code> 2026-10-30 feat(stage019): rebuild mk21 for Kbuild (work in progress) <span class="muted">+4004 -1684</span></li><li><code>94bbacd</code> 2026-10-31 test(stage019): check mk21 against GNU make on Kbuild and on stone <span class="muted">+265 -4</span></li><li><code>99e0c1f</code> 2026-10-31 feat(stage019): mk21 runs the full rv32-stone Kbuild like GNU make <span class="muted">+129 -37</span></li><li><code>a59fbff</code> 2026-10-31 fix(stage019): drop a trailing backslash at the end of a makefile <span class="muted">+9 -1</span></li><li><code>4587e60</code> 2026-12-01 fix(stage019): mk21 keeps repeated prerequisites, separate double-colon rules and remakes makefiles under -n <span class="muted">+125 -16</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__stone__pr-121"><h3><span class="state merged">M</span> claude/opus5-phrasing-cleanup-1w4uvj <span class="muted">#121 merged 12-01 .. 12-12 4 commits +6157 -91</span></h3><dl><dt>repo</dt><dd>sabas0ba/stone</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>741e329695bf</code></dd><dt>title</dt><dd>feat(stage019): S3 environment variables in kernel31 and libc27</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>feat 2, chore 1, docs 1</dd><dt>paths</dt><dd>stage019/libc27, stage019, tools/build</dd></dl><details><summary>commits (4)</summary><ul><li><code>085f2b7</code> 2026-12-01 chore(stage019): copy kernel30 and libc26 as kernel31 and libc27 <span class="muted">+5729 -0</span></li><li><code>ae2fa59</code> 2026-12-01 feat(stage019): environment variables in kernel31 and libc27 <span class="muted">+375 -77</span></li><li><code>ddb7434</code> 2026-12-01 feat(stage019): pass mk21 exports to children on stone and test it <span class="muted">+49 -8</span></li><li><code>741e329</code> 2026-12-10 docs(stage019): drop stale notes that stone passes no environment <span class="muted">+4 -6</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__stone__pr-122"><h3><span class="state merged">M</span> ci/drop-scheduled-run <span class="muted">#122 merged 12-11 .. 12-12 1 commit +19 -14</span></h3><dl><dt>repo</dt><dd>sabas0ba/stone</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>65dbf792fca0</code></dd><dt>title</dt><dd>ci: stop the weekly scheduled run</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>ci 1</dd><dt>paths</dt><dd>.github/workflows, docs, verify/audit</dd></dl><details><summary>commits (1)</summary><ul><li><code>65dbf79</code> 2026-12-11 ci: stop the weekly scheduled run <span class="muted">+19 -14</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__tang_5Fprimer_5F20k_5Fcase__pr-2"><h3><span class="state open">&gt;</span> dependabot/pip/pip-11b375465a <span class="muted">#2 open 11-29 .. 11-29 1 commit +1 -1</span></h3><dl><dt>repo</dt><dd>sabas0ba/tang_primer_20k_case</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>9773ebc3a7f5</code></dd><dt>ahead / behind</dt><dd>1 / 0</dd><dt>title</dt><dd>build(deps): bump pypdf from 6.10.0 to 6.21.4 in the pip group across 1 directory</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>build 1</dd><dt>paths</dt><dd>.</dd></dl><details><summary>commits (1)</summary><ul><li><code>9773ebc</code> 2026-11-29 build(deps): bump pypdf <span class="muted">+1 -1</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__typedsolid__pr-29"><h3><span class="state merged">M</span> claude/pr-nashi-code-kakunin-1s5kxw <span class="muted">#29 merged 10-13 .. 10-21 4 commits +3499 -90</span></h3><dl><dt>repo</dt><dd>sabas0ba/typedsolid</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>1dda0bf33b22</code></dd><dt>title</dt><dd>feat(analysis): 部品ごとの線形弾性と定常熱伝導の voxel FEM (IR v13)</dd><dt>comments</dt><dd>3</dd><dt>commit types</dt><dd>docs 1, feat 1, fix 1, other 1</dd><dt>paths</dt><dd>crates/typedsolid-core, python/typedsolid, docs</dd></dl><details><summary>commits (4)</summary><ul><li><code>ac76bb4</code> 2026-10-13 feat(analysis): 部品ごとの線形弾性と定常熱伝導の voxel FEM (IR v13) <span class="muted">+3417 -52</span></li><li><code>c8c140a</code> 2026-10-13 fix(analysis): 異なる固定温度が節点を共有するケースを未評価にする <span class="muted">+45 -1</span></li><li><code>1dda0bf</code> 2026-10-14 docs(analysis): Pi 4 欠陥版の熱の不合格の原因を shim に訂正 <span class="muted">+5 -5</span></li><li><code>dfb8e9c</code> 2026-10-14 Merge remote-tracking branch &#x27;origin/main&#x27; into claude/pr-nashi-code-kakunin-1s5kxw <span class="muted">+32 -32</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__typedsolid__pr-30"><h3><span class="state merged">M</span> claude/pr-nashi-code-kakunin-1s5kxw <span class="muted">#30 merged 10-21 .. 10-22 1 commit +432 -34</span></h3><dl><dt>repo</dt><dd>sabas0ba/typedsolid</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>c284fb6d5327</code></dd><dt>title</dt><dd>feat(ir): 軸平行の辺に沿う丸み fillet (IR v14)</dd><dt>comments</dt><dd>1</dd><dt>commit types</dt><dd>feat 1</dd><dt>paths</dt><dd>crates/typedsolid-core, python/typedsolid, tests</dd></dl><details><summary>commits (1)</summary><ul><li><code>c284fb6</code> 2026-10-21 feat(ir): 軸平行の辺に沿う丸み fillet (IR v14) <span class="muted">+432 -34</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__typedsolid__pr-31"><h3><span class="state merged">M</span> claude/pr-nashi-code-kakunin-1s5kxw <span class="muted">#31 merged 10-22 .. 10-26 2 commits +1354 -55</span></h3><dl><dt>repo</dt><dd>sabas0ba/typedsolid</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>875a7512c317</code></dd><dt>title</dt><dd>feat(viewer): 解析の表面分布の色分け表示</dd><dt>comments</dt><dd>4</dd><dt>commit types</dt><dd>feat 1, fix 1</dd><dt>paths</dt><dd>python/typedsolid, crates/typedsolid-core, crates/typedsolid-python</dd></dl><details><summary>commits (2)</summary><ul><li><code>875a751</code> 2026-10-22 fix(viewer): 上限が基準値以下の分布と2 pitchの標本化半径 <span class="muted">+37 -3</span></li><li><code>b34af00</code> 2026-10-22 feat(viewer): 解析の表面分布の色分け表示 <span class="muted">+1317 -52</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__typedsolid__pr-32"><h3><span class="state merged">M</span> claude/pr-nashi-code-kakunin-1s5kxw <span class="muted">#32 merged 10-26 .. 10-30 2 commits +2159 -662</span></h3><dl><dt>repo</dt><dd>sabas0ba/typedsolid</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>614ff0cd9cf8</code></dd><dt>title</dt><dd>feat(analysis): 薄い部材と丸みの周りの局所的な細分</dd><dt>comments</dt><dd>3</dd><dt>commit types</dt><dd>feat 1, fix 1</dd><dt>paths</dt><dd>crates/typedsolid-core, docs, python/typedsolid</dd></dl><details><summary>commits (2)</summary><ul><li><code>349ba90</code> 2026-10-26 feat(analysis): 薄い部材と丸みの周りの局所的な細分 <span class="muted">+1947 -632</span></li><li><code>614ff0c</code> 2026-10-28 fix(analysis): 拘束の面に乗る従属節点の周りを細分する <span class="muted">+212 -30</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__typedsolid__pr-33"><h3><span class="state merged">M</span> claude/pr-nashi-code-kakunin-1s5kxw <span class="muted">#33 merged 12-01 .. 12-01 2 commits +2984 -2006</span></h3><dl><dt>repo</dt><dd>sabas0ba/typedsolid</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>40edca6c1d5a</code></dd><dt>title</dt><dd>feat(analysis): 薄い壁の板の要素と代数的マルチグリッド</dd><dt>comments</dt><dd>3</dd><dt>commit types</dt><dd>feat 1, fix 1</dd><dt>paths</dt><dd>crates/typedsolid-core, docs</dd></dl><details><summary>commits (2)</summary><ul><li><code>40edca6</code> 2026-12-01 fix(analysis): 分布の標本化の距離を要素の最も長い辺で測る <span class="muted">+35 -7</span></li><li><code>7fa5dd6</code> 2026-12-01 feat(analysis): 薄い壁の板の要素と代数的マルチグリッド <span class="muted">+2949 -1999</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__variscite__pr-7"><h3><span class="state merged">M</span> feat/tang-linux-boot <span class="muted">#7 merged 10-11 .. 11-29 14 commits +10129 -1341</span></h3><dl><dt>repo</dt><dd>sabas0ba/variscite</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>ae16f4d22860</code></dd><dt>title</dt><dd>feat(tang): Linux LCDとSD起動・USB HID入力の整備</dd><dt>comments</dt><dd>13</dd><dt>commit types</dt><dd>feat 4, fix 4, docs 3, test 3</dd><dt>paths</dt><dd>fpga/tang_primer_20k, tb, scripts</dd></dl><details><summary>commits (14)</summary><ul><li><code>66b782c</code> 2026-10-11 feat(tang): add Linux DDR platform and CRC UART boot ROM <span class="muted">+1927 -681</span></li><li><code>4b54759</code> 2026-10-12 feat(tang): integrate Linux LCD console and framebuffer GUI <span class="muted">+1655 -146</span></li><li><code>554685e</code> 2026-10-12 fix(usb): retry transient HID initialization failures <span class="muted">+68 -10</span></li><li><code>7b65649</code> 2026-10-12 fix(linux): boot Tang UART console and wait for child processes <span class="muted">+282 -49</span></li><li><code>92c01c2</code> 2026-10-12 fix(tang): stabilize standalone USB and LCD timing <span class="muted">+235 -107</span></li><li><code>a7704ab</code> 2026-10-12 feat(tang): add standalone SD boot and USB HID host paths <span class="muted">+3855 -295</span></li><li><code>c0403c3</code> 2026-10-12 feat(tang): add verified DDR LCD scanout pipeline <span class="muted">+1379 -7</span></li><li><code>5825132</code> 2026-10-13 docs(tang): investigate flash transfer stalls and page size workaround <span class="muted">+22 -0</span></li><li><code>61766b3</code> 2026-10-13 fix(tang): apply requested JTAG clock during SD boot detection <span class="muted">+11 -4</span></li><li><code>7f8653a</code> 2026-10-13 test(tang): reproduce flash stalls with pinned loader variants <span class="muted">+458 -9</span></li><li><code>7f9cdcd</code> 2026-10-13 docs(tang): record Linux recovery after flash transfer failure <span class="muted">+12 -3</span></li><li><code>8554900</code> 2026-10-13 test(tang): verify standalone Linux boot from microSD <span class="muted">+115 -7</span></li><li><code>ae16f4d</code> 2026-10-13 docs(tang): record flash cold boot and remaining verification gaps <span class="muted">+34 -16</span></li><li><code>d41de7d</code> 2026-10-13 test(lcd): verify rendered Linux boot console text <span class="muted">+76 -7</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__variscite__pr-8"><h3><span class="state merged">M</span> ci/drop-scheduled-run <span class="muted">#8 merged 12-11 .. 12-12 1 commit +8 -9</span></h3><dl><dt>repo</dt><dd>sabas0ba/variscite</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>d50f5c6c209a</code></dd><dt>title</dt><dd>ci: stop the weekly scheduled run</dd><dt>comments</dt><dd>0</dd><dt>commit types</dt><dd>ci 1</dd><dt>paths</dt><dd>.github/workflows, docs, .</dd></dl><details><summary>commits (1)</summary><ul><li><code>d50f5c6</code> 2026-12-11 ci: stop the weekly scheduled run <span class="muted">+8 -9</span></li></ul></details></section>
+<section class="item" id="item-sabas0ba__vrc_5Fsabaprops__pr-34"><h3><span class="state merged">M</span> feat/liquid-contact-transfer <span class="muted">#34 merged 10-12 .. 11-29 10 commits +4041 -70</span></h3><dl><dt>repo</dt><dd>sabas0ba/vrc_sabaprops</dd><dt>sources</dt><dd>github</dd><dt>head</dt><dd><code>067fd4ce970a</code></dd><dt>title</dt><dd>feat(liquid): add limb contact transfer and splash tools</dd><dt>comments</dt><dd>4</dd><dt>commit types</dt><dd>feat 5, docs 2, fix 2, test 1</dd><dt>paths</dt><dd>Packages/io.github.sabas0ba.sabaprops.liquid, .github/verify, .</dd></dl><details><summary>commits (10)</summary><ul><li><code>0637b1c</code> 2026-10-12 test(liquid): await limb allocation in client simulation <span class="muted">+14 -7</span></li><li><code>067fd4c</code> 2026-10-12 feat(liquid): improve apartment materials and furnishings <span class="muted">+979 -10</span></li><li><code>4e7a6e9</code> 2026-10-12 fix(liquid): validate contact depth and shallow water steps <span class="muted">+120 -19</span></li><li><code>59e3979</code> 2026-10-12 feat(liquid): add multiplayer indoor playroom sample <span class="muted">+353 -0</span></li><li><code>8ef12c2</code> 2026-10-12 feat(liquid): simplify desktop contact and balloon testing <span class="muted">+383 -14</span></li><li><code>91358e2</code> 2026-10-12 feat(liquid): add limb contact transfer and splash tools <span class="muted">+1586 -7</span></li><li><code>9eb9329</code> 2026-10-12 docs(liquid): illustrate the contact demo workflow <span class="muted">+2 -0</span></li><li><code>b8a62d4</code> 2026-10-12 feat(liquid): add furnished apartment sample with household props <span class="muted">+441 -2</span></li><li><code>dd59dc5</code> 2026-10-12 docs(liquid): organize contact demo and verification guidance <span class="muted">+31 -8</span></li><li><code>e3a4432</code> 2026-10-12 fix(liquid): separate culling ranges and respect immersion shapes <span class="muted">+132 -3</span></li></ul></details></section>
+</body>
+</html>
