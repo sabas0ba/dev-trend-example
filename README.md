@@ -23,7 +23,6 @@ data ブランチ                        snapshots/ (週次スナップショッ
 
 - 毎週月曜 00:00 UTC の schedule、main への push、手動実行 (Actions → Build report → Run workflow) で生成する
 - 要約のエージェント step は手動実行時の入力 `summarize` で有効化する。手段は未設定であり、有効化しても通知だけを出す
-- ツール側 `sabas0ba/dev-trend` の Settings → Actions → General → Access で、同一 owner のリポジトリからの利用を許可しておく必要がある
 
 ## Pages
 
