@@ -1,4 +1,4 @@
-dev-trend  sabas0ba/*  2026-10-19 .. 2026-12-12
+dev-trend  sabas0ba/*  2026-10-19 .. 2026-12-13
 legend: = active  ~ unpushed  M merged  X closed  > open  . no activity (no PR)  L local
 
                                                   |10-19 |10-26 |11-02 |11-09 |11-16 |11-23 |11-30 |12-07
@@ -8,15 +8,17 @@ deco
   dependabot/cargo/thiserror-2.0.21         #140  ====>
   claude/deco-opus-readability-htotz8       #156  ====M
   claude/deco-opus-readability-htotz8       #157         ===M
-  claude/deco-opus-readability-htotz8       #158             ===========================================>
-  ci/drop-scheduled-run                     #159                                                       =M
-  fix/e2e-find-language-server-example      #160                                                       =M
-  dependabot/cargo/zip-9.0.5                #161                                                        >
-  ci/dependabot-checks                      #162                                                        M
+  claude/deco-opus-readability-htotz8       #158             ============================================>
+  ci/drop-scheduled-run                     #159                                                       ==M
+  fix/e2e-find-language-server-example      #160                                                       ==M
+  dependabot/cargo/zip-9.0.5                #161                                                        =>
+  ci/dependabot-checks                      #162                                                        =M
+  fix/deny-advisories                       #163                                                        =>
 dev-trend
   ccr-41a4c240-oompxw                         #7  ==M
   ccr-41a4c240-oompxw                         #9   ===X
   fix/unrelated-github-histories              #8   =======M
+  feat/interactive-html-report               #10                                                        =>
 dev-trend-example
   ccr-41a4c240-oompxw                         #1     =====M
 dotfiles
@@ -25,7 +27,7 @@ dotfiles
   feat/antigravity-support                   #50       =============================M
 dowel
 dowel_examples
-  ci/drop-scheduled-run                      #37                                                       =M
+  ci/drop-scheduled-run                      #37                                                       ==M
 easyfbt
   dependabot/github_actions/actions/setup…    #2  ===========X
   dependabot/github_actions/actions/setup…    #8            =>
@@ -50,15 +52,16 @@ nixos-config
   feat/vrcdev-stack                           #7                                                  =M
   feat/spotify-stack                          #8                                                  =M
   ccr-61c344e1-7dkude                         #9                                                  ==M
-  feat/telemetry-system-wide                 #10                                                       =M
-  feat/orca                                  #11                                                        M
-  fix/starship-1.28.0                        #12                                                        M
-  feat/vm-container-verify                   #14                                                        M
-  fix/vm-container-followup                  #15                                                        M
-  docs/reorganize-documentation              #16                                                        M
-  feat/steam-flatpak                         #17                                                        M
-  fix/orca-wayland-clipboard                 #18                                                        M
-  feat/binary-viewers                        #19                                                        M
+  feat/telemetry-system-wide                 #10                                                       ==M
+  feat/orca                                  #11                                                        =M
+  fix/starship-1.28.0                        #12                                                        =M
+  feat/vm-container-verify                   #14                                                        =M
+  fix/vm-container-followup                  #15                                                        =M
+  docs/reorganize-documentation              #16                                                        =M
+  feat/steam-flatpak                         #17                                                        =M
+  fix/orca-wayland-clipboard                 #18                                                        =M
+  feat/binary-viewers                        #19                                                        =M
+  feat/enable-pcscd                          #20                                                        =M
 pages-style
 printables
   ccr-44dc0b6e-df7haj                        #10   =M
@@ -76,8 +79,9 @@ stone
   claude/opus5-phrasing-cleanup-1w4uvj      #118     ===M
   claude/opus5-phrasing-cleanup-1w4uvj      #119         ===M
   claude/opus5-phrasing-cleanup-1w4uvj      #120           ===================================M
-  claude/opus5-phrasing-cleanup-1w4uvj      #121                                             ===========M
-  ci/drop-scheduled-run                     #122                                                       =M
+  claude/opus5-phrasing-cleanup-1w4uvj      #121                                             ============M
+  ci/drop-scheduled-run                     #122                                                       ==M
+  feat/stage019-s4-sh6                      #123                                                        =M
 tang_nano_9k_case
 tang_primer_20k_case
   dependabot/pip/pip-11b375465a               #2                                           =>
@@ -92,7 +96,7 @@ typedsolid
   claude/pr-nashi-code-kakunin-1s5kxw        #33                                             =M
 variscite
   feat/tang-linux-boot                        #7  ==========================================M
-  ci/drop-scheduled-run                       #8                                                       =M
+  ci/drop-scheduled-run                       #8                                                       ==M
 vivado-container-suite
 vr-dummy-headset
 vrc_sabaaccessory
@@ -105,7 +109,7 @@ weekly commits                                     W43 W44 W45 W46 W47 W48 W49 W
   claude-usage-tray                                  0   0   0   0   0   0   0   0       0
   deco                                               2   6   0   0   0   0   0   7      15
   dev-trend                                          3   1   0   0   0   0   0   0       4
-  dev-trend-example                                  2   2   0   0   0   0   0   0       4
+  dev-trend-example                                  2   2   0   0   0   0   0   1       5
   dotfiles                                           6   0   0   0   1   1   0   0       8
   dowel                                              0   0   0   0   0   0   0   0       0
   dowel_examples                                     0   0   0   0   0   0   0   3       3
@@ -115,16 +119,16 @@ weekly commits                                     W43 W44 W45 W46 W47 W48 W49 W
   hoshizora                                          0   0   0   0   0   0   0   0       0
   kicad_skills                                       0   0   0   0   0   0   0   0       0
   my-stackchan                                       0   0   0   0   0   0   0   0       0
-  nixos-config                                       0   0   0   0   0  94  11  24     129
+  nixos-config                                       0   0   0   0   0  94  11  26     131
   pages-style                                        0   0   0   0   0   0   0   0       0
   printables                                         9   1   0   0   0   0   0   0      10
   qemu_custom_dev                                    0   0   0   0   0   0   0   0       0
   retrix                                             0   0   0   0   0   0   0   0       0
   rpi-provision                                      0   0   0   0   0   0   0   0       0
   rv32mbt                                            0   0   0   0   0   0   0   0       0
-  sabas0ba                                           1   0   0   1   1   1   1   1       6
+  sabas0ba                                           1   0   0   1   1   1   1   2       7
   stl-viewer                                         0   0   0   0   0   0   0   0       0
-  stone                                             17   9   0   0   0   0   5   4      35
+  stone                                             17   9   0   0   0   0   5  10      41
   tang_nano_9k_case                                  0   0   0   0   0   0   0   0       0
   tang_primer_20k_case                               0   0   0   0   0   0   0   0       0
   test_vrc_sabax                                     0   0   0   0   0   0   0   0       0
@@ -166,6 +170,9 @@ dependabot/cargo/zip-9.0.5 #161  open  12-12 .. 12-12  1 commit  +2 -2
 ci/dependabot-checks #162  merged  12-12 .. 12-12  1 commit  +34 -8
   title: ci: run msrv and supply-chain on dependabot cargo updates
   types: ci 1 | paths: .github/workflows, . | comments 0
+fix/deny-advisories #163  open  12-12 .. 12-12  1 commit  +30 -30
+  title: build: fix rustsec advisories and yanked crates
+  types: build 1 | paths: . | comments 0 | ahead 1 / behind 0
 ccr-41a4c240-oompxw #7  merged  10-15 .. 10-20  6 commits  +489 -146
   title: feat: composite actions for report generation in a separate repository (stage 7)
   types: ci 2, build 1, docs 1, refactor 1, test 1 | paths: .github/workflows, scripts, docs | comments 3
@@ -175,6 +182,9 @@ ccr-41a4c240-oompxw #9  closed  10-20 .. 10-22  2 commits  +65 -12
 fix/unrelated-github-histories #8  merged  10-20 .. 10-26  2 commits  +367 -21
   title: fix: continue collection when Git histories are unrelated
   types: fix 2 | paths: tests, src/devtrend, tests/fixtures | comments 2
+feat/interactive-html-report #10  open  12-12 .. 12-12  3 commits  +3334 -430
+  title: feat: interactive HTML report, contributor usernames, and mobile layout
+  types: feat 3 | paths: src/devtrend, tests/expected, tests | comments 0 | ahead 3 / behind 0
 ccr-41a4c240-oompxw #1  merged  10-22 .. 10-26  2 commits  +172 -6
   title: ci: publish the public dev-trend report with GitHub Pages
   types: ci 2 | paths: ., .github/workflows, docs | comments 4
@@ -268,6 +278,9 @@ fix/orca-wayland-clipboard #18  merged  12-12 .. 12-12  1 commit  +5 -1
 feat/binary-viewers #19  merged  12-12 .. 12-12  1 commit  +4 -1
   title: feat(home): バイナリ解析ツール（ImHex・hexyl・fq）を追加する
   types: feat 1 | paths: modules/home | comments 0
+feat/enable-pcscd #20  merged  12-12 .. 12-12  1 commit  +9 -4
+  title: feat(base): YubiKey 向けに pcscd サービスを有効化する
+  types: feat 1 | paths: modules/nixos | comments 0
 ccr-44dc0b6e-df7haj #10  merged  10-20 .. 10-20  2 commits  +739 -25
   title: feat: add the CMF Watch 3 Pro charging dock
   types: feat 2 | paths: cmf-watch-3-pro-charging-dock, scripts, . | comments 1
@@ -298,6 +311,9 @@ claude/opus5-phrasing-cleanup-1w4uvj #121  merged  12-01 .. 12-12  4 commits  +6
 ci/drop-scheduled-run #122  merged  12-11 .. 12-12  1 commit  +19 -14
   title: ci: stop the weekly scheduled run
   types: ci 1 | paths: .github/workflows, docs, verify/audit | comments 0
+feat/stage019-s4-sh6 #123  merged  12-12 .. 12-13  5 commits  +3585 -108
+  title: feat(stage019): S4 step 1, sh6 with -c and environment
+  types: feat 2, chore 1, docs 1, fix 1 | paths: stage019, tests/stage019, tools | comments 0
 dependabot/pip/pip-11b375465a #2  open  11-29 .. 11-29  1 commit  +1 -1
   title: build(deps): bump pypdf from 6.10.0 to 6.21.4 in the pip group across 1 directory
   types: build 1 | paths: . | comments 0 | ahead 1 / behind 0

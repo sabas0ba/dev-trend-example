@@ -1,8 +1,8 @@
-# dev-trend sabas0ba/\* 2026-10-19 .. 2026-12-12
+# dev-trend sabas0ba/\* 2026-10-19 .. 2026-12-13
 
 ```mermaid
 gantt
-    title dev-trend sabas0ba/* 2026-10-19 .. 2026-12-12
+    title dev-trend sabas0ba/* 2026-10-19 .. 2026-12-13
     dateFormat YYYY-MM-DD
     axisFormat %m-%d
     section deco
@@ -15,10 +15,12 @@ gantt
     fix/e2e-find-language-server-example PR160 merged :done, 2026-12-11, 2d
     dependabot/cargo/zip-9.0.5 PR161 open :active, 2026-12-12, 1d
     ci/dependabot-checks PR162 merged :done, 2026-12-12, 1d
+    fix/deny-advisories PR163 open :active, 2026-12-12, 1d
     section dev-trend
     ccr-41a4c240-oompxw PR7 merged :done, 2026-10-19, 2d
     ccr-41a4c240-oompxw PR9 closed :crit, 2026-10-20, 3d
     fix/unrelated-github-histories PR8 merged :done, 2026-10-20, 7d
+    feat/interactive-html-report PR10 open :active, 2026-12-12, 1d
     section dev-trend-example
     ccr-41a4c240-oompxw PR1 merged :done, 2026-10-22, 5d
     section dotfiles
@@ -56,6 +58,7 @@ gantt
     feat/steam-flatpak PR17 merged :done, 2026-12-12, 1d
     fix/orca-wayland-clipboard PR18 merged :done, 2026-12-12, 1d
     feat/binary-viewers PR19 merged :done, 2026-12-12, 1d
+    feat/enable-pcscd PR20 merged :done, 2026-12-12, 1d
     section printables
     ccr-44dc0b6e-df7haj PR10 merged :done, 2026-10-20, 1d
     fix/cmf-watch-dock-fit PR11 merged :done, 2026-10-24, 1d
@@ -68,6 +71,7 @@ gantt
     claude/opus5-phrasing-cleanup-1w4uvj PR120 merged :done, 2026-10-28, 35d
     claude/opus5-phrasing-cleanup-1w4uvj PR121 merged :done, 2026-12-01, 12d
     ci/drop-scheduled-run PR122 merged :done, 2026-12-11, 2d
+    feat/stage019-s4-sh6 PR123 merged :done, 2026-12-12, 2d
     section tang_primer_20k_case
     dependabot/pip/pip-11b375465a PR2 open :active, 2026-11-29, 1d
     section typedsolid
@@ -115,14 +119,14 @@ xychart-beta
     bar [3, 1, 0, 0, 0, 0, 0, 0]
 ```
 
-### dev-trend-example (4)
+### dev-trend-example (5)
 
 ```mermaid
 xychart-beta
     title "dev-trend-example"
     x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
     y-axis "commits" 0 --> 2
-    bar [2, 2, 0, 0, 0, 0, 0, 0]
+    bar [2, 2, 0, 0, 0, 0, 0, 1]
 ```
 
 ### dotfiles (8)
@@ -215,14 +219,14 @@ xychart-beta
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-### nixos-config (129)
+### nixos-config (131)
 
 ```mermaid
 xychart-beta
     title "nixos-config"
     x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
     y-axis "commits" 0 --> 94
-    bar [0, 0, 0, 0, 0, 94, 11, 24]
+    bar [0, 0, 0, 0, 0, 94, 11, 26]
 ```
 
 ### pages-style (0)
@@ -285,14 +289,14 @@ xychart-beta
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-### sabas0ba (6)
+### sabas0ba (7)
 
 ```mermaid
 xychart-beta
     title "sabas0ba"
     x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
-    y-axis "commits" 0 --> 1
-    bar [1, 0, 0, 1, 1, 1, 1, 1]
+    y-axis "commits" 0 --> 2
+    bar [1, 0, 0, 1, 1, 1, 1, 2]
 ```
 
 ### stl-viewer (0)
@@ -305,14 +309,14 @@ xychart-beta
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-### stone (35)
+### stone (41)
 
 ```mermaid
 xychart-beta
     title "stone"
     x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
     y-axis "commits" 0 --> 17
-    bar [17, 9, 0, 0, 0, 0, 5, 4]
+    bar [17, 9, 0, 0, 0, 0, 5, 10]
 ```
 
 ### tang\_nano\_9k\_case (0)
@@ -474,6 +478,9 @@ xychart-beta
 - **ci/dependabot-checks** PR162 merged 12-12 .. 12-12, 1 commit  +34 -8
   - title: ci: run msrv and supply-chain on dependabot cargo updates
   - types: ci 1 \| paths: .github/workflows, . \| comments 0
+- **fix/deny-advisories** PR163 open 12-12 .. 12-12, 1 commit  +30 -30
+  - title: build: fix rustsec advisories and yanked crates
+  - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 0
 - **ccr-41a4c240-oompxw** PR7 merged 10-15 .. 10-20, 6 commits  +489 -146
   - title: feat: composite actions for report generation in a separate repository (stage 7)
   - types: ci 2, build 1, docs 1, refactor 1, test 1 \| paths: .github/workflows, scripts, docs \| comments 3
@@ -483,6 +490,9 @@ xychart-beta
 - **fix/unrelated-github-histories** PR8 merged 10-20 .. 10-26, 2 commits  +367 -21
   - title: fix: continue collection when Git histories are unrelated
   - types: fix 2 \| paths: tests, src/devtrend, tests/fixtures \| comments 2
+- **feat/interactive-html-report** PR10 open 12-12 .. 12-12, 3 commits  +3334 -430
+  - title: feat: interactive HTML report, contributor usernames, and mobile layout
+  - types: feat 3 \| paths: src/devtrend, tests/expected, tests \| comments 0 \| ahead 3 / behind 0
 - **ccr-41a4c240-oompxw** PR1 merged 10-22 .. 10-26, 2 commits  +172 -6
   - title: ci: publish the public dev-trend report with GitHub Pages
   - types: ci 2 \| paths: ., .github/workflows, docs \| comments 4
@@ -576,6 +586,9 @@ xychart-beta
 - **feat/binary-viewers** PR19 merged 12-12 .. 12-12, 1 commit  +4 -1
   - title: feat(home): バイナリ解析ツール（ImHex・hexyl・fq）を追加する
   - types: feat 1 \| paths: modules/home \| comments 0
+- **feat/enable-pcscd** PR20 merged 12-12 .. 12-12, 1 commit  +9 -4
+  - title: feat(base): YubiKey 向けに pcscd サービスを有効化する
+  - types: feat 1 \| paths: modules/nixos \| comments 0
 - **ccr-44dc0b6e-df7haj** PR10 merged 10-20 .. 10-20, 2 commits  +739 -25
   - title: feat: add the CMF Watch 3 Pro charging dock
   - types: feat 2 \| paths: cmf-watch-3-pro-charging-dock, scripts, . \| comments 1
@@ -606,6 +619,9 @@ xychart-beta
 - **ci/drop-scheduled-run** PR122 merged 12-11 .. 12-12, 1 commit  +19 -14
   - title: ci: stop the weekly scheduled run
   - types: ci 1 \| paths: .github/workflows, docs, verify/audit \| comments 0
+- **feat/stage019-s4-sh6** PR123 merged 12-12 .. 12-13, 5 commits  +3585 -108
+  - title: feat(stage019): S4 step 1, sh6 with -c and environment
+  - types: feat 2, chore 1, docs 1, fix 1 \| paths: stage019, tests/stage019, tools \| comments 0
 - **dependabot/pip/pip-11b375465a** PR2 open 11-29 .. 11-29, 1 commit  +1 -1
   - title: build(deps): bump pypdf from 6.10.0 to 6.21.4 in the pip group across 1 directory
   - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 0
