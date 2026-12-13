@@ -7,22 +7,26 @@ gantt
     axisFormat %m-%d
     section deco
     dependabot/cargo/graphics-1472c9d87f PR118 open :active, 2026-10-19, 10d
-    dependabot/cargo/thiserror-2.0.21 PR140 open :active, 2026-10-19, 4d
+    dependabot/cargo/log-0.4.34 PR119 merged :done, 2026-10-19, 56d
+    dependabot/cargo/thiserror-2.0.21 PR140 merged :done, 2026-10-19, 56d
+    dependabot/github_actions/dtolnay/rust-toolchain-e2a55d2ffb04f378e9626c28d38b36d230d1e12f PR154 merged :done, 2026-10-19, 56d
     claude/deco-opus-readability-htotz8 PR156 merged :done, 2026-10-19, 4d
     claude/deco-opus-readability-htotz8 PR157 merged :done, 2026-10-26, 3d
     claude/deco-opus-readability-htotz8 PR158 open :active, 2026-10-30, 44d
     ci/drop-scheduled-run PR159 merged :done, 2026-12-11, 2d
     fix/e2e-find-language-server-example PR160 merged :done, 2026-12-11, 2d
-    dependabot/cargo/zip-9.0.5 PR161 open :active, 2026-12-12, 1d
     ci/dependabot-checks PR162 merged :done, 2026-12-12, 1d
-    fix/deny-advisories PR163 open :active, 2026-12-12, 1d
+    dependabot/cargo/zip-9.0.5 PR161 closed :crit, 2026-12-12, 2d
+    fix/deny-advisories PR163 merged :done, 2026-12-12, 2d
     section dev-trend
     ccr-41a4c240-oompxw PR7 merged :done, 2026-10-19, 2d
     ccr-41a4c240-oompxw PR9 closed :crit, 2026-10-20, 3d
     fix/unrelated-github-histories PR8 merged :done, 2026-10-20, 7d
-    feat/interactive-html-report PR10 open :active, 2026-12-12, 1d
+    feat/interactive-html-report PR10 merged :done, 2026-12-12, 2d
+    fix/mobile-user-select-overflow PR11 merged :done, 2026-12-13, 1d
     section dev-trend-example
     ccr-41a4c240-oompxw PR1 merged :done, 2026-10-22, 5d
+    ci/update-dev-trend-pin PR2 merged :done, 2026-12-13, 1d
     section dotfiles
     claude/pr1-continuation-amv60m PR48 merged :done, 2026-10-19, 2d
     claude/pr1-continuation-amv60m PR49 merged :done, 2026-10-20, 41d
@@ -59,6 +63,7 @@ gantt
     fix/orca-wayland-clipboard PR18 merged :done, 2026-12-12, 1d
     feat/binary-viewers PR19 merged :done, 2026-12-12, 1d
     feat/enable-pcscd PR20 merged :done, 2026-12-12, 1d
+    feat/pcsclite-delegate PR21 open :active, 2026-12-13, 1d
     section printables
     ccr-44dc0b6e-df7haj PR10 merged :done, 2026-10-20, 1d
     fix/cmf-watch-dock-fit PR11 merged :done, 2026-10-24, 1d
@@ -72,6 +77,8 @@ gantt
     claude/opus5-phrasing-cleanup-1w4uvj PR121 merged :done, 2026-12-01, 12d
     ci/drop-scheduled-run PR122 merged :done, 2026-12-11, 2d
     feat/stage019-s4-sh6 PR123 merged :done, 2026-12-12, 2d
+    feat/stage019-s4-output PR124 open :active, 2026-12-13, 1d
+    feat/stage019-s4-recipe PR125 open :active, 2026-12-13, 1d
     section tang_primer_20k_case
     dependabot/pip/pip-11b375465a PR2 open :active, 2026-11-29, 1d
     section typedsolid
@@ -99,34 +106,34 @@ xychart-beta
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-### deco (15)
+### deco (21)
 
 ```mermaid
 xychart-beta
     title "deco"
     x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
-    y-axis "commits" 0 --> 7
-    bar [2, 6, 0, 0, 0, 0, 0, 7]
+    y-axis "commits" 0 --> 12
+    bar [3, 6, 0, 0, 0, 0, 0, 12]
 ```
 
-### dev-trend (4)
+### dev-trend (10)
 
 ```mermaid
 xychart-beta
     title "dev-trend"
     x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
-    y-axis "commits" 0 --> 3
-    bar [3, 1, 0, 0, 0, 0, 0, 0]
+    y-axis "commits" 0 --> 6
+    bar [3, 1, 0, 0, 0, 0, 0, 6]
 ```
 
-### dev-trend-example (5)
+### dev-trend-example (8)
 
 ```mermaid
 xychart-beta
     title "dev-trend-example"
     x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
-    y-axis "commits" 0 --> 2
-    bar [2, 2, 0, 0, 0, 0, 0, 1]
+    y-axis "commits" 0 --> 4
+    bar [2, 2, 0, 0, 0, 0, 0, 4]
 ```
 
 ### dotfiles (8)
@@ -453,34 +460,40 @@ xychart-beta
 
 - **dependabot/cargo/graphics-1472c9d87f** PR118 open 08-26 .. 10-28, 1 commit  +27 -17
   - title: build: bump wgpu from 30.0.0 to 30.0.1 in the graphics group across 1 directory
-  - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 7
-- **dependabot/cargo/thiserror-2.0.21** PR140 open 09-30 .. 10-22, 1 commit  +22 -22
+  - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 15
+- **dependabot/cargo/log-0.4.34** PR119 merged 08-26 .. 12-13, 1 commit  +2 -2
+  - title: build: bump log from 0.4.33 to 0.4.34
+  - types: build 1 \| paths: . \| comments 0
+- **dependabot/cargo/thiserror-2.0.21** PR140 merged 09-30 .. 12-13, 1 commit  +22 -22
   - title: build: bump thiserror from 2.0.20 to 2.0.21
-  - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 13
+  - types: build 1 \| paths: . \| comments 0
+- **dependabot/github\_actions/dtolnay/rust-toolchain-e2a55d2ffb04f378e9626c28d38b36d230d1e12f** PR154 merged 10-14 .. 12-13, 1 commit  +10 -10
+  - title: ci: bump dtolnay/rust-toolchain from 6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 to e2a55d2ffb04f378e9626c28d38b36d230d1e12f
+  - types: ci 1 \| paths: .github/workflows \| comments 0
 - **claude/deco-opus-readability-htotz8** PR156 merged 10-16 .. 10-22, 3 commits  +15629 -52
   - title: feat: files.encoding with an in-house WHATWG implementation
   - types: build 1, feat 1, fix 1 \| paths: crates/deco-encoding, crates/deco-tui, crates/deco-e2e \| comments 6
 - **claude/deco-opus-readability-htotz8** PR157 merged 10-26 .. 10-28, 5 commits  +2147 -384
   - title: feat: encoding commands, remote tree changes, terminals, incremental LSP sync
   - types: feat 4, fix 1 \| paths: crates/deco-editor, crates/deco-remote, crates/deco-tui \| comments 5
-- **claude/deco-opus-readability-htotz8** PR158 open 10-30 .. 12-12, 13 commits  +5300 -1855
+- **claude/deco-opus-readability-htotz8** PR158 open 10-30 .. 12-12, 15 commits  +5438 -1893
   - title: feat: GPU frontend on the shared renderer, and the mouse in both frontends
-  - types: fix 7, chore 2, feat 2, ci 1, test 1 \| paths: crates/deco-gui, xtask/src, crates/deco-tui \| comments 11 \| ahead 13 / behind 2
+  - types: fix 8, chore 3, feat 2, ci 1, test 1 \| paths: crates/deco-gui, xtask/src, crates/deco-tui \| comments 11 \| ahead 15 / behind 8
 - **ci/drop-scheduled-run** PR159 merged 12-11 .. 12-12, 2 commits  +82 -102
   - title: ci: stop the daily scheduled run
   - types: ci 1, other 1 \| paths: .github/workflows, crates/deco-e2e, crates/deco-lsp \| comments 1
 - **fix/e2e-find-language-server-example** PR160 merged 12-11 .. 12-12, 1 commit  +45 -58
   - title: test: find example binaries under the newer Cargo layout
   - types: test 1 \| paths: crates/deco-e2e, crates/deco-lsp \| comments 0
-- **dependabot/cargo/zip-9.0.5** PR161 open 12-12 .. 12-12, 1 commit  +2 -2
-  - title: build: bump zip from 9.0.3 to 9.0.5
-  - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 2
 - **ci/dependabot-checks** PR162 merged 12-12 .. 12-12, 1 commit  +34 -8
   - title: ci: run msrv and supply-chain on dependabot cargo updates
   - types: ci 1 \| paths: .github/workflows, . \| comments 0
-- **fix/deny-advisories** PR163 open 12-12 .. 12-12, 1 commit  +30 -30
+- **dependabot/cargo/zip-9.0.5** PR161 closed 12-12 .. 12-13, 1 commit  +2 -2
+  - title: build: bump zip from 9.0.3 to 9.0.5
+  - types: build 1 \| paths: . \| comments 1
+- **fix/deny-advisories** PR163 merged 12-12 .. 12-13, 1 commit  +30 -30
   - title: build: fix rustsec advisories and yanked crates
-  - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 0
+  - types: build 1 \| paths: . \| comments 0
 - **ccr-41a4c240-oompxw** PR7 merged 10-15 .. 10-20, 6 commits  +489 -146
   - title: feat: composite actions for report generation in a separate repository (stage 7)
   - types: ci 2, build 1, docs 1, refactor 1, test 1 \| paths: .github/workflows, scripts, docs \| comments 3
@@ -490,12 +503,18 @@ xychart-beta
 - **fix/unrelated-github-histories** PR8 merged 10-20 .. 10-26, 2 commits  +367 -21
   - title: fix: continue collection when Git histories are unrelated
   - types: fix 2 \| paths: tests, src/devtrend, tests/fixtures \| comments 2
-- **feat/interactive-html-report** PR10 open 12-12 .. 12-12, 3 commits  +3334 -430
+- **feat/interactive-html-report** PR10 merged 12-12 .. 12-13, 3 commits  +3334 -430
   - title: feat: interactive HTML report, contributor usernames, and mobile layout
-  - types: feat 3 \| paths: src/devtrend, tests/expected, tests \| comments 0 \| ahead 3 / behind 0
+  - types: feat 3 \| paths: src/devtrend, tests/expected, tests \| comments 0
+- **fix/mobile-user-select-overflow** PR11 merged 12-13 .. 12-13, 1 commit  +12 -2
+  - title: fix(render): keep the contributor select within narrow screens
+  - types: fix 1 \| paths: tests, src/devtrend, tests/expected \| comments 0
 - **ccr-41a4c240-oompxw** PR1 merged 10-22 .. 10-26, 2 commits  +172 -6
   - title: ci: publish the public dev-trend report with GitHub Pages
   - types: ci 2 \| paths: ., .github/workflows, docs \| comments 4
+- **ci/update-dev-trend-pin** PR2 merged 12-13 .. 12-13, 1 commit  +5 -8
+  - title: ci: update pinned dev-trend actions to main (PR \#11)
+  - types: ci 1 \| paths: .github/workflows, . \| comments 0
 - **claude/pr1-continuation-amv60m** PR48 merged 10-15 .. 10-20, 2 commits  +27 -1
   - title: feat(home): add the agent home target for tidyy sandbox containers
   - types: docs 1, feat 1 \| paths: docs, . \| comments 4
@@ -589,6 +608,9 @@ xychart-beta
 - **feat/enable-pcscd** PR20 merged 12-12 .. 12-12, 1 commit  +9 -4
   - title: feat(base): YubiKey 向けに pcscd サービスを有効化する
   - types: feat 1 \| paths: modules/nixos \| comments 0
+- **feat/pcsclite-delegate** PR21 open 12-13 .. 12-13, 1 commit  +5 -0
+  - title: feat(base): Flake devShell 向けに LIBPCSCLITE\_DELEGATE を設定する
+  - types: feat 1 \| paths: modules/nixos \| comments 0 \| ahead 1 / behind 0
 - **ccr-44dc0b6e-df7haj** PR10 merged 10-20 .. 10-20, 2 commits  +739 -25
   - title: feat: add the CMF Watch 3 Pro charging dock
   - types: feat 2 \| paths: cmf-watch-3-pro-charging-dock, scripts, . \| comments 1
@@ -622,6 +644,12 @@ xychart-beta
 - **feat/stage019-s4-sh6** PR123 merged 12-12 .. 12-13, 5 commits  +3585 -108
   - title: feat(stage019): S4 step 1, sh6 with -c and environment
   - types: feat 2, chore 1, docs 1, fix 1 \| paths: stage019, tests/stage019, tools \| comments 0
+- **feat/stage019-s4-output** PR124 open 12-13 .. 12-13, 8 commits  +6708 -307
+  - title: feat(stage019): S4 第 2 段 a — 出力の受け渡し (kernel32・libc28・sh6 のリダイレクト)
+  - types: feat 3, test 2, build 1, chore 1, docs 1 \| paths: stage019/libc28, stage019, tests/stage019 \| comments 0 \| ahead 8 / behind 0
+- **feat/stage019-s4-recipe** PR125 open 12-13 .. 12-13, 3 commits  +1792 -323
+  - title: feat(stage019): sh6 のレシピの構文 (S4 第 2 段 b)
+  - types: docs 1, feat 1, test 1 \| paths: stage019, tests/stage019, docs \| comments 0 \| ahead 3 / behind 0
 - **dependabot/pip/pip-11b375465a** PR2 open 11-29 .. 11-29, 1 commit  +1 -1
   - title: build(deps): bump pypdf from 6.10.0 to 6.21.4 in the pip group across 1 directory
   - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 0
