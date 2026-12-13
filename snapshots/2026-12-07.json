@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T03:46:20Z",
+  "generated_at": "2026-12-13T05:00:53Z",
   "range": {
     "start": "2026-10-19",
     "end": "2026-12-13"
@@ -18,7 +18,7 @@
       "weekly_commits": [
         {
           "week": "2026-10-19",
-          "count": 2
+          "count": 3
         },
         {
           "week": "2026-10-26",
@@ -26,7 +26,7 @@
         },
         {
           "week": "2026-12-07",
-          "count": 7
+          "count": 12
         }
       ],
       "items": [
@@ -47,11 +47,12 @@
               "subject": "build: bump wgpu",
               "additions": 27,
               "deletions": 17,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
           "ahead": 1,
-          "behind": 7,
+          "behind": 15,
           "pr": {
             "number": 118,
             "title": "build: bump wgpu from 30.0.0 to 30.0.1 in the graphics group across 1 directory",
@@ -61,7 +62,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-09T04:13:43Z"
+            "updated_at": "2026-12-13T04:25:43Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -71,9 +73,59 @@
               "."
             ]
           },
-          "input_hash": "bd4c5419f571dc23b2485ff6d3920ac331afe726dd5ea4b5dd02768ef5135838",
+          "input_hash": "692e05ec8f52a223ec7ae3d614109a9552a64bf033ad17622503f34780197a00",
           "discussion": {
-            "body": "Bumps the graphics group with 1 update in the / directory: [wgpu](https://github.com/gfx-rs/wgpu).\n\nUpdates `wgpu` from 30.0.0 to 30.0.1\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/gfx-rs/wgpu/blob/trunk/CHANGELOG.md\">wgpu's changelog</a>.</em></p>\n<blockquote>\n<h2>v30.0.1 (2026-08-21)</h2>\n<h3>Bug Fixes</h3>\n<h4>Vulkan</h4>\n<ul>\n<li>Stop passing an un-waited fence to <code>vkAcquireNextImageKHR</code> on non-Windows platforms, which triggered <code>VUID-vkAcquireNextImageKHR-fence-10066</code> validation errors every frame since v30.0.0. By <a href=\"https://github.com/ErichDonGubler\"><code>@​ErichDonGubler</code></a> in <a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/9855\">#9855</a>.</li>\n</ul>\n<h4>Metal</h4>\n<ul>\n<li>Resolve metal color space constants dynamically. By <a href=\"https://github.com/andyleiserson\"><code>@​andyleiserson</code></a> in <a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/9819\">#9819</a>.</li>\n</ul>\n<h4>WebGPU</h4>\n<ul>\n<li>Upgrade vendored WebGPU bindings and <code>wasm-bindgen</code> to 0.2.127. This fixes a panic “<code>can't access property &quot;info&quot;, arg0 is null</code>” when using the WebGPU backend and <code>requestAdapter()</code> fails. By <a href=\"https://github.com/beicause\"><code>@​beicause</code></a> in <a href=\"https://redirect.github.com/gfx-rs/wgpu/pull/10034\">#10034</a>, backported in <a href=\"https://redirect.github.com/gfx-rs/wgpu/pull/10105\">#10105</a>.</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/gfx-rs/wgpu/commit/40f4a34ebaf56f9a046231f54125ad046239d3f3\"><code>40f4a34</code></a> Release v30.0.1</li>\n<li><a href=\"https://github.com/gfx-rs/wgpu/commit/5e1084c3e33763c5495dfd1262fc0482c4f3f444\"><code>5e1084c</code></a> fix(metal): Resolve some color space constants dynamically (<a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/9819\">#9819</a>)</li>\n<li><a href=\"https://github.com/gfx-rs/wgpu/commit/8bc5e2bc5d44278f6b4851368f0c532480e42289\"><code>8bc5e2b</code></a> Backport &quot;Re-vendor WebGPU bindings (<a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/10034\">#10034</a>)&quot; to v30. (<a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/10105\">#10105</a>)</li>\n<li><a href=\"https://github.com/gfx-rs/wgpu/commit/42738aa7941ae3ab3747217e1145455733a4d684\"><code>42738aa</code></a> backport: fix: use <code>vk::Fence::null</code> on non-Windows swapchain (<a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/9918\">#9918</a>)</li>\n<li><a href=\"https://github.com/gfx-rs/wgpu/commit/1464540aaf62667837b7a5f0934f2e33b9a39b43\"><code>1464540</code></a> Remove example warning</li>\n<li>See full diff in <a href=\"https://github.com/gfx-rs/wgpu/compare/v30.0.0...v30.0.1\">compare view</a></li>\n</ul>\n</details>\n<br />",
+            "body": "Bumps the graphics group with 1 update in the / directory: [wgpu](https://github.com/gfx-rs/wgpu).\n\nUpdates `wgpu` from 30.0.0 to 30.0.1\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/gfx-rs/wgpu/blob/trunk/CHANGELOG.md\">wgpu's changelog</a>.</em></p>\n<blockquote>\n<h2>v30.0.1 (2026-08-21)</h2>\n<h3>Bug Fixes</h3>\n<h4>Vulkan</h4>\n<ul>\n<li>Stop passing an un-waited fence to <code>vkAcquireNextImageKHR</code> on non-Windows platforms, which triggered <code>VUID-vkAcquireNextImageKHR-fence-10066</code> validation errors every frame since v30.0.0. By <a href=\"https://github.com/ErichDonGubler\"><code>@​ErichDonGubler</code></a> in <a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/9855\">#9855</a>.</li>\n</ul>\n<h4>Metal</h4>\n<ul>\n<li>Resolve metal color space constants dynamically. By <a href=\"https://github.com/andyleiserson\"><code>@​andyleiserson</code></a> in <a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/9819\">#9819</a>.</li>\n</ul>\n<h4>WebGPU</h4>\n<ul>\n<li>Upgrade vendored WebGPU bindings and <code>wasm-bindgen</code> to 0.2.127. This fixes a panic “<code>can't access property &quot;info&quot;, arg0 is null</code>” when using the WebGPU backend and <code>requestAdapter()</code> fails. By <a href=\"https://github.com/beicause\"><code>@​beicause</code></a> in <a href=\"https://redirect.github.com/gfx-rs/wgpu/pull/10034\">#10034</a>, backported in <a href=\"https://redirect.github.com/gfx-rs/wgpu/pull/10105\">#10105</a>.</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/gfx-rs/wgpu/commit/40f4a34ebaf56f9a046231f54125ad046239d3f3\"><code>40f4a34</code></a> Release v30.0.1</li>\n<li><a href=\"https://github.com/gfx-rs/wgpu/commit/5e1084c3e33763c5495dfd1262fc0482c4f3f444\"><code>5e1084c</code></a> fix(metal): Resolve some color space constants dynamically (<a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/9819\">#9819</a>)</li>\n<li><a href=\"https://github.com/gfx-rs/wgpu/commit/8bc5e2bc5d44278f6b4851368f0c532480e42289\"><code>8bc5e2b</code></a> Backport &quot;Re-vendor WebGPU bindings (<a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/10034\">#10034</a>)&quot; to v30. (<a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/10105\">#10105</a>)</li>\n<li><a href=\"https://github.com/gfx-rs/wgpu/commit/42738aa7941ae3ab3747217e1145455733a4d684\"><code>42738aa</code></a> backport: fix: use <code>vk::Fence::null</code> on non-Windows swapchain (<a href=\"https://redirect.github.com/gfx-rs/wgpu/issues/9918\">#9918</a>)</li>\n<li><a href=\"https://github.com/gfx-rs/wgpu/commit/1464540aaf62667837b7a5f0934f2e33b9a39b43\"><code>1464540</code></a> Remove example warning</li>\n<li>See full diff in <a href=\"https://github.com/gfx-rs/wgpu/compare/v30.0.0...v30.0.1\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n> **Note**\n> Automatic rebases have been disabled on this pull request as it has been open for over 30 days.\n",
+            "comments": [],
+            "issues": []
+          }
+        },
+        {
+          "key": "sabas0ba/deco/pr-119",
+          "branch": "dependabot/cargo/log-0.4.34",
+          "sources": [
+            "github"
+          ],
+          "state": "merged",
+          "start": "2026-08-26",
+          "end": "2026-12-13",
+          "head_sha": "ce378a69f5e090e7571030cd2e5e7fed007443e1",
+          "commits": [
+            {
+              "sha": "ce378a69f5e090e7571030cd2e5e7fed007443e1",
+              "date": "2026-09-12",
+              "subject": "build: bump log from 0.4.33 to 0.4.34",
+              "additions": 2,
+              "deletions": 2,
+              "pushed": true,
+              "author": "dependabot[bot]"
+            }
+          ],
+          "ahead": null,
+          "behind": null,
+          "pr": {
+            "number": 119,
+            "title": "build: bump log from 0.4.33 to 0.4.34",
+            "created_at": "2026-08-26T04:17:09Z",
+            "merged_at": "2026-12-13T04:28:37Z",
+            "closed_at": "2026-12-13T04:28:37Z",
+            "review_decision": null,
+            "comment_count": 0,
+            "closing_issues": [],
+            "updated_at": "2026-12-13T04:28:37Z",
+            "author": "dependabot[bot]"
+          },
+          "extract": {
+            "commit_types": {
+              "build": 1
+            },
+            "top_paths": [
+              "."
+            ]
+          },
+          "input_hash": "a56c942614b96aee69bf93840f6c98e59554becfd52c301625d79e4b4042ba58",
+          "discussion": {
+            "body": "Bumps [log](https://github.com/rust-lang/log) from 0.4.33 to 0.4.34.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/rust-lang/log/releases\">log's releases</a>.</em></p>\n<blockquote>\n<h2>0.4.34</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>doc: Add context-logger utility to README by <a href=\"https://github.com/alekseysidorov\"><code>@​alekseysidorov</code></a> in <a href=\"https://redirect.github.com/rust-lang/log/pull/735\">rust-lang/log#735</a></li>\n<li>Add alloc support for boxed loggers by <a href=\"https://github.com/malezjaa\"><code>@​malezjaa</code></a> in <a href=\"https://redirect.github.com/rust-lang/log/pull/737\">rust-lang/log#737</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/alekseysidorov\"><code>@​alekseysidorov</code></a> made their first contribution in <a href=\"https://redirect.github.com/rust-lang/log/pull/735\">rust-lang/log#735</a></li>\n<li><a href=\"https://github.com/malezjaa\"><code>@​malezjaa</code></a> made their first contribution in <a href=\"https://redirect.github.com/rust-lang/log/pull/737\">rust-lang/log#737</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/rust-lang/log/compare/0.4.33...0.4.34\">https://github.com/rust-lang/log/compare/0.4.33...0.4.34</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/rust-lang/log/blob/master/CHANGELOG.md\">log's changelog</a>.</em></p>\n<blockquote>\n<h2>[0.4.34] - 2026-08-22</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>doc: Add context-logger utility to README by <a href=\"https://github.com/alekseysidorov\"><code>@​alekseysidorov</code></a> in <a href=\"https://redirect.github.com/rust-lang/log/pull/735\">rust-lang/log#735</a></li>\n<li>Add alloc support for boxed loggers by <a href=\"https://github.com/malezjaa\"><code>@​malezjaa</code></a> in <a href=\"https://redirect.github.com/rust-lang/log/pull/737\">rust-lang/log#737</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/alekseysidorov\"><code>@​alekseysidorov</code></a> made their first contribution in <a href=\"https://redirect.github.com/rust-lang/log/pull/735\">rust-lang/log#735</a></li>\n<li><a href=\"https://github.com/malezjaa\"><code>@​malezjaa</code></a> made their first contribution in <a href=\"https://redirect.github.com/rust-lang/log/pull/737\">rust-lang/log#737</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/rust-lang/log/compare/0.4.33...0.4.34\">https://github.com/rust-lang/log/compare/0.4.33...0.4.34</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/rust-lang/log/commit/8034743dd9d7f7583bd9a670271483d176130911\"><code>8034743</code></a> Merge pull request <a href=\"https://redirect.github.com/rust-lang/log/issues/738\">#738</a> from rust-lang/cargo/0.4.34</li>\n<li><a href=\"https://github.com/rust-lang/log/commit/7d1e24e3506d4ffa1badf6c9ea357779877adaf0\"><code>7d1e24e</code></a> prepare for 0.4.34 release</li>\n<li><a href=\"https://github.com/rust-lang/log/commit/3b939b6714616dc32193c12019861c7c518c5edb\"><code>3b939b6</code></a> Merge pull request <a href=\"https://redirect.github.com/rust-lang/log/issues/737\">#737</a> from malezjaa/master</li>\n<li><a href=\"https://github.com/rust-lang/log/commit/b88266cfed8b287f8c35b2015808b09b056f61af\"><code>b88266c</code></a> Add alloc support for boxed loggers</li>\n<li><a href=\"https://github.com/rust-lang/log/commit/037d7a58f6ad184abb3afc4db81d37c43a5696ec\"><code>037d7a5</code></a> doc: Add context-logger utility to README</li>\n<li>See full diff in <a href=\"https://github.com/rust-lang/log/compare/0.4.33...0.4.34\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n> **Note**\n> Automatic rebases have been disabled on this pull request as it has been open for over 30 days.\n",
             "comments": [],
             "issues": []
           }
@@ -84,9 +136,9 @@
           "sources": [
             "github"
           ],
-          "state": "open",
+          "state": "merged",
           "start": "2026-09-30",
-          "end": "2026-10-22",
+          "end": "2026-12-13",
           "head_sha": "23d5737d22f6175d12c518cdc3754179269d9afb",
           "commits": [
             {
@@ -95,21 +147,23 @@
               "subject": "build: bump thiserror from 2.0.20 to 2.0.21",
               "additions": 22,
               "deletions": 22,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
-          "ahead": 1,
-          "behind": 13,
+          "ahead": null,
+          "behind": null,
           "pr": {
             "number": 140,
             "title": "build: bump thiserror from 2.0.20 to 2.0.21",
             "created_at": "2026-09-30T04:14:42Z",
-            "merged_at": null,
-            "closed_at": null,
+            "merged_at": "2026-12-13T04:28:13Z",
+            "closed_at": "2026-12-13T04:28:13Z",
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-10-22T00:36:26Z"
+            "updated_at": "2026-12-13T04:28:18Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -119,9 +173,59 @@
               "."
             ]
           },
-          "input_hash": "1c8f4f095cfbe3d3ab6ef299c377c01ac2af16f4bcc8fc8989613722c04848b6",
+          "input_hash": "c34a1629ac00118c1fd96c218b35c74d3ba1b112e60c4b214b80722ef4f09ac3",
           "discussion": {
-            "body": "Bumps [thiserror](https://github.com/dtolnay/thiserror) from 2.0.20 to 2.0.21.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/dtolnay/thiserror/releases\">thiserror's releases</a>.</em></p>\n<blockquote>\n<h2>2.0.21</h2>\n<ul>\n<li>Fix parsing of generic unit variants in display expressions (<a href=\"https://redirect.github.com/dtolnay/thiserror/issues/459\">#459</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/b1827ee06f81a7d7f954e676771e19a97f9f8e3b\"><code>b1827ee</code></a> Release 2.0.21</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/58037b575a2a5543d0d54a49360554325b49f55a\"><code>58037b5</code></a> Merge pull request <a href=\"https://redirect.github.com/dtolnay/thiserror/issues/459\">#459</a> from dtolnay/turbofish</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/f82a0cf8f06c71263c2caa26e759f337d2778153\"><code>f82a0cf</code></a> Keep track of nested turbofish depth</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/72ea49262d6412ccbc08f1696dda8626409e657d\"><code>72ea492</code></a> Raise required compiler to Rust 1.77</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/72eea0d4ddb17ff9fa873aa74469de850021b22e\"><code>72eea0d</code></a> Resolve io_other_error clippy lint in tests</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/07f09a2ec934df58508ce4fa5e7fbf27cca552c2\"><code>07f09a2</code></a> Raise required compiler to Rust 1.74</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/2715388e8cc5787b3643251f7a7a637e89376688\"><code>2715388</code></a> Update ui test suite to nightly-2026-09-22</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/5a306c7d0a8588caaaaa6a7567aeb25c1c10719b\"><code>5a306c7</code></a> Update ui test suite to nightly-2026-09-05</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/ef9383b37d7c96b01e10df35d3e9e313c7b98b5a\"><code>ef9383b</code></a> Update ui test suite to nightly-2026-08-22</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/8336b8407fbfe69177c504cdbc379db20cf6f131\"><code>8336b84</code></a> Update ui tests for version 2.0.20</li>\n<li>See full diff in <a href=\"https://github.com/dtolnay/thiserror/compare/2.0.20...2.0.21\">compare view</a></li>\n</ul>\n</details>\n<br />\n",
+            "body": "Bumps [thiserror](https://github.com/dtolnay/thiserror) from 2.0.20 to 2.0.21.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/dtolnay/thiserror/releases\">thiserror's releases</a>.</em></p>\n<blockquote>\n<h2>2.0.21</h2>\n<ul>\n<li>Fix parsing of generic unit variants in display expressions (<a href=\"https://redirect.github.com/dtolnay/thiserror/issues/459\">#459</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/b1827ee06f81a7d7f954e676771e19a97f9f8e3b\"><code>b1827ee</code></a> Release 2.0.21</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/58037b575a2a5543d0d54a49360554325b49f55a\"><code>58037b5</code></a> Merge pull request <a href=\"https://redirect.github.com/dtolnay/thiserror/issues/459\">#459</a> from dtolnay/turbofish</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/f82a0cf8f06c71263c2caa26e759f337d2778153\"><code>f82a0cf</code></a> Keep track of nested turbofish depth</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/72ea49262d6412ccbc08f1696dda8626409e657d\"><code>72ea492</code></a> Raise required compiler to Rust 1.77</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/72eea0d4ddb17ff9fa873aa74469de850021b22e\"><code>72eea0d</code></a> Resolve io_other_error clippy lint in tests</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/07f09a2ec934df58508ce4fa5e7fbf27cca552c2\"><code>07f09a2</code></a> Raise required compiler to Rust 1.74</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/2715388e8cc5787b3643251f7a7a637e89376688\"><code>2715388</code></a> Update ui test suite to nightly-2026-09-22</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/5a306c7d0a8588caaaaa6a7567aeb25c1c10719b\"><code>5a306c7</code></a> Update ui test suite to nightly-2026-09-05</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/ef9383b37d7c96b01e10df35d3e9e313c7b98b5a\"><code>ef9383b</code></a> Update ui test suite to nightly-2026-08-22</li>\n<li><a href=\"https://github.com/dtolnay/thiserror/commit/8336b8407fbfe69177c504cdbc379db20cf6f131\"><code>8336b84</code></a> Update ui tests for version 2.0.20</li>\n<li>See full diff in <a href=\"https://github.com/dtolnay/thiserror/compare/2.0.20...2.0.21\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n> **Note**\n> Automatic rebases have been disabled on this pull request as it has been open for over 30 days.\n",
+            "comments": [],
+            "issues": []
+          }
+        },
+        {
+          "key": "sabas0ba/deco/pr-154",
+          "branch": "dependabot/github_actions/dtolnay/rust-toolchain-e2a55d2ffb04f378e9626c28d38b36d230d1e12f",
+          "sources": [
+            "github"
+          ],
+          "state": "merged",
+          "start": "2026-10-14",
+          "end": "2026-12-13",
+          "head_sha": "1ba2bf22a46494dfe54885a18913552c26a00955",
+          "commits": [
+            {
+              "sha": "1ba2bf22a46494dfe54885a18913552c26a00955",
+              "date": "2026-10-14",
+              "subject": "ci: bump dtolnay/rust-toolchain",
+              "additions": 10,
+              "deletions": 10,
+              "pushed": true,
+              "author": "dependabot[bot]"
+            }
+          ],
+          "ahead": null,
+          "behind": null,
+          "pr": {
+            "number": 154,
+            "title": "ci: bump dtolnay/rust-toolchain from 6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 to e2a55d2ffb04f378e9626c28d38b36d230d1e12f",
+            "created_at": "2026-10-14T19:26:01Z",
+            "merged_at": "2026-12-13T04:27:53Z",
+            "closed_at": "2026-12-13T04:27:53Z",
+            "review_decision": null,
+            "comment_count": 0,
+            "closing_issues": [],
+            "updated_at": "2026-12-13T04:27:58Z",
+            "author": "dependabot[bot]"
+          },
+          "extract": {
+            "commit_types": {
+              "ci": 1
+            },
+            "top_paths": [
+              ".github/workflows"
+            ]
+          },
+          "input_hash": "2dc9a47bc8f40c235eabc25dae20e78e2651260e71ee42a00d04998fe0a81674",
+          "discussion": {
+            "body": "Bumps [dtolnay/rust-toolchain](https://github.com/dtolnay/rust-toolchain) from 6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 to e2a55d2ffb04f378e9626c28d38b36d230d1e12f.\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/dtolnay/rust-toolchain/commit/e2a55d2ffb04f378e9626c28d38b36d230d1e12f\"><code>e2a55d2</code></a> Merge pull request <a href=\"https://redirect.github.com/dtolnay/rust-toolchain/issues/187\">#187</a> from dtolnay/pwn</li>\n<li><a href=\"https://github.com/dtolnay/rust-toolchain/commit/6af9a09a9f985be78d729e2c9b2440bdb0314675\"><code>6af9a09</code></a> Unify flags[@] and downgrade[@]</li>\n<li><a href=\"https://github.com/dtolnay/rust-toolchain/commit/83d06109b7912fe94032e68e59feb6b9e3070e34\"><code>83d0610</code></a> Safely handle action inputs</li>\n<li><a href=\"https://github.com/dtolnay/rust-toolchain/commit/7e38f4b43b4db5c8dd498af069a4f6196df1d067\"><code>7e38f4b</code></a> Merge pull request <a href=\"https://redirect.github.com/dtolnay/rust-toolchain/issues/186\">#186</a> from WaterWhisperer/feat/retry-install</li>\n<li><a href=\"https://github.com/dtolnay/rust-toolchain/commit/7645b072e70aa7a5ee7bb3e38735e66b822d8321\"><code>7645b07</code></a> Retry release-server checksum failures</li>\n<li><a href=\"https://github.com/dtolnay/rust-toolchain/commit/02cb101ec7c40f2c49e1d9714d64511d8e1b74de\"><code>02cb101</code></a> Merge pull request 185 from fufesou/feat/force-non-host</li>\n<li><a href=\"https://github.com/dtolnay/rust-toolchain/commit/b38a663c5df0fd5ac7bb65ded7b02a3f7af3b636\"><code>b38a663</code></a> Pass --force-non-host unconditionally</li>\n<li><a href=\"https://github.com/dtolnay/rust-toolchain/commit/a4f61a09a512763ecbf6a72db0464f906f59f011\"><code>a4f61a0</code></a> Document rustup non-host opt-in requirement</li>\n<li><a href=\"https://github.com/dtolnay/rust-toolchain/commit/06b350f08c8596edaf3d95d38686ba934fc4a6a7\"><code>06b350f</code></a> Support force-non-host toolchains</li>\n<li><a href=\"https://github.com/dtolnay/rust-toolchain/commit/d1031067263f94b142dd6c0ce24c5eb9d02d52a0\"><code>d103106</code></a> Predefine branches up to 1.120</li>\n<li>Additional commits viewable in <a href=\"https://github.com/dtolnay/rust-toolchain/compare/6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772...e2a55d2ffb04f378e9626c28d38b36d230d1e12f\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\nYou can trigger a rebase of this PR by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\n\n\n</details>\n\n> **Note**\n> Automatic rebases have been disabled on this pull request as it has been open for over 30 days.\n",
             "comments": [],
             "issues": []
           }
@@ -143,7 +247,8 @@
               "subject": "fix(encoding): save user-defined Shift_JIS, keep reload encoding",
               "additions": 65,
               "deletions": 12,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "7f94c5d1e11821610bd7f0569d7331d1c5ecdcd9",
@@ -151,7 +256,8 @@
               "subject": "feat: read and write files in the encoding files.encoding names",
               "additions": 15504,
               "deletions": 32,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "2b8f9a460a96afa5bdde70b46c9f3f5cb22e9f61",
@@ -159,7 +265,8 @@
               "subject": "build(deps): update zip to 9.0.3",
               "additions": 60,
               "deletions": 8,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -173,7 +280,14 @@
             "review_decision": null,
             "comment_count": 6,
             "closing_issues": [],
-            "updated_at": "2026-10-22T00:34:04Z"
+            "updated_at": "2026-10-22T00:34:04Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -255,7 +369,8 @@
               "subject": "fix: read remote folders by kind, refuse encodings in remote sessions",
               "additions": 125,
               "deletions": 7,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "4473c46fa7caae4463bf06a5b17066d0abcf925b",
@@ -263,7 +378,8 @@
               "subject": "feat(remote): create, rename and delete from the tree on the remote",
               "additions": 758,
               "deletions": 184,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "7ebb737c95567acc3c5f21eb317626c2c3facc21",
@@ -271,7 +387,8 @@
               "subject": "feat(lsp): send changed ranges to servers that ask for them",
               "additions": 310,
               "deletions": 14,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "b17d43731fc4feddd7e60696677751bb1f08e90e",
@@ -279,7 +396,8 @@
               "subject": "feat(encoding): reopen or save a file in a chosen encoding",
               "additions": 477,
               "deletions": 30,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "fbdfcffd2cc5cd2108134361f8a4cb2e72267a65",
@@ -287,7 +405,8 @@
               "subject": "feat(terminal): run several terminals in the panel",
               "additions": 477,
               "deletions": 149,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -301,7 +420,14 @@
             "review_decision": null,
             "comment_count": 5,
             "closing_issues": [],
-            "updated_at": "2026-10-28T00:10:09Z"
+            "updated_at": "2026-10-28T00:10:09Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -368,7 +494,7 @@
           "state": "open",
           "start": "2026-10-30",
           "end": "2026-12-12",
-          "head_sha": "208cde733acdcbd65b59caa43d24d4171149cf1b",
+          "head_sha": "86c4d450c07b8609e91c35950288f805d79dcd6e",
           "commits": [
             {
               "sha": "485c4b3efcddb7306df062761d27fc0addf7a502",
@@ -376,7 +502,8 @@
               "subject": "feat(gui): draw the terminal frontend's screen in the window",
               "additions": 693,
               "deletions": 1559,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "87ceb3a9905c04e0266d6cfa90dc469f2b04461e",
@@ -384,7 +511,8 @@
               "subject": "feat: the mouse in both frontends",
               "additions": 2024,
               "deletions": 37,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "bdf383b8546208931b60639070522f1fe4dc7312",
@@ -392,7 +520,8 @@
               "subject": "fix: keep the wheel's scroll, clusters in the grid, tab and button hits",
               "additions": 115,
               "deletions": 55,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "01d062e4a143ce564848e8fe104409d75ff67674",
@@ -400,7 +529,8 @@
               "subject": "test(gui): run the window in a container and record what it shows",
               "additions": 1936,
               "deletions": 10,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "1ef6c3640c2c3de03747aed10d8e9c839f291d25",
@@ -408,7 +538,8 @@
               "subject": "fix(gui): draw the text, in a monospace face",
               "additions": 206,
               "deletions": 19,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "a3ae89761e4516b507034520c07943dad7ef54ba",
@@ -416,7 +547,8 @@
               "subject": "fix(test): find example binaries with Cargo's new build layout",
               "additions": 48,
               "deletions": 57,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "3dc42189a1c19487560c4904dc94a9a0cef2ef8d",
@@ -424,7 +556,8 @@
               "subject": "fix(tui): give the terminal back when a release build panics",
               "additions": 98,
               "deletions": 22,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "bf0a52f01fb98e0f380d7dde31fb0d5f532ff078",
@@ -432,7 +565,8 @@
               "subject": "fix(gui): report a release or drag outside the grid at its edge",
               "additions": 55,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "208cde733acdcbd65b59caa43d24d4171149cf1b",
@@ -440,7 +574,17 @@
               "subject": "chore: merge main to take the removal of the scheduled run from #159",
               "additions": 37,
               "deletions": 44,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
+            },
+            {
+              "sha": "2639d90373e9f7c5d589280096623f1b9a28c55d",
+              "date": "2026-12-12",
+              "subject": "chore: merge main to take the dependabot checks from #162",
+              "additions": 33,
+              "deletions": 7,
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "7fc80fe7b6808367fd04c14d783b788c68a949e3",
@@ -448,7 +592,17 @@
               "subject": "fix(xtask): build gui-check on hosts without std::os::unix",
               "additions": 17,
               "deletions": 4,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
+            },
+            {
+              "sha": "86c4d450c07b8609e91c35950288f805d79dcd6e",
+              "date": "2026-12-12",
+              "subject": "fix(xtask): build gui-check binaries on the image's Debian release",
+              "additions": 105,
+              "deletions": 31,
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "cda8bce11abdb2fbb8e20308b32a609782d3db15",
@@ -456,7 +610,8 @@
               "subject": "ci(xtask): repeat the end of deco.log when gui-check fails",
               "additions": 23,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "e7a4863156fabdee143d6c368d6c0113bdb6b33f",
@@ -464,7 +619,8 @@
               "subject": "chore: merge main to take the test fix from #160",
               "additions": 41,
               "deletions": 45,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "fad98f9b14f954997429b583ce42820d76bbdf81",
@@ -472,11 +628,12 @@
               "subject": "fix(gui): open the palette with the Linux keymap in the chrome test",
               "additions": 7,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
-          "ahead": 13,
-          "behind": 2,
+          "ahead": 15,
+          "behind": 8,
           "pr": {
             "number": 158,
             "title": "feat: GPU frontend on the shared renderer, and the mouse in both frontends",
@@ -486,12 +643,19 @@
             "review_decision": null,
             "comment_count": 11,
             "closing_issues": [],
-            "updated_at": "2026-12-12T06:20:35Z"
+            "updated_at": "2026-12-13T04:26:34Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
-              "fix": 7,
-              "chore": 2,
+              "fix": 8,
+              "chore": 3,
               "feat": 2,
               "ci": 1,
               "test": 1
@@ -502,7 +666,7 @@
               "crates/deco-tui"
             ]
           },
-          "input_hash": "74aa5616ec01e97b453441cbf88ae4430aad90d867c07142fbc41f6e5f15859d",
+          "input_hash": "545a2b9cf33e49849a2ce2f27fb488ee345b7dc26f996d3606aa874c144f6cb6",
           "discussion": {
             "body": "見た目に関わる残件を優先して進めました。Rust の新しい crate はありません (`deco-gui` は workspace 内の `deco-tui` を、`deco-e2e` は lockfile にある `unicode-width` を使います)。GUI のコンテナ検証用 image で Debian package を追加しています (下記)。\n\n## 変更内容\n\n### GPU frontend を TUI と同じ描画にする\n- `deco-gui` は、terminal frontend と同じ `deco_tui::Driver` で動くようにしました。描画も、そのレンダラーが組み立てるセルの frame を使います。\n- 新しい `grid` モジュールが、frame のセルをフォントの実測 advance に基づく格子に配置します。\n  - 背景色が editor の背景と異なるセルは矩形として描きます。\n  - 文字は run ごとに、その列の位置で shaping します。\n  - 書記素クラスタ単位で幅を測り、2 セル幅のクラスタ (wide 文字、ZWJ で連結した絵文字など) は単独で配置するので、後続の文字の列がずれません。\n  - caret は `editor.cursorStyle` で描きます。ターミナル内ではブロックで描きます。\n- 本文の一部だけを描いていた独自の `layout.rs` は削除しました。\n- GPU frontend は `--remote` も受け取るようになりました。\n\n### マウス (両 frontend)\n- `deco_tui::mouse::hit` で、クリックされたセルにレンダラーが何を描いているかを判定します。判定にはレンダラーと同じ寸法 (タブバーの行、各領域、グループの列、本文の下の行) を使います。判定結果に応じて、`Driver::mouse` が session に追加したマウス用メソッドを呼びます。\n- 本文\n  - クリックで caret を移動し、shift を押していれば選択を広げます。\n  - ダブルクリックで単語を、トリプルクリックで行を選択します。\n  - ドラッグでは、クリックで選んだ単位 (単語・行) のまま選択を広げます。端を越えるとスクロールします。\n  - ホイールは caret を動かさずに 3 行ずつスクロールします。スクロール位置は、画面サイズが変わるか caret を動かすまで保たれます。\n- タブ、ツリー、source control、problems、プロンプトの一覧は、クリックすると `enter` を押したときと同じ動作をします。\n  - タブバーに収まらず描かれていないタブの位置はタブとして扱いません。\n  - ツリーは 1 回のクリックで preview として開き、keyboard の操作先はツリーに残ります。ダブルクリックで開いて本文に移ります。\n- ターミナル\n  - ドラッグで選択し、`ctrl+shift+c` (`workbench.action.terminal.copySelection`、`terminalTextSelected` のときだけ有効) でコピーします。\n  - マウスを要求したプログラムにはイベントを送ります。対応する形式は modes 1000 / 1002 / 1003 / SGR 1006 です。どのボタンの押下も、離したことまで送ります。shift を押している間は、xterm と同じく deco 側の選択になります。\n- terminal frontend は既定でマウスを取り込みます。`\"deco.mouse\": false` を設定すると、マウスはターミナル側に残ります。\n- GPU frontend は、ポインタのピクセル位置をセルに変換して同じ Driver に渡します。\n\n### GPU frontend のコンテナ検証 (`cargo xtask gui-check`)\n- release build の `deco --frontend gui` を、コンテナ内の Xvfb と Mesa のソフトウェア描画 (lavapipe / llvmpipe) で動かします。xdotool でクリック、ホイール、キー入力、文字入力を送り、スクリーンショットと保存後のファイルを記録します。\n- コンテナに入れるのは build 生成物だけです (`deco`、driver を兼ねる `xtask`、scenario)。いずれも read-only で mount します。コンテナは network なし、capability なし、root filesystem は read-only で、非 root で動きます。\n- 出力は `target/gui-check/<scenario>/` に書きます。手順ごとの PNG、`steps.log`、`deco.log`、編集後の `workspace/`、`result.txt` です。\n- scenario は `xtask/gui-check/scenarios/<name>/scenario` に 1 行 1 手順で書きます。セル座標はレンダラーと同じ数え方です。\n- `DECO_GUI_REPORT` が指すファイルに、GUI が frame ごとのセル寸法、grid、frame 数を書きます。driver はこれを使って、コンテナ内のフォントでのセル→ピクセル変換と、描画が止まるまでの待機を行います。\n- image: `debian:trixie-20261104-slim@sha256:a72b4433…`。apt は snapshot.debian.org の `20261114T000000Z` から、各 package を版を指定して入れます。Xvfb の未修正 advisory と更新手順は docs/testing.md に記載しました。\n- CI: `gui-check` job を main への merge、`ci:full`、手動実行で動かし、出力を artifact として保存します。\n\n### コンテナ検証で見つけて直した不具合\n- **window に文字が一切描かれていなかった**: cosmic-text 0.19 は `set_text` で shaping を遅延させます。glyphon の `prepare` は shaping を促さずに layout 済みの行を読むため、全 run が描かれていませんでした。buffer を shaping してから glyphon に渡すように直しました。修正前に失敗する unit test を追加しています。\n- **既定フォントがプロポーショナルだった**: `editor.fontFamily` の既定値 `monospace` を、インストール済みフォントの名前として探していました。該当がないため最初に見つかった face (多くはプロポーショナル) が使われ、文字がセル格子からずれていました。CSS の font-family list として解釈し、generic 名は generic family に対応させ、インストール済みの最初の項目を使うようにしました。\n\n### テストの修正 (Cargo 1.100)\n- Cargo 1.100 で test binary の配置が `target/<profile>/deps/` から `target/<profile>/build/<package>/<hash>/out/` に変わり、偽の language server (example) を探す helper が見つけられなくなっていました。CI の stable が 1.100 になったため、main でも同じく失敗します。\n- test binary の祖先ディレクトリから `examples/<name>` を探すようにし、新旧どちらの配置でも見つかるようにしました。Cargo 1.100 のコンテナで、修正前に `deco-lsp` の 13 件が失敗し、修正後に `deco-lsp` と `deco-e2e` が通ることを確認しています。\n\n## 利用者から見て可能になったこと\n- `--frontend gui` の window で文字が描かれ、等幅フォントで表示されます。タブ、サイドバー、パネル、ターミナル、プロンプト、find bar、LSP、Git、remote など、terminal frontend と同じ機能を使えます。\n- 両 frontend で、マウスによるカーソル移動、選択、スクロール、タブとファイルの切り替え、ターミナルからのコピーができます。\n- vim や htop など、マウスを使うプログラムをターミナル内でマウス操作できます。\n- display や GPU のない環境でも、`cargo xtask gui-check` で GUI の表示と操作を確認できます (Docker だけが必要)。\n\n## 検証\n- `cargo xtask ci` と `cargo xtask docs --check`\n- `cargo xtask gui-check` (smoke scenario、Vulkan と `WGPU_BACKEND=gl` の両方): 起動、コマンドパレット、サイドバー、ダブルクリックでの単語置換、ホイール、クリック位置への入力、保存、`ctrl+q` での終了。保存されたファイルの内容も照合しています。expect を誤った値にすると失敗することも確認しました。\n- 単体テスト\n  - grid の配置: 列、背景の矩形、wide 文字、combining 文字、ZWJ 絵文字、caret、セル座標とピクセルの対応\n  - glyphon に渡す buffer が layout 済みであること、font-family list の解釈と選択、report ファイルの書式\n  - gui-check: scenario の解析、XWD の読み取り (mask、stride、切り出し、不正な入力)、PNG の chunk と CRC、セル中心の計算\n  - Driver を通した GUI の frame に、コマンドパレットとタブが含まれること\n  - hit 判定: 本文、タブバー、収まらないタブの空白、分割時の境界、サイドバーの見出し\n  - core のマウス操作: クリック、ダブルクリック、トリプルクリック、shift による拡張、単語単位のドラッグ、ホイール、タブ、ツリー、プロンプト\n  - ターミナルの選択テキスト: 折り返しの連結と wide 文字\n  - マウスレポートの符号化: SGR と従来形式、トラッキングモードごとの送信可否、ホイール、修飾キー、範囲外の座標、モードの on / off\n- e2e (`tests/mouse.rs`。画面上の文字の位置を探してクリックする)\n  - クリックとダブルクリックの後に入力して置き換える\n  - ドラッグと shift+クリック\n  - ホイール: 2 フレーム後もスクロール位置が保たれ、caret の移動で caret が表示範囲に戻る\n  - タブとツリー\n  - 実際の `/bin/sh` の出力をドラッグして選択し、コピーして本文に貼り付ける\n  - `printf '\\033[?1000h\\033[?1006h'; cat -v` に対するクリックと中ボタンのクリックが、押下と解放の SGR 形式で届くこと\n- **未確認**: 実 GPU と window manager がある環境での表示 (Wayland を含む) は見ていません。コンテナ検証は X11 とソフトウェア描画に限られます。\n\nhttps://claude.ai/code/session_014eKQZ5rqt4SPbwj2x8nDqc\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
             "comments": [
@@ -600,7 +764,8 @@
               "subject": "ci: stop the daily scheduled run",
               "additions": 37,
               "deletions": 44,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "3efe4cf9d68dc0ce4ac048e88e38c9bfef920f46",
@@ -608,7 +773,8 @@
               "subject": "Merge remote-tracking branch 'origin/main' into ci/drop-scheduled-run",
               "additions": 45,
               "deletions": 58,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -622,7 +788,8 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-12-12T05:41:39Z"
+            "updated_at": "2026-12-12T05:41:39Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -666,7 +833,8 @@
               "subject": "test: find example binaries under the newer Cargo layout",
               "additions": 45,
               "deletions": 58,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -680,7 +848,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T05:28:29Z"
+            "updated_at": "2026-12-12T05:28:29Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -694,54 +863,6 @@
           "input_hash": "79cf405d921500eab1408fa0f21237502e99c1f37cb4a04d677be5a8e7593443",
           "discussion": {
             "body": "Before: `rust-toolchain.toml` の `stable` が rustc 1.100.1 に上がってから、`cargo xtask ci --test-only` で language server を使う e2e テスト (deco-e2e の 23 件) と deco-lsp の `server_process` テストが全て落ちる。テストが example のパスを `target/<profile>/deps/` 前提で導出しており、新しい Cargo ではテストバイナリが `target/<profile>/build/<package>/<hash>/out/` に置かれるため、存在しない `.../<hash>/examples/` を見に行っていた。\n\nAfter: テストバイナリの祖先ディレクトリを順に調べて `examples/<名前>` を探す。旧配置 (`deps/`) でも新配置 (`build/.../out/`) でも `target/<profile>/examples/` が見つかる。\n\nHow:\n- deco-e2e に `language_server_example()` を公開関数として置き、`world.rs` と `tests/language_servers.rs` の 3 箇所の重複した導出をこれに置き換えた。\n- `deco-lsp/tests/server_process.rs` の `fake_server()` も同じ探し方に直した。\n- 見つからない場合のメッセージは、探した起点のパスを示す形にした。\n\n確認: 変更したファイルに rustfmt (edition 2021) の check をかけた。ローカルの Cargo は 1.97 で新配置を再現できないため、新配置での確認はこの PR の CI (rustc 1.100.1) で行う。\n\n#159 (日次実行の削除) の `Test (ubuntu-latest)` もこの問題で落ちている。こちらを先にマージすると、#159 は main を取り込めば通る見込み。\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
-            "comments": [],
-            "issues": []
-          }
-        },
-        {
-          "key": "sabas0ba/deco/pr-161",
-          "branch": "dependabot/cargo/zip-9.0.5",
-          "sources": [
-            "github"
-          ],
-          "state": "open",
-          "start": "2026-12-12",
-          "end": "2026-12-12",
-          "head_sha": "87e27c0987a59f5260d53df56022ecde01352858",
-          "commits": [
-            {
-              "sha": "87e27c0987a59f5260d53df56022ecde01352858",
-              "date": "2026-12-12",
-              "subject": "build: bump zip from 9.0.3 to 9.0.5",
-              "additions": 2,
-              "deletions": 2,
-              "pushed": true
-            }
-          ],
-          "ahead": 1,
-          "behind": 2,
-          "pr": {
-            "number": 161,
-            "title": "build: bump zip from 9.0.3 to 9.0.5",
-            "created_at": "2026-12-12T05:42:39Z",
-            "merged_at": null,
-            "closed_at": null,
-            "review_decision": null,
-            "comment_count": 0,
-            "closing_issues": [],
-            "updated_at": "2026-12-12T05:42:39Z"
-          },
-          "extract": {
-            "commit_types": {
-              "build": 1
-            },
-            "top_paths": [
-              "."
-            ]
-          },
-          "input_hash": "7f44c5776df912745c600c1e334c160969a9198fde721e376e05526e0118f56e",
-          "discussion": {
-            "body": "Bumps [zip](https://github.com/zip-rs/zip2) from 9.0.3 to 9.0.5.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/zip-rs/zip2/releases\">zip's releases</a>.</em></p>\n<blockquote>\n<h2>v9.0.5</h2>\n<h3><!-- raw HTML omitted -->🐛 Bug Fixes</h3>\n<ul>\n<li>use mode_t for fchmodat's mode, which is u32 on NetBSD and OpenBSD (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1076\">#1076</a>)</li>\n<li><em>(write)</em> prevent duplicate 0x9901 AES extra field in raw_copy_file (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1078\">#1078</a>)</li>\n</ul>\n<h3><!-- raw HTML omitted -->⚙️ Miscellaneous Tasks</h3>\n<ul>\n<li>Enable release-plz on backport branches in future (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1079\">#1079</a>)</li>\n</ul>\n<h2>v9.0.4</h2>\n<h3><!-- raw HTML omitted -->🐛 Bug Fixes</h3>\n<ul>\n<li>enclosed_name rejects a separator inside one verbatim path component (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1066\">#1066</a>)</li>\n<li>return <code>Ok(None)</code> when read_zipfile_from_stream is called on an empty archive (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1063\">#1063</a>)</li>\n</ul>\n<h3><!-- raw HTML omitted -->⚙️ Miscellaneous Tasks</h3>\n<ul>\n<li>Revert impl Copy for Zip64CentralDirectoryEndLocator due to failing semver check, fix CI where most Miri tests weren't running, and other fixes so other PRs can pass CI (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1065\">#1065</a>)</li>\n<li>update lzma-rust2 and ppmd-rust dependencies (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1060\">#1060</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/zip-rs/zip2/blob/master/CHANGELOG.md\">zip's changelog</a>.</em></p>\n<blockquote>\n<h2><a href=\"https://github.com/zip-rs/zip2/compare/v9.0.4...v9.0.5\">9.0.5</a> - 2026-10-17</h2>\n<h3><!-- raw HTML omitted -->🐛 Bug Fixes</h3>\n<ul>\n<li>use mode_t for fchmodat's mode, which is u32 on NetBSD and OpenBSD (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1076\">#1076</a>)</li>\n<li><em>(write)</em> prevent duplicate 0x9901 AES extra field in raw_copy_file (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1078\">#1078</a>)</li>\n</ul>\n<h3><!-- raw HTML omitted -->⚙️ Miscellaneous Tasks</h3>\n<ul>\n<li>Enable release-plz on backport branches in future (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1079\">#1079</a>)</li>\n</ul>\n<h2><a href=\"https://github.com/zip-rs/zip2/compare/v9.0.3...v9.0.4\">9.0.4</a> - 2026-10-16</h2>\n<h3><!-- raw HTML omitted -->🐛 Bug Fixes</h3>\n<ul>\n<li>enclosed_name rejects a separator inside one verbatim path component (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1066\">#1066</a>)</li>\n<li>return <code>Ok(None)</code> when read_zipfile_from_stream is called on an empty archive (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1063\">#1063</a>)</li>\n</ul>\n<h3><!-- raw HTML omitted -->⚙️ Miscellaneous Tasks</h3>\n<ul>\n<li>Revert impl Copy for Zip64CentralDirectoryEndLocator due to failing semver check, fix CI where most Miri tests weren't running, and other fixes so other PRs can pass CI (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1065\">#1065</a>)</li>\n<li>update lzma-rust2 and ppmd-rust dependencies (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1060\">#1060</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/0123ed144cfa7d672dae78b79a034d8900f9aaeb\"><code>0123ed1</code></a> chore: release v9.0.5 (<a href=\"https://redirect.github.com/zip-rs/zip2/issues/1093\">#1093</a>)</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/00cf82bdd29e00b74bc8011986ca4f66c7f83b7e\"><code>00cf82b</code></a> docs: Repeal policy of yanking versions with known vulnerabilities, add menti...</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/52165b91140f209ba3076b4dd56f61cabd66e33a\"><code>52165b9</code></a> chore: Enable release-plz on backport branches in future (<a href=\"https://redirect.github.com/zip-rs/zip2/issues/1079\">#1079</a>)</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/ca51e6488dd3b54b8bd6fc100b2848e8b2e848fb\"><code>ca51e64</code></a> docs: Remove doc links that break when doc build doesn't enable all features ...</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/663968766e2d33607079362b2fcc5455e32f9553\"><code>6639687</code></a> fix: use mode_t for fchmodat's mode, which is u32 on NetBSD and OpenBSD (<a href=\"https://redirect.github.com/zip-rs/zip2/issues/1076\">#1076</a>)</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/5e06fa80da8b6113c5af847af937a2ce3a89039a\"><code>5e06fa8</code></a> fix(write): prevent duplicate 0x9901 AES extra field in raw_copy_file (<a href=\"https://redirect.github.com/zip-rs/zip2/issues/1078\">#1078</a>)</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/b6f9fb801993df0ec46ecfc4c97bd07a698dab7e\"><code>b6f9fb8</code></a> Merge commit from fork</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/ea2ccfe79e5b751605f6b1fa4b47f6eba4ebb53e\"><code>ea2ccfe</code></a> Merge commit from fork</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/8068ab480ccf8daa7411424e365fcdbe6d09443e\"><code>8068ab4</code></a> Merge commit from fork</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/0b5112886173004dcf22377f5ffa258852ad221f\"><code>0b51128</code></a> doc: Clarifications to security policy (<a href=\"https://redirect.github.com/zip-rs/zip2/issues/1074\">#1074</a>)</li>\n<li>Additional commits viewable in <a href=\"https://github.com/zip-rs/zip2/compare/v9.0.3...v9.0.5\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=zip&package-manager=cargo&previous-version=9.0.3&new-version=9.0.5)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\nYou can disable automated security fix PRs for this repo from the [Security Alerts page](https://github.com/sabas0ba/deco/network/alerts).\n\n</details>",
             "comments": [],
             "issues": []
           }
@@ -763,7 +884,8 @@
               "subject": "ci: run msrv and supply-chain on dependabot cargo updates",
               "additions": 34,
               "deletions": 8,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -777,7 +899,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T06:20:44Z"
+            "updated_at": "2026-12-12T06:20:44Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -796,37 +919,39 @@
           }
         },
         {
-          "key": "sabas0ba/deco/pr-163",
-          "branch": "fix/deny-advisories",
+          "key": "sabas0ba/deco/pr-161",
+          "branch": "dependabot/cargo/zip-9.0.5",
           "sources": [
             "github"
           ],
-          "state": "open",
+          "state": "closed",
           "start": "2026-12-12",
-          "end": "2026-12-12",
-          "head_sha": "43d5a352cfbaadb8e20f7833aee52545a83ded2a",
+          "end": "2026-12-13",
+          "head_sha": "87e27c0987a59f5260d53df56022ecde01352858",
           "commits": [
             {
-              "sha": "43d5a352cfbaadb8e20f7833aee52545a83ded2a",
+              "sha": "87e27c0987a59f5260d53df56022ecde01352858",
               "date": "2026-12-12",
-              "subject": "build: fix rustsec advisories and yanked crates",
-              "additions": 30,
-              "deletions": 30,
-              "pushed": true
+              "subject": "build: bump zip from 9.0.3 to 9.0.5",
+              "additions": 2,
+              "deletions": 2,
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
-          "ahead": 1,
-          "behind": 0,
+          "ahead": null,
+          "behind": null,
           "pr": {
-            "number": 163,
-            "title": "build: fix rustsec advisories and yanked crates",
-            "created_at": "2026-12-12T16:16:41Z",
+            "number": 161,
+            "title": "build: bump zip from 9.0.3 to 9.0.5",
+            "created_at": "2026-12-12T05:42:39Z",
             "merged_at": null,
-            "closed_at": null,
+            "closed_at": "2026-12-13T04:26:39Z",
             "review_decision": null,
-            "comment_count": 0,
+            "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-12-12T16:16:41Z"
+            "updated_at": "2026-12-13T04:26:41Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -836,7 +961,64 @@
               "."
             ]
           },
-          "input_hash": "3ba486fe25322857fa8d1568b0523606f5777eb9eb8a031729c74e0fee8c84fb",
+          "input_hash": "e75c270eac0132323706041685949fc16f2160c7701a8c10e6d62b8efd1a9b3e",
+          "discussion": {
+            "body": "Bumps [zip](https://github.com/zip-rs/zip2) from 9.0.3 to 9.0.5.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/zip-rs/zip2/releases\">zip's releases</a>.</em></p>\n<blockquote>\n<h2>v9.0.5</h2>\n<h3><!-- raw HTML omitted -->🐛 Bug Fixes</h3>\n<ul>\n<li>use mode_t for fchmodat's mode, which is u32 on NetBSD and OpenBSD (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1076\">#1076</a>)</li>\n<li><em>(write)</em> prevent duplicate 0x9901 AES extra field in raw_copy_file (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1078\">#1078</a>)</li>\n</ul>\n<h3><!-- raw HTML omitted -->⚙️ Miscellaneous Tasks</h3>\n<ul>\n<li>Enable release-plz on backport branches in future (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1079\">#1079</a>)</li>\n</ul>\n<h2>v9.0.4</h2>\n<h3><!-- raw HTML omitted -->🐛 Bug Fixes</h3>\n<ul>\n<li>enclosed_name rejects a separator inside one verbatim path component (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1066\">#1066</a>)</li>\n<li>return <code>Ok(None)</code> when read_zipfile_from_stream is called on an empty archive (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1063\">#1063</a>)</li>\n</ul>\n<h3><!-- raw HTML omitted -->⚙️ Miscellaneous Tasks</h3>\n<ul>\n<li>Revert impl Copy for Zip64CentralDirectoryEndLocator due to failing semver check, fix CI where most Miri tests weren't running, and other fixes so other PRs can pass CI (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1065\">#1065</a>)</li>\n<li>update lzma-rust2 and ppmd-rust dependencies (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1060\">#1060</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/zip-rs/zip2/blob/master/CHANGELOG.md\">zip's changelog</a>.</em></p>\n<blockquote>\n<h2><a href=\"https://github.com/zip-rs/zip2/compare/v9.0.4...v9.0.5\">9.0.5</a> - 2026-10-17</h2>\n<h3><!-- raw HTML omitted -->🐛 Bug Fixes</h3>\n<ul>\n<li>use mode_t for fchmodat's mode, which is u32 on NetBSD and OpenBSD (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1076\">#1076</a>)</li>\n<li><em>(write)</em> prevent duplicate 0x9901 AES extra field in raw_copy_file (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1078\">#1078</a>)</li>\n</ul>\n<h3><!-- raw HTML omitted -->⚙️ Miscellaneous Tasks</h3>\n<ul>\n<li>Enable release-plz on backport branches in future (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1079\">#1079</a>)</li>\n</ul>\n<h2><a href=\"https://github.com/zip-rs/zip2/compare/v9.0.3...v9.0.4\">9.0.4</a> - 2026-10-16</h2>\n<h3><!-- raw HTML omitted -->🐛 Bug Fixes</h3>\n<ul>\n<li>enclosed_name rejects a separator inside one verbatim path component (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1066\">#1066</a>)</li>\n<li>return <code>Ok(None)</code> when read_zipfile_from_stream is called on an empty archive (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1063\">#1063</a>)</li>\n</ul>\n<h3><!-- raw HTML omitted -->⚙️ Miscellaneous Tasks</h3>\n<ul>\n<li>Revert impl Copy for Zip64CentralDirectoryEndLocator due to failing semver check, fix CI where most Miri tests weren't running, and other fixes so other PRs can pass CI (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1065\">#1065</a>)</li>\n<li>update lzma-rust2 and ppmd-rust dependencies (<a href=\"https://redirect.github.com/zip-rs/zip2/pull/1060\">#1060</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/0123ed144cfa7d672dae78b79a034d8900f9aaeb\"><code>0123ed1</code></a> chore: release v9.0.5 (<a href=\"https://redirect.github.com/zip-rs/zip2/issues/1093\">#1093</a>)</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/00cf82bdd29e00b74bc8011986ca4f66c7f83b7e\"><code>00cf82b</code></a> docs: Repeal policy of yanking versions with known vulnerabilities, add menti...</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/52165b91140f209ba3076b4dd56f61cabd66e33a\"><code>52165b9</code></a> chore: Enable release-plz on backport branches in future (<a href=\"https://redirect.github.com/zip-rs/zip2/issues/1079\">#1079</a>)</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/ca51e6488dd3b54b8bd6fc100b2848e8b2e848fb\"><code>ca51e64</code></a> docs: Remove doc links that break when doc build doesn't enable all features ...</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/663968766e2d33607079362b2fcc5455e32f9553\"><code>6639687</code></a> fix: use mode_t for fchmodat's mode, which is u32 on NetBSD and OpenBSD (<a href=\"https://redirect.github.com/zip-rs/zip2/issues/1076\">#1076</a>)</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/5e06fa80da8b6113c5af847af937a2ce3a89039a\"><code>5e06fa8</code></a> fix(write): prevent duplicate 0x9901 AES extra field in raw_copy_file (<a href=\"https://redirect.github.com/zip-rs/zip2/issues/1078\">#1078</a>)</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/b6f9fb801993df0ec46ecfc4c97bd07a698dab7e\"><code>b6f9fb8</code></a> Merge commit from fork</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/ea2ccfe79e5b751605f6b1fa4b47f6eba4ebb53e\"><code>ea2ccfe</code></a> Merge commit from fork</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/8068ab480ccf8daa7411424e365fcdbe6d09443e\"><code>8068ab4</code></a> Merge commit from fork</li>\n<li><a href=\"https://github.com/zip-rs/zip2/commit/0b5112886173004dcf22377f5ffa258852ad221f\"><code>0b51128</code></a> doc: Clarifications to security policy (<a href=\"https://redirect.github.com/zip-rs/zip2/issues/1074\">#1074</a>)</li>\n<li>Additional commits viewable in <a href=\"https://github.com/zip-rs/zip2/compare/v9.0.3...v9.0.5\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=zip&package-manager=cargo&previous-version=9.0.3&new-version=9.0.5)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\nYou can disable automated security fix PRs for this repo from the [Security Alerts page](https://github.com/sabas0ba/deco/network/alerts).\n\n</details>",
+            "comments": [
+              {
+                "kind": "issue",
+                "author": "dependabot[bot]",
+                "created_at": "2026-12-13T04:26:38Z",
+                "body": "Looks like zip is up-to-date now, so this is no longer needed."
+              }
+            ],
+            "issues": []
+          }
+        },
+        {
+          "key": "sabas0ba/deco/pr-163",
+          "branch": "fix/deny-advisories",
+          "sources": [
+            "github"
+          ],
+          "state": "merged",
+          "start": "2026-12-12",
+          "end": "2026-12-13",
+          "head_sha": "43d5a352cfbaadb8e20f7833aee52545a83ded2a",
+          "commits": [
+            {
+              "sha": "43d5a352cfbaadb8e20f7833aee52545a83ded2a",
+              "date": "2026-12-12",
+              "subject": "build: fix rustsec advisories and yanked crates",
+              "additions": 30,
+              "deletions": 30,
+              "pushed": true,
+              "author": "claude"
+            }
+          ],
+          "ahead": null,
+          "behind": null,
+          "pr": {
+            "number": 163,
+            "title": "build: fix rustsec advisories and yanked crates",
+            "created_at": "2026-12-12T16:16:41Z",
+            "merged_at": "2026-12-13T04:24:39Z",
+            "closed_at": "2026-12-13T04:24:39Z",
+            "review_decision": null,
+            "comment_count": 0,
+            "closing_issues": [],
+            "updated_at": "2026-12-13T04:24:43Z",
+            "author": "sabas0ba"
+          },
+          "extract": {
+            "commit_types": {
+              "build": 1
+            },
+            "top_paths": [
+              "."
+            ]
+          },
+          "input_hash": "659daeec99b1104038a3fa8539a94f44809131640cb42ece79cc202d76299f82",
           "discussion": {
             "body": "Before: `cargo deny check` fails on main against the current RustSec database: three advisories for serde_json, one for zip, one for rustix, and five yanked crates. Since #162, every dependabot Cargo pull request runs `supply-chain`, so each one would fail on these findings even though it does not cause them.\n\nAfter: `cargo deny check` passes on main (advisories, bans, licenses and sources all ok), so `supply-chain` on a dependabot pull request reports only what that update changes.\n\nOnly `Cargo.lock` changes. Each crate moves to the smallest version that clears its finding:\n\n| crate | from | to | reason |\n|---|---|---|---|\n| serde_json | 1.0.151 | 1.0.157 | RUSTSEC-2026-0649, -0650, -0659 |\n| zip (xtask only) | 9.0.3 | 9.0.5 | RUSTSEC-2026-0548 |\n| rustix | 1.1.4 | 1.1.6 | RUSTSEC-2026-0486 |\n| serde, serde_core, serde_derive | 1.0.229 (yanked) | 1.0.228 | yanked |\n| pin-project-lite | 0.2.17 (yanked) | 0.2.19 | yanked; 0.2.12 through 0.2.18 are all yanked |\n| owned_ttf_parser | 0.25.1 (yanked) | 0.25.3 | yanked; 0.25.2 removed public access to `PreParsedSubtables::face` because moving it was unsound |\n| ab_glyph | 0.2.32 | 0.2.33 | 0.2.32 does not build against owned_ttf_parser 0.25.2 or later |\n\n## Release age\n\nThree of these are newer than a 7-day cooldown, taken because they are the fixes:\n\n- serde_json 1.0.157, released 2026-12-07.\n- owned_ttf_parser 0.25.3 and ab_glyph 0.2.33, released 2026-12-11. The ab_glyph change is two call sites moving from the field to `face()` and `into_face()`.\n\nserde goes back to 1.0.228 (2025-09-27) instead of forward to 1.0.230 (2026-12-08) for the same reason. zip stays on 9.0.5 rather than 9.9.0, which would add three crates.\n\n## MSRV\n\nThe `msrv` job checks the workspace without `deco-gui` and `xtask`. zip (1.88) is used only by xtask, as before, and ab_glyph and owned_ttf_parser reach the build only through `deco-gui`. The other crates declare 1.71 or lower.\n\n## How\n\n`cargo update -p <crate> --precise <version>` for each crate above. No `Cargo.toml` changes.\n\n## Verification\n\nRun locally on Linux:\n\n- `cargo deny --all-features check` with the RustSec database at 9af89d8 (2026-12-11): advisories, bans, licenses and sources ok. The same command on main fails with the findings above.\n- `cargo xtask ci --lint-only`: ok.\n- `cargo xtask ci --test-only`: 2605 passed.\n- `cargo test -p xtask`, which includes the zip archive test: 73 passed.\n- `cargo xtask host-test`: Node 41 passed and the Rust host tests passed. The container test needs a Docker daemon, which the environment does not have.\n- `cargo xtask dist`: built the Linux archive.\n- `deco --print-config` with a `settings.json` containing a comment, to read settings through serde_json: ok.\n\nNot run: the GUI, which needs a graphics driver the environment does not have, and the Windows and macOS jobs.\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
             "comments": [],
@@ -856,6 +1038,10 @@
         {
           "week": "2026-10-26",
           "count": 1
+        },
+        {
+          "week": "2026-12-07",
+          "count": 6
         }
       ],
       "items": [
@@ -876,7 +1062,8 @@
               "subject": "test: verify script conventions and repository config",
               "additions": 17,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "2f52e70feb4aa9b5dad7deef371c0ce2af5051a3",
@@ -884,7 +1071,8 @@
               "subject": "refactor: provide composite actions instead of an in-repo report workflow",
               "additions": 180,
               "deletions": 116,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "528f4629e217ca045a8e50fdc3e638ea78053302",
@@ -892,7 +1080,8 @@
               "subject": "ci: run the summarize step between prepare and render",
               "additions": 44,
               "deletions": 15,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "877cbf59c285475fe4051af3efe59cbea697c4a0",
@@ -900,7 +1089,8 @@
               "subject": "build: run shellcheck in lint and format scripts with shfmt",
               "additions": 7,
               "deletions": 4,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "97d17615ad6967c834bd57654862fe126071eff9",
@@ -908,7 +1098,8 @@
               "subject": "ci: add weekly report workflow and data branch scripts",
               "additions": 213,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "a32bdb7184d11aac6db54c2822c59292c5ccc427",
@@ -916,7 +1107,8 @@
               "subject": "docs: describe the report workflow and mark stage 7 complete",
               "additions": 28,
               "deletions": 11,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -930,7 +1122,14 @@
             "review_decision": null,
             "comment_count": 3,
             "closing_issues": [],
-            "updated_at": "2026-10-20T00:18:31Z"
+            "updated_at": "2026-10-20T00:18:31Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -996,7 +1195,8 @@
               "subject": "fix: skip branches without a common ancestor instead of failing",
               "additions": 44,
               "deletions": 9,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "b5905072e8d1c996fde3baa3ce87274b8294e671",
@@ -1004,7 +1204,8 @@
               "subject": "fix: treat only the no-common-ancestor 404 as an orphan branch",
               "additions": 21,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -1018,7 +1219,14 @@
             "review_decision": null,
             "comment_count": 5,
             "closing_issues": [],
-            "updated_at": "2026-10-22T10:48:34Z"
+            "updated_at": "2026-10-22T10:48:34Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -1092,7 +1300,8 @@
               "subject": "fix: continue collection for unrelated Git histories",
               "additions": 246,
               "deletions": 10,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "e484e0b216a30549741383e8eeb6dc3f8ae4cc66",
@@ -1100,7 +1309,8 @@
               "subject": "fix: exclude unrelated branches from snapshot recovery",
               "additions": 121,
               "deletions": 11,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -1114,7 +1324,14 @@
             "review_decision": null,
             "comment_count": 2,
             "closing_issues": [],
-            "updated_at": "2026-10-26T00:41:26Z"
+            "updated_at": "2026-10-26T00:41:26Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -1159,9 +1376,9 @@
           "sources": [
             "github"
           ],
-          "state": "open",
+          "state": "merged",
           "start": "2026-12-12",
-          "end": "2026-12-12",
+          "end": "2026-12-13",
           "head_sha": "64c13a3787ed8258cbb421663d3b19dd4f8a900a",
           "commits": [
             {
@@ -1170,7 +1387,8 @@
               "subject": "feat: collect and display contributor and reviewer usernames",
               "additions": 338,
               "deletions": 58,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "64c13a3787ed8258cbb421663d3b19dd4f8a900a",
@@ -1178,7 +1396,8 @@
               "subject": "feat(render): optimize HTML report layout and touch interaction for mobile",
               "additions": 601,
               "deletions": 163,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "ca4cac08afba63f9d925851a4655e9be2d02fe06",
@@ -1186,21 +1405,23 @@
               "subject": "feat(render): add interactive HTML controls, hover details, and GitHub links",
               "additions": 2395,
               "deletions": 209,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
-          "ahead": 3,
-          "behind": 0,
+          "ahead": null,
+          "behind": null,
           "pr": {
             "number": 10,
             "title": "feat: interactive HTML report, contributor usernames, and mobile layout",
             "created_at": "2026-12-12T16:18:07Z",
-            "merged_at": null,
-            "closed_at": null,
+            "merged_at": "2026-12-13T04:36:34Z",
+            "closed_at": "2026-12-13T04:36:34Z",
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T16:18:07Z"
+            "updated_at": "2026-12-13T04:36:39Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -1212,9 +1433,61 @@
               "tests"
             ]
           },
-          "input_hash": "3bd0d796602a87063c4844ae4eb579959ed810914bff40b676c735c6e8feaff4",
+          "input_hash": "66789d14aa0df7b7da5b36957466d292c7c520b9b0874299e6de1f23b1dce415",
           "discussion": {
             "body": "## 変更内容\n\n外部資源を読み込まない単一 HTML ファイル構成を維持したまま、レポートの閲覧性・探索性とモバイル対応を強化しました。\n\n1. **HTML インタラクティブ機能と GitHub リンク** (`ca4cac0`)\n   - 対象 owner、リポジトリ、PR、Closing Issue、リモート branch、push 済みコミット SHA への GitHub リンクを追加（`local/` リポジトリと未 push コミットは除外）\n   - スイムレーンの日別コミット点・レーン（バー）・週次棒グラフのホバー詳細ツールチップを追加\n   - スイムレーンおよび詳細セクションのリポジトリ単位の折りたたみ (`<details>`) と一括展開・折りたたみを追加\n   - キーワード検索 (`/` ショートカット対応)、状態フィルタ、表示期間の変更 UI（期間プリセット、1 週間単位の前後スライド、日付入力、日別コミット密度付きドラッグ選択ブラシ）を追加\n   - ヘッダ・フッタに生成元ツール `sabas0ba/dev-trend` へのリンクを配置\n2. **関係者（Contributor / Reviewer / Commenter）の収集と表示** (`543f4bc`)\n   - 追加 API 要求なしで `pr.author`、`pr.reviewers`、`pr.commenters`、`commits[].author`（GitHub login 優先、ローカル clone は `git log %an`）を正規化 JSON の任意フィールドとして収集（既存スナップショットと後方互換）\n   - 関係者セレクトによる絞り込み、一覧表 `people` 列、詳細・コミット行・ツールチップへの表示、GitHub プロフィールリンクを追加\n3. **モバイル画面でのレイアウトとタッチ操作の最適化** (`64c13a3`)\n   - `max-width: 680px` でスイムレーンを等倍幅 (viewBox 380) の 2 段構成（上段ラベル＋下段フル幅バー）へ再描画し、週次グラフも等倍幅とラベル間引きに対応\n   - タッチ操作・モバイル幅ではレーンまたはコミット点のタップで画面下部にピン留め詳細シートを表示し、コミットリンク・詳細遷移・PR 遷移を行えるように変更\n   - `items` 表をモバイルでは横スクロール不要のカードリストへ変形\n\n## 利用者から見て可能になったこと\n\n- レポート上からリポジトリ・PR・Issue・コミット・関係者プロフィールおよび本家 `sabas0ba/dev-trend` へ直接遷移できる\n- タイムライン上のコミット点やバーにホバー（モバイルではタップ）するだけでコミット内容・増減行数・作成者・要約を確認できる\n- リポジトリ単位での折りたたみ、キーワード・状態・関係者での絞り込み、ドラッグやプリセットによる表示期間のズーム・スライドができる\n- スマートフォン画面でも文字が潰れず、横スクロールなしでスイムレーンと項目一覧を閲覧できる\n\n## 検証\n\n- `make check`（207 tests + `compileall` + `shellcheck`）通過\n- `nix flake check` 通過\n- Headless Chrome にて Light / Dark / 2週間絞り込み＋ホバー / モバイル幅 (390px)＋タップ詳細シートの描画を確認",
+            "comments": [],
+            "issues": []
+          }
+        },
+        {
+          "key": "sabas0ba/dev-trend/pr-11",
+          "branch": "fix/mobile-user-select-overflow",
+          "sources": [
+            "github"
+          ],
+          "state": "merged",
+          "start": "2026-12-13",
+          "end": "2026-12-13",
+          "head_sha": "9758cfa9e5aeffcba95cc59af8fdaf7dced3c108",
+          "commits": [
+            {
+              "sha": "9758cfa9e5aeffcba95cc59af8fdaf7dced3c108",
+              "date": "2026-12-13",
+              "subject": "fix(render): keep the contributor select within narrow screens",
+              "additions": 12,
+              "deletions": 2,
+              "pushed": true,
+              "author": "claude"
+            }
+          ],
+          "ahead": null,
+          "behind": null,
+          "pr": {
+            "number": 11,
+            "title": "fix(render): keep the contributor select within narrow screens",
+            "created_at": "2026-12-13T04:39:15Z",
+            "merged_at": "2026-12-13T04:52:17Z",
+            "closed_at": "2026-12-13T04:52:17Z",
+            "review_decision": null,
+            "comment_count": 0,
+            "closing_issues": [],
+            "updated_at": "2026-12-13T04:52:17Z",
+            "author": "sabas0ba"
+          },
+          "extract": {
+            "commit_types": {
+              "fix": 1
+            },
+            "top_paths": [
+              "tests",
+              "src/devtrend",
+              "tests/expected"
+            ]
+          },
+          "input_hash": "9adc28507b76d55d7c29bb49c565c325a7cd4247df4b89ba63978d1eb3e27b2b",
+          "discussion": {
+            "body": "#10 (マージ済み) で入ったモバイル表示の修正です。main は #10 の head と同じ tree であり、下記の検証結果がそのまま当てはまります。\n\n## 変更内容\n\n- 狭い画面 (`max-width: 680px`) の関係者セレクト `.user-select` に `width: 100%` と `min-width: 0` を指定しました。これまでは幅の上限がなく、select の最小幅が最長の option 文字列幅に従っていました。そのため関係者名が約 32 文字を超えると、360px 幅でページが横にはみ出していました。\n- 狭い画面の規則にこの指定が残っていることを確認するテスト `test_mobile_user_select_does_not_widen_page` を追加し、`tests/expected/sample.html` を更新しました。\n\n## 利用者から見て可能になったこと\n\n- 長い GitHub login (最大 39 文字) や長い git author 名の関係者がいても、スマートフォン画面で横スクロールが発生しません。\n- タップで開く詳細シートが画面内に収まり、「詳細へ移動」と「PR を開く」を押せます。これまでは、はみ出したページ幅の分だけシートが画面外にずれていました。\n\n## 検証\n\n- `make check` (208 tests + `compileall` + `shellcheck`) と `nix flake check` が通過しました。追加したテストは修正前のコードで失敗することも確認しています。\n- Headless Chromium 150 (nixpkgs) で以下を確認しました。\n  - 39 文字の login と 57 文字の author 名を含むデータで、360px / 390px ともに `scrollWidth` が画面幅と一致しました (修正前は約 450px)。\n  - 注入文字列を含むデータで、モバイルの詳細シートから「詳細へ移動」を押せました (修正前はボタンが画面外にずれて押せませんでした)。\n  - sabas0ba/dev-trend の実データで、デスクトップ明暗とモバイル 390 / 360px の表示・操作が修正前と同じであること、console エラーがないことを確認しました。\n- 実機 (iOS Safari、Android Chrome) と Firefox では確認していません。\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
             "comments": [],
             "issues": []
           }
@@ -1235,7 +1508,7 @@
         },
         {
           "week": "2026-12-07",
-          "count": 1
+          "count": 4
         }
       ],
       "items": [
@@ -1256,7 +1529,8 @@
               "subject": "ci: publish the public dev-trend report with GitHub Pages",
               "additions": 167,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "af0825dd7c698ca4c6eb941f881aae6820cabe01",
@@ -1264,7 +1538,8 @@
               "subject": "ci: pin dev-trend actions to the main commit with the unrelated-history fix",
               "additions": 5,
               "deletions": 5,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -1278,7 +1553,14 @@
             "review_decision": null,
             "comment_count": 4,
             "closing_issues": [],
-            "updated_at": "2026-10-26T00:50:14Z"
+            "updated_at": "2026-10-26T00:50:14Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -1328,6 +1610,57 @@
             ],
             "issues": []
           }
+        },
+        {
+          "key": "sabas0ba/dev-trend-example/pr-2",
+          "branch": "ci/update-dev-trend-pin",
+          "sources": [
+            "github"
+          ],
+          "state": "merged",
+          "start": "2026-12-13",
+          "end": "2026-12-13",
+          "head_sha": "d2b6e280d691828778a0374dee0ef3de87de4b11",
+          "commits": [
+            {
+              "sha": "d2b6e280d691828778a0374dee0ef3de87de4b11",
+              "date": "2026-12-13",
+              "subject": "ci: update pinned dev-trend actions to main (PR #11)",
+              "additions": 5,
+              "deletions": 8,
+              "pushed": true,
+              "author": "sabas0ba"
+            }
+          ],
+          "ahead": null,
+          "behind": null,
+          "pr": {
+            "number": 2,
+            "title": "ci: update pinned dev-trend actions to main (PR #11)",
+            "created_at": "2026-12-13T04:53:11Z",
+            "merged_at": "2026-12-13T04:56:14Z",
+            "closed_at": "2026-12-13T04:56:14Z",
+            "review_decision": null,
+            "comment_count": 0,
+            "closing_issues": [],
+            "updated_at": "2026-12-13T04:56:14Z",
+            "author": "sabas0ba"
+          },
+          "extract": {
+            "commit_types": {
+              "ci": 1
+            },
+            "top_paths": [
+              ".github/workflows",
+              "."
+            ]
+          },
+          "input_hash": "bb4b5d59d22b9eb502281dd5f8c6a357573817f691f7fd070ee96eb9be6a36a6",
+          "discussion": {
+            "body": "## 変更内容\n\n- `.github/workflows/build-report.yml` で参照している `sabas0ba/dev-trend` および `sabas0ba/dev-trend/data-branch` の固定先を最新の `main` コミット `521c550af92907402be7f201fd9ee2d80cbe8540`（2026-12-13、PR #10・#11 マージ済み）へ更新しました。\n- `sabas0ba/dev-trend` の公開に伴い、`.github/workflows/build-report.yml` および `README.md` に残っていた private リポジトリ前提の記述を削除しました。\n\n## 利用者から見て可能になったこと\n\n本 PR のマージ後に生成される公開レポート（GitHub Pages）で、以下が利用可能になります。\n\n- 各リポジトリ・PR・Issue・push 済みコミット・関係者プロフィールおよび本家 `sabas0ba/dev-trend` への直接リンク\n- スイムレーン上のコミット点・バーのホバー詳細（モバイルではタップによる下部詳細シート）\n- リポジトリ単位の折りたたみと一括展開・折りたたみ\n- キーワード検索、状態フィルタ、関係者フィルタ、表示期間の変更 UI（プリセット・日付指定・ドラッグ選択ブラシ）\n- モバイル画面向けの等倍 2 段スイムレーンとカード形式の一覧表示",
+            "comments": [],
+            "issues": []
+          }
         }
       ]
     },
@@ -1366,7 +1699,8 @@
               "subject": "feat(home): add the agent home target for tidyy sandbox containers",
               "additions": 13,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "fb4a22c9c30c26679fd2f41a95e76884dda06cf7",
@@ -1374,7 +1708,8 @@
               "subject": "docs(home): document the tidyy --home-files route for the agent target",
               "additions": 14,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -1388,7 +1723,11 @@
             "review_decision": null,
             "comment_count": 4,
             "closing_issues": [],
-            "updated_at": "2026-10-20T03:52:52Z"
+            "updated_at": "2026-10-20T03:52:52Z",
+            "author": "sabas0ba",
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -1449,7 +1788,8 @@
               "subject": "docs(home): note that replacing the agent volume discards agent state",
               "additions": 1,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -1463,7 +1803,11 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-11-29T23:52:53Z"
+            "updated_at": "2026-11-29T23:52:53Z",
+            "author": "sabas0ba",
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -1504,7 +1848,8 @@
               "subject": "feat: Antigravity 向けの共通規約入口と設定・telemetry 手順を追加する",
               "additions": 120,
               "deletions": 18,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "c9eac2e2b9ba5592afeaee5de517b33a769434b0",
@@ -1512,7 +1857,8 @@
               "subject": "fix(antigravity): correct telemetry guidance and cloud rules deployment",
               "additions": 48,
               "deletions": 31,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "ee769ffdb142b69729088efd0f86f546109e3a75",
@@ -1520,7 +1866,8 @@
               "subject": "fix(antigravity): tighten permission guidance, trust scope, and rules size check",
               "additions": 31,
               "deletions": 5,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -1534,7 +1881,11 @@
             "review_decision": null,
             "comment_count": 2,
             "closing_issues": [],
-            "updated_at": "2026-11-21T03:59:45Z"
+            "updated_at": "2026-11-21T03:59:45Z",
+            "author": "sabas0ba",
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -1602,7 +1953,8 @@
               "subject": "ci: stop the monthly scheduled release check",
               "additions": 5,
               "deletions": 25,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "4e818c78b8737c6d93d71de742bc79a19eee1af7",
@@ -1610,7 +1962,8 @@
               "subject": "ci: pin the verify runner to ubuntu-24.04",
               "additions": 3,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -1624,7 +1977,8 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-12-12T05:42:39Z"
+            "updated_at": "2026-12-12T05:42:39Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -1673,7 +2027,8 @@
               "subject": "Build(deps): Bump actions/setup-python from 6.3.0 to 7.0.0",
               "additions": 3,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
           "ahead": null,
@@ -1687,7 +2042,8 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-10-29T11:54:22Z"
+            "updated_at": "2026-10-29T11:54:22Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -1728,7 +2084,8 @@
               "subject": "Build(deps): Bump actions/setup-python from 6.3.0 to 7.1.0",
               "additions": 3,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
           "ahead": 1,
@@ -1742,7 +2099,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-10-29T11:54:14Z"
+            "updated_at": "2026-10-29T11:54:14Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -1801,7 +2159,8 @@
               "subject": "deps: bump the python group across 1 directory with 4 updates",
               "additions": 123,
               "deletions": 98,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
           "ahead": null,
@@ -1815,7 +2174,8 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-10-26T13:14:44Z"
+            "updated_at": "2026-10-26T13:14:44Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -1857,7 +2217,8 @@
               "subject": "ci: bump the actions group across 1 directory with 2 updates",
               "additions": 5,
               "deletions": 5,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
           "ahead": null,
@@ -1871,7 +2232,8 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-10-26T13:13:06Z"
+            "updated_at": "2026-10-26T13:13:06Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -1912,7 +2274,8 @@
               "subject": "ci: bump the actions group across 1 directory with 3 updates",
               "additions": 7,
               "deletions": 7,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
           "ahead": 1,
@@ -1926,7 +2289,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-07T13:07:17Z"
+            "updated_at": "2026-12-07T13:07:17Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -1960,7 +2324,8 @@
               "subject": "deps: bump the python group across 1 directory with 5 updates",
               "additions": 129,
               "deletions": 104,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
           "ahead": null,
@@ -1974,7 +2339,8 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-11-02T13:09:53Z"
+            "updated_at": "2026-11-02T13:09:53Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -2016,7 +2382,8 @@
               "subject": "deps: bump the python group across 1 directory with 6 updates",
               "additions": 134,
               "deletions": 109,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
           "ahead": null,
@@ -2030,7 +2397,8 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-11-30T13:09:30Z"
+            "updated_at": "2026-11-30T13:09:30Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -2072,7 +2440,8 @@
               "subject": "deps: bump the python group across 1 directory with 8 updates",
               "additions": 221,
               "deletions": 191,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
           "ahead": 1,
@@ -2086,7 +2455,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-07T13:08:55Z"
+            "updated_at": "2026-12-07T13:08:55Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -2147,7 +2517,8 @@
               "subject": "feat(e14): Secure Boot と TPM2 自動解除の設定を追加する",
               "additions": 6,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "160b095605b160897b7a8058a6528163551d11e2",
@@ -2155,7 +2526,8 @@
               "subject": "docs(setup): TPM2 の PIN オプション記載を任意運用に合わせて整理する",
               "additions": 2,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "8085032ec3c405fc8f1c7009977cb7862a5c6c14",
@@ -2163,7 +2535,8 @@
               "subject": "feat(e14): 指紋センサとカバー・電源ボタンの電源管理設定を追加する",
               "additions": 21,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "92e774ce1732c18ba72ddf4c544d6adbc265293b",
@@ -2171,7 +2544,8 @@
               "subject": "feat(e14): e14 ホストの初期構成を追加する",
               "additions": 62,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -2185,7 +2559,11 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-11-29T06:49:05Z"
+            "updated_at": "2026-11-29T06:49:05Z",
+            "author": "sabas0ba",
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -2229,7 +2607,8 @@
               "subject": "feat(home): リモート作業用に rsync・sshfs・gnome-connections を追加する",
               "additions": 5,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "417e23a55eccdf105df2afe24358cc12aa575311",
@@ -2237,7 +2616,8 @@
               "subject": "fix(ssh): TCP 22 のファイアウォール許可を sshd の起動状態へ連動させる",
               "additions": 93,
               "deletions": 10,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "55c14d2fe32f95d4959b86bab7a6e89101c88687",
@@ -2245,7 +2625,8 @@
               "subject": "feat(ssh): e14 のリモート接続用 SSH 公開鍵を登録する",
               "additions": 1,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "686ffa6f80074b2a7960c6477aa14e339b2958af",
@@ -2253,7 +2634,8 @@
               "subject": "feat(ssh): Avahi mDNS と programs.ssh でホスト名によるローカル接続を有効化する",
               "additions": 57,
               "deletions": 15,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "8b503f9f9d875495104c50da06e7b2b40e4250af",
@@ -2261,7 +2643,8 @@
               "subject": "feat(ssh): o25l のリモート接続用 SSH 公開鍵を登録する",
               "additions": 3,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "8ba8f7440184480eed0a4c7be19d09221f46f4be",
@@ -2269,7 +2652,8 @@
               "subject": "feat(ssh): 公開鍵専用・通常停止のオンデマンド SSH モジュールを追加する",
               "additions": 32,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "d19602b31b3e1727045c900a937e6a45ccda2cc9",
@@ -2277,7 +2661,8 @@
               "subject": "feat(home): Alt+Tab を全ウィンドウの最近使用順・プレビュー表示へ変更する",
               "additions": 11,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "e70d0deacd9ae1ef17ba362ba52d47c14bcb9a56",
@@ -2285,7 +2670,8 @@
               "subject": "docs: e14 導入完了の反映とオンデマンド SSH・RDP 運用手順を追記する",
               "additions": 37,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -2299,7 +2685,14 @@
             "review_decision": null,
             "comment_count": 3,
             "closing_issues": [],
-            "updated_at": "2026-11-29T08:42:11Z"
+            "updated_at": "2026-11-29T08:42:11Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -2363,7 +2756,8 @@
               "subject": "feat(pkgs): 脆弱性修正済みの Starship v1.27.0 を digest 固定パッケージとして追加する",
               "additions": 41,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "51277285aa80320a1afeab5b16b6af8f73fa11a4",
@@ -2371,7 +2765,8 @@
               "subject": "feat(shell): Starship 2 行プロンプトと適用中 nixos-config rev 表示を追加する",
               "additions": 106,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -2385,7 +2780,14 @@
             "review_decision": null,
             "comment_count": 3,
             "closing_issues": [],
-            "updated_at": "2026-11-29T08:43:13Z"
+            "updated_at": "2026-11-29T08:43:13Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -2447,7 +2849,8 @@
               "subject": "fix(base): btrfs マウントが存在するホストのみ autoScrub を既定有効化する",
               "additions": 8,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "722d56c5b85b8c6744a76079c0d6e1af6bc35a06",
@@ -2455,7 +2858,8 @@
               "subject": "test(e2e): 2 VM 構成の NixOS E2E テストと E2E CI ワークフローを追加する",
               "additions": 244,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "871382e6a390f3b7e38102890002e7430aa70801",
@@ -2463,7 +2867,8 @@
               "subject": "ci(flake): base.nix・ssh.nix の最小構成評価チェック eval-minimal を追加する",
               "additions": 24,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "f24f08e0d7d5525d881c5c4d36f6dd776da5a713",
@@ -2471,7 +2876,8 @@
               "subject": "fix(e2e): ssh の stdin 奪取によるデッドロックを防ぎ各層へタイムアウトを設定する",
               "additions": 23,
               "deletions": 14,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -2485,7 +2891,11 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-11-29T09:25:48Z"
+            "updated_at": "2026-11-29T09:25:48Z",
+            "author": "sabas0ba",
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -2530,7 +2940,8 @@
               "subject": "feat(home): communication スタックを追加し Discord 1.0.159 を導入する",
               "additions": 29,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "333887764e0f8d86e148186131a1b0cdeb64c803",
@@ -2538,7 +2949,8 @@
               "subject": "feat(direnv): nix-direnv の GC 耐性設定と本リポジトリ向け .envrc を追加する",
               "additions": 7,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "431084ae4a09be98717e97874b1d99b51b5fda2a",
@@ -2546,7 +2958,8 @@
               "subject": "feat(home): ソフトウェア構成を用途別スタックへ分割し 3dp スタックと openssl を追加する",
               "additions": 112,
               "deletions": 23,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "5119eb34cc63e73d7d9255b40e6a3a2471364c9f",
@@ -2554,7 +2967,8 @@
               "subject": "feat(dev): VS Code を digest 固定の v1.147.0 へ更新する",
               "additions": 47,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "5cd7d565984536c8b869d16b973573ff3574b77f",
@@ -2562,7 +2976,8 @@
               "subject": "docs: README の構成一覧を表形式へ整理し Mermaid 記法の互換性を上げる",
               "additions": 15,
               "deletions": 30,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "7b364d7b898d6a189b6c1eabb301c0240c83dc56",
@@ -2570,7 +2985,8 @@
               "subject": "feat(3dp): Bambu Studio v02.09.01.70 の digest 固定 AppImage パッケージを追加する",
               "additions": 88,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "7d84c102c867fb4ffe55c465b123a3ae5948171a",
@@ -2578,7 +2994,8 @@
               "subject": "docs: README と docs/index.md に Mermaid の構成図・モジュール依存関係図を追加する",
               "additions": 155,
               "deletions": 9,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "bd5d9cde0b0bcc627d2a451282fb0d11e1838da0",
@@ -2586,7 +3003,8 @@
               "subject": "fix(gnome): Tiling Assistant でタイルグループの一括前面化（enable-raise-tile-group）を無効化する",
               "additions": 2,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "ce5bf1c1a822d938e0f33a2b21f657acf985bcd3",
@@ -2594,7 +3012,8 @@
               "subject": "fix(dev): 証明書期限切れの antigravity 1.23.2 を Antigravity IDE v2.7.0 へ更新する",
               "additions": 93,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -2608,7 +3027,11 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-11-29T23:45:41Z"
+            "updated_at": "2026-11-29T23:45:41Z",
+            "author": "sabas0ba",
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -2653,7 +3076,8 @@
               "subject": "feat(gaming): 専用ユーザに WayVR（playspace mover）を追加する",
               "additions": 6,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "d6319c45074fb106a0f62eaf1f9a6f361f955661",
@@ -2661,7 +3085,8 @@
               "subject": "docs: ゲーム環境の隔離方針と運用手順を追加する",
               "additions": 133,
               "deletions": 4,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "d7e63b477d903effd4c53c782115a9b272f1aa07",
@@ -2669,7 +3094,8 @@
               "subject": "feat(gaming): 専用ユーザで隔離した Steam・WiVRn 構成を追加し o25l で有効化する",
               "additions": 3,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "dcaeb301d4987905e106df22929bd1314062291e",
@@ -2677,7 +3103,8 @@
               "subject": "feat(pkgs): VRChat 動画プレーヤ向けの Proton-RTSP を digest 固定で追加する",
               "additions": 170,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -2691,7 +3118,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-06T12:23:30Z"
+            "updated_at": "2026-12-06T12:23:30Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -2728,7 +3156,8 @@
               "subject": "feat(stacks): VRChat コンテンツ開発用の vrcdev スタック（Unity Hub・ALCOM）を追加する",
               "additions": 31,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -2742,7 +3171,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-06T12:25:33Z"
+            "updated_at": "2026-12-06T12:25:33Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -2778,7 +3208,8 @@
               "subject": "feat(stacks): 既定無効の media スタック（Spotify）を追加する",
               "additions": 31,
               "deletions": 7,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -2792,7 +3223,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-06T13:09:20Z"
+            "updated_at": "2026-12-06T13:09:20Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -2828,7 +3260,8 @@
               "subject": "refactor(dev): Antigravity IDE の互換 antigravity symlink を削除する",
               "additions": 1,
               "deletions": 6,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "a88aaf9b1188d5833410346e1000fe4739502667",
@@ -2836,7 +3269,8 @@
               "subject": "feat(dev): Antigravity アプリ v2.38.0 を digest 固定で追加する",
               "additions": 208,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -2850,7 +3284,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-07T00:02:32Z"
+            "updated_at": "2026-12-07T00:02:32Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -2887,7 +3322,8 @@
               "subject": "feat(telemetry): system 層で telemetry 無効化を全ユーザ・GUI セッションへ適用する",
               "additions": 71,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "cdc763c7661d6414732f41510883b9375c5d2298",
@@ -2895,7 +3331,8 @@
               "subject": "feat(telemetry): ホスト単位で pam_env から外す変数を指定できるようにする",
               "additions": 79,
               "deletions": 31,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -2909,7 +3346,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T13:21:30Z"
+            "updated_at": "2026-12-12T13:21:30Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -2945,7 +3383,8 @@
               "subject": "feat(home): Orca の初期設定を初回起動前に配置する",
               "additions": 119,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "eaa1b18758f0f6963087ad16b88aadc53ac65991",
@@ -2953,7 +3392,8 @@
               "subject": "feat(dev): Orca v1.4.290 を追加し telemetry を無効化する",
               "additions": 215,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -2967,7 +3407,8 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-12-12T13:37:24Z"
+            "updated_at": "2026-12-12T13:37:24Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -3010,7 +3451,8 @@
               "subject": "fix(pkgs): Starship を脆弱性修正済みの v1.28.0 へ更新する",
               "additions": 13,
               "deletions": 8,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -3024,7 +3466,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T04:34:45Z"
+            "updated_at": "2026-12-12T04:34:45Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -3060,7 +3503,8 @@
               "subject": "docs: VM・コンテナによる手元検証の手順を追加する",
               "additions": 66,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "4e5bb13b5090ab5013d26548d7d79b536f4e65cb",
@@ -3068,7 +3512,8 @@
               "subject": "feat(container): home/user.nix を検証する OCI イメージを追加する",
               "additions": 153,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "8c214c17e6afaf34dd835491408ed1822d6e4cbf",
@@ -3076,7 +3521,8 @@
               "subject": "feat(vm): 実ホスト構成を QEMU VM として起動する app を追加する",
               "additions": 94,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -3090,7 +3536,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T06:18:39Z"
+            "updated_at": "2026-12-12T06:18:39Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -3127,7 +3574,8 @@
               "subject": "fix(container): 無効化するスタックを options.stacks から取得する",
               "additions": 4,
               "deletions": 15,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "ef4cd5a3f504770183d231d475cc50e1c81f3f06",
@@ -3135,7 +3583,8 @@
               "subject": "fix(vm): VM ディスクの既定の保存先を実行ディレクトリに依存させない",
               "additions": 17,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -3149,7 +3598,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T13:11:36Z"
+            "updated_at": "2026-12-12T13:11:36Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -3185,7 +3635,8 @@
               "subject": "docs: ドキュメントの重複を整理し仕様と手順を構造化する",
               "additions": 354,
               "deletions": 353,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -3199,7 +3650,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T13:47:03Z"
+            "updated_at": "2026-12-12T13:47:03Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -3234,7 +3686,8 @@
               "subject": "feat(gaming): Steam を Flatpak へ一本化し権限 override を宣言的に固定する",
               "additions": 111,
               "deletions": 66,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -3248,7 +3701,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T15:00:12Z"
+            "updated_at": "2026-12-12T15:00:12Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -3284,7 +3738,8 @@
               "subject": "fix(orca): orca-wayland-clipboard の dlopen 依存（gtk3・wayland）を追加する",
               "additions": 5,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -3298,7 +3753,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T15:07:52Z"
+            "updated_at": "2026-12-12T15:07:52Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -3332,7 +3788,8 @@
               "subject": "feat(home): バイナリ解析ツール（ImHex・hexyl・fq）を追加する",
               "additions": 4,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -3346,7 +3803,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T15:19:04Z"
+            "updated_at": "2026-12-12T15:19:04Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -3380,7 +3838,8 @@
               "subject": "feat(base): YubiKey 向けに pcscd サービスを有効化する",
               "additions": 9,
               "deletions": 4,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -3394,7 +3853,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T16:19:08Z"
+            "updated_at": "2026-12-12T16:19:08Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -3407,6 +3867,56 @@
           "input_hash": "5387145aaebbb6486896ca2faa383bdde93b42bd7d7e54b24dc76693f237082a",
           "discussion": {
             "body": "## 変更内容\n\n- `modules/nixos/base.nix` に `services.pcscd.enable = lib.mkDefault true;` を追加\n\n## 可能になったこと\n\n- 全ホストで `pcscd.socket` が有効化され、YubiKey（PIV・OpenPGP・`age-plugin-yubikey` 等）を利用できる（`nixos-rebuild switch` で再起動不要で反映可能）",
+            "comments": [],
+            "issues": []
+          }
+        },
+        {
+          "key": "sabas0ba/nixos-config/pr-21",
+          "branch": "feat/pcsclite-delegate",
+          "sources": [
+            "github"
+          ],
+          "state": "open",
+          "start": "2026-12-13",
+          "end": "2026-12-13",
+          "head_sha": "12ec0b405a6a8f0d7fc05b4cee7f9f8e008e8f60",
+          "commits": [
+            {
+              "sha": "12ec0b405a6a8f0d7fc05b4cee7f9f8e008e8f60",
+              "date": "2026-12-13",
+              "subject": "feat(base): Flake devShell 向けに LIBPCSCLITE_DELEGATE を設定する",
+              "additions": 5,
+              "deletions": 0,
+              "pushed": true,
+              "author": "sabas0ba"
+            }
+          ],
+          "ahead": 1,
+          "behind": 0,
+          "pr": {
+            "number": 21,
+            "title": "feat(base): Flake devShell 向けに LIBPCSCLITE_DELEGATE を設定する",
+            "created_at": "2026-12-13T04:52:07Z",
+            "merged_at": null,
+            "closed_at": null,
+            "review_decision": null,
+            "comment_count": 0,
+            "closing_issues": [],
+            "updated_at": "2026-12-13T04:52:07Z",
+            "author": "sabas0ba"
+          },
+          "extract": {
+            "commit_types": {
+              "feat": 1
+            },
+            "top_paths": [
+              "modules/nixos"
+            ]
+          },
+          "input_hash": "c6098ecf70452e02996436054961c1fcfda11088bf0993a58a3865b2c0bd3234",
+          "discussion": {
+            "body": "## 概要\n\n`services.pcscd.enable` が有効なホストで、環境変数 `LIBPCSCLITE_DELEGATE` にホストの `pcscd` と同一 `nixpkgs` の `libpcsclite_real.so.1` を設定する。\n\n## 利用者から見て可能になったこと\n\n- `cloud-infra` のように `nixos-config` と異なる `nixpkgs`（別版の `pcsclite`）を固定している Flake devShell から `age-plugin-yubikey` などのスマートカードクライアントを実行しても、`Communication protocol mismatch` で拒否されずホストの `pcscd` と通信できる。\n\n## 変更内容\n\n- `modules/nixos/base.nix`: `config.services.pcscd.enable` が有効な場合に `environment.variables.LIBPCSCLITE_DELEGATE = \"${lib.getLib pkgs.pcsclite}/lib/libpcsclite_real.so.1\"` を設定。\n\n## 検証結果\n\n- `nix eval .#nixosConfigurations.o25l.config.environment.variables.LIBPCSCLITE_DELEGATE`: ホストの `pcscd` と同じ `pcsclite-2.4.1-lib/lib/libpcsclite_real.so.1` に解決されることを確認。\n- `nix flake check --no-write-lock-file`: 全 6 チェック通過（`nixfmt`, `statix`, `deadnix`, `gitleaks`, `eval-minimal`, `eval-telemetry-exclude`）。\n",
             "comments": [],
             "issues": []
           }
@@ -3450,7 +3960,8 @@
               "subject": "feat: add the CMF Watch 3 Pro charging dock",
               "additions": 500,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "6ce7922e7612740c50b66b134b6e4400226e43cb",
@@ -3458,7 +3969,8 @@
               "subject": "feat(cmf-watch-3-pro-charging-dock): add retaining lips to the cable channel",
               "additions": 239,
               "deletions": 25,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -3472,7 +3984,11 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-10-20T03:48:41Z"
+            "updated_at": "2026-10-20T03:48:41Z",
+            "author": "sabas0ba",
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -3515,7 +4031,8 @@
               "subject": "fix(cmf-watch-3-pro-charging-dock): deepen the head pocket and clear the crown",
               "additions": 41,
               "deletions": 27,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "55fb033b52da9db40663b2fc966d7043db225085",
@@ -3523,7 +4040,8 @@
               "subject": "fix(cmf-watch-3-pro-charging-dock): move the head under the pads near the case rim",
               "additions": 143,
               "deletions": 159,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -3537,7 +4055,11 @@
             "review_decision": null,
             "comment_count": 2,
             "closing_issues": [],
-            "updated_at": "2026-10-24T06:18:14Z"
+            "updated_at": "2026-10-24T06:18:14Z",
+            "author": "sabas0ba",
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -3585,7 +4107,8 @@
               "subject": "Merge remote-tracking branch 'origin/main' into ccr-47ebc950-w8bwz7",
               "additions": 164,
               "deletions": 166,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "69a456032fbdd9780572f403e673fa91c2005508",
@@ -3593,7 +4116,8 @@
               "subject": "feat(slipper-stand): widen the holder sole slot to 52 mm",
               "additions": 4494,
               "deletions": 4446,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "eba45227fcff22eb347ca9fd36fb995e98a13361",
@@ -3601,7 +4125,8 @@
               "subject": "feat(slipper-stand): extend the upper-tier holder tongue by 18 mm",
               "additions": 12011,
               "deletions": 18,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -3615,7 +4140,11 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-10-26T00:29:58Z"
+            "updated_at": "2026-10-26T00:29:58Z",
+            "author": "sabas0ba",
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -3659,7 +4188,8 @@
               "subject": "build(deps): bump the uv group across 1 directory with 2 updates",
               "additions": 24,
               "deletions": 19,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
           "ahead": 1,
@@ -3673,7 +4203,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-11-29T08:53:29Z"
+            "updated_at": "2026-11-29T08:53:29Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -3792,7 +4323,8 @@
               "subject": "fix(stage018): address nld1 review findings",
               "additions": 133,
               "deletions": 20,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "92279666f877f11d73f27aa38d20bad187dd9e5b",
@@ -3800,7 +4332,8 @@
               "subject": "chore(stage018): add the SPDX sidecar for ncc1.c",
               "additions": 1,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "b0eee91a4dda7ae4f9fcb83d4fbd3544b66149b2",
@@ -3808,7 +4341,8 @@
               "subject": "feat(stage018): GNU extensions and inline asm in ncc1 (M4)",
               "additions": 1701,
               "deletions": 80,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "bb574c2f181ffa04672295d3dd9a1da71f4c492e",
@@ -3816,7 +4350,8 @@
               "subject": "docs(stage018): record M2 results for nld1",
               "additions": 28,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "bd2a68e258f423b7102947e297a9f97601c796ce",
@@ -3824,7 +4359,8 @@
               "subject": "feat(stage018): add the nld1 linker and a bare-metal test runtime",
               "additions": 2945,
               "deletions": 54,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "c19c2aa4f89f667a8e782a9794d82db3b4c92144",
@@ -3832,7 +4368,8 @@
               "subject": "docs(stage018): record M3 results for ncc1",
               "additions": 30,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "cfc0a00ae4257d9554b18775767420483fea68f3",
@@ -3840,7 +4377,8 @@
               "subject": "feat(stage018): add the ncc1 C compiler for psABI ilp32 (M3)",
               "additions": 7339,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "dc43e9f0ce77326f78ac4c7754f6a24b5e7b2870",
@@ -3848,7 +4386,8 @@
               "subject": "feat(stage018): link and boot Linux with our toolchain (M5, M6)",
               "additions": 5102,
               "deletions": 200,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -3862,7 +4401,14 @@
             "review_decision": null,
             "comment_count": 11,
             "closing_issues": [],
-            "updated_at": "2026-10-22T00:30:26Z"
+            "updated_at": "2026-10-22T00:30:26Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -3975,7 +4521,8 @@
               "subject": "fix(stage019): address review findings and pool npp1 allocations",
               "additions": 166,
               "deletions": 49,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "1b7fa296b0821e45e5a159865911cef06a1323c3",
@@ -3983,7 +4530,8 @@
               "subject": "feat(stage019): add npp1, a C89 preprocessor for building Linux in stone",
               "additions": 2808,
               "deletions": 10,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "317c07799e846e4e7be96f435bb521c53be5d780",
@@ -3991,7 +4539,8 @@
               "subject": "test(stage019): keep leading spaces in the asm check; record S1 done",
               "additions": 4,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "63d918ba6cd12aa988b4f1866e785537a6a719a3",
@@ -3999,7 +4548,8 @@
               "subject": "docs(stage019): record decisions on the in-stone build plan",
               "additions": 10,
               "deletions": 11,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "6f9614aab69334feacfd3595079a758ed0d80228",
@@ -4007,7 +4557,8 @@
               "subject": "fix(stage018): make kb18cc probes and kb18 builds reproducible",
               "additions": 88,
               "deletions": 11,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "785beaae9172edb8d2634cd00aefb266b10163f8",
@@ -4015,7 +4566,8 @@
               "subject": "fix(stage019): do not evaluate unused #if operands",
               "additions": 30,
               "deletions": 4,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "80a128bc0c55a12079e49b243e0e1ced2cf3a3a3",
@@ -4023,7 +4575,8 @@
               "subject": "docs(stage019): plan for building Linux inside stone",
               "additions": 39,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -4037,7 +4590,14 @@
             "review_decision": null,
             "comment_count": 12,
             "closing_issues": [],
-            "updated_at": "2026-10-24T03:07:48Z"
+            "updated_at": "2026-10-24T03:07:48Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -4156,7 +4716,8 @@
               "subject": "fix(stage019): copy files named inside -Wl, in ncc19.sh; record S2 results",
               "additions": 16,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "4b54982b94dcf276a642a8139ef2de79ed990502",
@@ -4164,7 +4725,8 @@
               "subject": "fix(stage019): pass standalone -MD/-MMD and -MF to npp1 in its form",
               "additions": 37,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "78345ddf9b0e95a025bf876ad20f6ace208072b6",
@@ -4172,7 +4734,8 @@
               "subject": "feat(stage019): add the ncc driver and kernel30 for in-stone builds",
               "additions": 2602,
               "deletions": 17,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -4186,7 +4749,14 @@
             "review_decision": null,
             "comment_count": 3,
             "closing_issues": [],
-            "updated_at": "2026-10-28T00:08:59Z"
+            "updated_at": "2026-10-28T00:08:59Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -4249,7 +4819,8 @@
               "subject": "chore(stage019): copy mk20 to mk21 and record the S3 design",
               "additions": 1777,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "df19cbd9d4c318c6eaa8c127792b2044f8eb89d1",
@@ -4257,7 +4828,8 @@
               "subject": "feat(stage019): rebuild mk21 for Kbuild (work in progress)",
               "additions": 4004,
               "deletions": 1684,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "94bbacdaf438a31386fb3da78257ff3e02fd43ea",
@@ -4265,7 +4837,8 @@
               "subject": "test(stage019): check mk21 against GNU make on Kbuild and on stone",
               "additions": 265,
               "deletions": 4,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "99e0c1f2e79581ba266bb03b6c408e7cb3edcea1",
@@ -4273,7 +4846,8 @@
               "subject": "feat(stage019): mk21 runs the full rv32-stone Kbuild like GNU make",
               "additions": 129,
               "deletions": 37,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "a59fbff3de4d2243a296bd89010535829fb375e9",
@@ -4281,7 +4855,8 @@
               "subject": "fix(stage019): drop a trailing backslash at the end of a makefile",
               "additions": 9,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "4587e6029f738ea6e54bb1ac5aa3c24e5c174bb8",
@@ -4289,7 +4864,8 @@
               "subject": "fix(stage019): mk21 keeps repeated prerequisites, separate double-colon rules and remakes makefiles under -n",
               "additions": 125,
               "deletions": 16,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -4303,7 +4879,14 @@
             "review_decision": null,
             "comment_count": 7,
             "closing_issues": [],
-            "updated_at": "2026-12-01T23:54:41Z"
+            "updated_at": "2026-12-01T23:54:41Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -4392,7 +4975,8 @@
               "subject": "chore(stage019): copy kernel30 and libc26 as kernel31 and libc27",
               "additions": 5729,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "ae2fa59b67885688a2d09898d88d8b232f8edfa8",
@@ -4400,7 +4984,8 @@
               "subject": "feat(stage019): environment variables in kernel31 and libc27",
               "additions": 375,
               "deletions": 77,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "ddb743461bed037a198d4ce85466a4d2764b6dec",
@@ -4408,7 +4993,8 @@
               "subject": "feat(stage019): pass mk21 exports to children on stone and test it",
               "additions": 49,
               "deletions": 8,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "741e329695bf99833aaa2de2a3c9247cbd5ed34a",
@@ -4416,7 +5002,8 @@
               "subject": "docs(stage019): drop stale notes that stone passes no environment",
               "additions": 4,
               "deletions": 6,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -4430,7 +5017,11 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-12-12T05:33:16Z"
+            "updated_at": "2026-12-12T05:33:16Z",
+            "author": "sabas0ba",
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -4475,7 +5066,8 @@
               "subject": "ci: stop the weekly scheduled run",
               "additions": 19,
               "deletions": 14,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -4489,7 +5081,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T05:41:58Z"
+            "updated_at": "2026-12-12T05:41:58Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -4525,7 +5118,8 @@
               "subject": "chore(stage019): copy sh5 as sh6",
               "additions": 2837,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "41a22aed35ab5a7a7d6d0d32e72fadf86d92ca1f",
@@ -4533,7 +5127,8 @@
               "subject": "feat(stage019): run mk21 recipes with $(SHELL) -c on stone",
               "additions": 41,
               "deletions": 53,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "d60ce913c6abb52bdcbae0f24379ed72a1ab6269",
@@ -4541,7 +5136,8 @@
               "subject": "fix(stage019): put sh6 host temporary files under /tmp",
               "additions": 7,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "e1ece202b1bde50018363c9ea9a4bfd7b1d4dfac",
@@ -4549,7 +5145,8 @@
               "subject": "feat(stage019): add -c, environment and export to sh6",
               "additions": 619,
               "deletions": 54,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "f3e56dec32b516d6f772b89203f060c4d6efd0fb",
@@ -4557,7 +5154,8 @@
               "subject": "docs(stage019): record S4 measurements and the sh6 plan",
               "additions": 81,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -4571,7 +5169,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-13T03:36:57Z"
+            "updated_at": "2026-12-13T03:36:57Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -4589,6 +5188,197 @@
           "input_hash": "ae16484fb3e7b1284cb1f9a1bdcb60f225e4f6a90171c30f6714a8eab25898d4",
           "discussion": {
             "body": "## 変更内容\n\nStage 19 の第 2 部 S4 (sh の新しい世代) の第 1 段 (docs/stage019-linux.md 11 章)。S4 は 4 段に分けて積む (11.2)。この PR はその 1 段目である。\n\n- `stage019/sh6.c`: sh5 (stage017) の全文複製 (3fd0bc9) に次を足した\n  - `sh -c 文字列 [名前 [引数...]]`。ほかの 1 文字の選択肢 (`-e` など) は今は読み飛ばす (第 2 段で持つ)\n  - 起動時に `environ` を取り込み，輸出された変数だけを libc27 の `spawne` で外部コマンドへ渡す\n  - `export NAME[=値]` と `export -p` (`eval` で読み直せる形)。`unset` は変数を表から取り除く (sh5 は値を空にするだけで，空の値が子へ渡っていた)\n  - 前置の代入 (`VAR=値 cmd`) はそのコマンドの間だけ有効で輸出する。特殊組込みの前とコマンドの無い行では恒久。関数の前も関数の間だけ (dash と同じ)\n  - `SH_HOST` でホストの cc でも組める (`spawne` を fork と execve で置き換える。入出力の受け方は stone と同じ)\n- `stage019/mk21.c`: stone の上でも `$(SHELL) -c 命令` で起動する。命令を一時ファイルに書いて `/bin/sh2` に渡す手順を除いた\n- `tools/build/stage019.sh`: re2 を libc27 の見出しで訳し直し (`re2_19.o`)，sh6 を組む\n- `tools/sh6.sh` (新規): ホスト版を組む・tests/stage019/sh の台本をホスト版と stone の上で走らせる\n- `tools/mk21.sh`: stone の確かめで sh6 を `/bin/sh` に置く\n- `tests/stage019/sh/` (新規): `-c` と環境の台本 2 つ。期待はホストの dash (`env -i PATH=/usr/bin:/bin`) で作った\n- `tests/stage019/test.sh`: sh6 の節を追加 (ホスト版の組立て，ホスト・stone それぞれで dash と比べる)\n- docs: `stage019-linux.md` 11 章 (計測，進め方，第 1 段の内容，出力の引継ぎの原因の見当)\n\n## 測ったこと (11.1)\n\nrv32-stone の設定で Kbuild を `vmlinux` まで回し，sh の起動を記録した。\n\n- レシピの形: `trap` 33,627・`kill` 16,775・`$$` 17,055・`set -e` 3,433。算術展開は 0。sh で起動される台本は 7 つ (`gen_initramfs_list.sh`・`link-vmlinux.sh` ほか)\n- bc は `timeconst.bc` の 1 回だけ\n- S3 で残っていた引数と環境の器 (kernel31 の 32 KiB・1,024 語): `sh -c` の起動で最大 127 語・14,181 B，道具 (gcc) で最大 210 語・9,303 B。どちらも上限の半分に届かない。mk21 が輸出する環境では第 4 段で測り直す\n\n## 利用者から見て可能になったこと\n\n- stone の上の mk21 が，Kbuild と同じ `$(SHELL) -c` の形でレシピを sh6 に渡す\n- `export` した変数が sh6 から子と孫へ環境として届く。前置の代入が POSIX どおりそのコマンドの間だけになる\n\n## 確かめ\n\n作業環境で実際に組んで走らせた。\n\n- `sh tools/build.sh stage019`: stage001 から通して組み，sh6 も stone 向けに組めた\n- `tests/stage019/test.sh`: **44 件すべて通る** (飛ばした節は無い)。うち sh6 の 5 件 (ホスト版の組立てと，c.sh・env.sh がホスト・stone の両方で dash と一致)，stone の上の mk21 の 6 件 (命令は sh6 の `/bin/sh -c` で走る)，Kbuild を mk21 のホスト版で回して GNU make と 1,260 個一致\n\n確かめられなかった点・環境の違い:\n\n- **コンテナではなくホストで走らせた。** コンテナのイメージを作る段で apt が Debian のミラーに届かなかった (この作業環境の通信の制限) ため，docs/dev-notes.md 1.2 のホストでの実行に切り替えた。QEMU は nixpkgs (597283ad，dotfiles の flake.lock と同じ版) の 10.2.4 で，CI のコンテナ (Debian bookworm) の版とは違う。`tools/env.sh` のホスト用の変更は commit していない。CI の結果で同じになることを確かめる\n- stone の上で `>` で結んだ出力を子が継ぐと内容が残らない件 (10.4 の末尾) は，kernel31 のコードを読んで原因の見当を付けただけで，実験では確かめていない (11.5)。直すのは第 2 段\n\n## 次の段\n\n- 第 2 段: `trap`・`kill`・`$$`・`set -e`・`return`・`.`・`exec`・`( )` の分離・`printf`・`cmp`・`getconf`，出力の引継ぎ (カーネルの次の世代)\n- 第 3 段: bc1。比べる相手 (ホストの bc / コンテナに bc を足す / 期待を commit) はその前に相談する\n- 第 4 段: scripts/*.sh と Kbuild 全体の比較\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+            "comments": [],
+            "issues": []
+          }
+        },
+        {
+          "key": "sabas0ba/stone/pr-124",
+          "branch": "feat/stage019-s4-output",
+          "sources": [
+            "github"
+          ],
+          "state": "open",
+          "start": "2026-12-13",
+          "end": "2026-12-13",
+          "head_sha": "dbd57edffa0cc9518f6e6a01bf4c4abaac60af40",
+          "commits": [
+            {
+              "sha": "09edc9e74fea4e727456addea3b77c6aa33b776e",
+              "date": "2026-12-13",
+              "subject": "chore(stage019): copy kernel31 and libc27 as kernel32 and libc28",
+              "additions": 5988,
+              "deletions": 0,
+              "pushed": true,
+              "author": "claude"
+            },
+            {
+              "sha": "2a30fddf20c7e12195bfaef80052126876d0d54c",
+              "date": "2026-12-13",
+              "subject": "test(stage019): add SPDX sidecar for out.expect",
+              "additions": 1,
+              "deletions": 0,
+              "pushed": true,
+              "author": "claude"
+            },
+            {
+              "sha": "2eb40bd95e6a2ce23aba9136944485370d517527",
+              "date": "2026-12-13",
+              "subject": "feat(stage019): rework sh6 redirections on top of spawnf",
+              "additions": 229,
+              "deletions": 149,
+              "pushed": true,
+              "author": "claude"
+            },
+            {
+              "sha": "488e9ca59dcf39dea2d333e567877e3b6ca79709",
+              "date": "2026-12-13",
+              "subject": "build(stage019): build libc28 and kernel32 and link sh6 with libc28",
+              "additions": 77,
+              "deletions": 58,
+              "pushed": true,
+              "author": "claude"
+            },
+            {
+              "sha": "b628d824a4cf318440cc469498ec4d783a7004fd",
+              "date": "2026-12-13",
+              "subject": "feat(stage019): share open file descriptions between parent and child in kernel32",
+              "additions": 189,
+              "deletions": 85,
+              "pushed": true,
+              "author": "claude"
+            },
+            {
+              "sha": "c6acd9a51c49d80ff72afb4500fc26445f6613c5",
+              "date": "2026-12-13",
+              "subject": "test(stage019): check sh6 redirections and output inheritance",
+              "additions": 161,
+              "deletions": 4,
+              "pushed": true,
+              "author": "claude"
+            },
+            {
+              "sha": "dbd57edffa0cc9518f6e6a01bf4c4abaac60af40",
+              "date": "2026-12-13",
+              "subject": "docs(stage019): keep the stage table in 11.2 in one piece",
+              "additions": 2,
+              "deletions": 2,
+              "pushed": true,
+              "author": "claude"
+            },
+            {
+              "sha": "ebd9419600a4f3118246c5ac497efc09ca3809ea",
+              "date": "2026-12-13",
+              "subject": "feat(stage019): add spawnf and getpid to libc28",
+              "additions": 61,
+              "deletions": 9,
+              "pushed": true,
+              "author": "claude"
+            }
+          ],
+          "ahead": 8,
+          "behind": 0,
+          "pr": {
+            "number": 124,
+            "title": "feat(stage019): S4 第 2 段 a — 出力の受け渡し (kernel32・libc28・sh6 のリダイレクト)",
+            "created_at": "2026-12-13T04:24:24Z",
+            "merged_at": null,
+            "closed_at": null,
+            "review_decision": null,
+            "comment_count": 0,
+            "closing_issues": [],
+            "updated_at": "2026-12-13T04:42:34Z",
+            "author": "sabas0ba"
+          },
+          "extract": {
+            "commit_types": {
+              "feat": 3,
+              "test": 2,
+              "build": 1,
+              "chore": 1,
+              "docs": 1
+            },
+            "top_paths": [
+              "stage019/libc28",
+              "stage019",
+              "tests/stage019"
+            ]
+          },
+          "input_hash": "8b0aed02bf07c501dba75b14d893711f797cc0db0c57b8934a39f4efdcd51434",
+          "discussion": {
+            "body": "## 変更内容\n\nStage 19 の S4 (sh の新しい世代) の第 2 段のうち，出力の受け渡しの部分 (docs/stage019-linux.md 11.5・11.6)。第 2 段はカーネルと libc の世代を上げる部分を先に分け，2 つの PR に積む。この PR が 2a で，レシピの構文 (`trap`・`kill`・`$$`・`set -e` など) は 2b としてこの上に積む。\n\n- `stage019/kernel32.c` (kernel31 の複製 09edc9e の上に変更)\n  - 開いたファイルの記述の表を持ち，fd 0〜2 は記述を指す。子が継いだ fd は親と同じ記述 (と位置) を共有する。spawn ごとに記述を積み，子の終了で降ろす\n  - spawn4 (506): spawn3 の 6 語に印を足した 7 語。印は 出力の追記 (1)・エラー出力の追記 (2)・エラー出力の名前が無い時に親の fd 1 を渡す (4)・出力の名前が無い時に親の fd 2 を渡す (8)\n  - spawn (500) と，エラー出力の名前が無い spawn2・spawn3 の子は親の fd 2 を継ぐ (kernel31 までは端末)\n  - getpid (172): 起動ごとに 1 ずつ増える番号 (最初のプロセスは 1)\n- `stage019/libc28` (libc27 の複製の上に変更): `spawnf` (spawn4) と `getpid`\n- `stage019/sh6.c`: リダイレクトの作り直し\n  - 出力の状態を「ファイル名」か「継いだ fd 1 / 2」で持ち，左から順に当てる。`>` の先は当てた時に作り直し，その後は追記で書く\n  - `2>&1`・`>&2` は状態を写す。組込みの出力も同じ状態を通る。外部コマンドは状態から印を決めて `spawnf` で起動する\n  - `2>>` を追加。`{ }` と `( )` の後ろのリダイレクトが本体のものと混ざっていた不具合を直した\n- `tools/build/stage019.sh`: libc27 と libc28 を並べて組めるよう世代を引数に取る形にし，kernel32 と libc28 を組む。sh6 と re2 は libc28 とリンクする\n- `tools/sh6.sh`・`tools/mk21.sh`: stone の確かめで kernel32 を起動する\n- `tests/stage019/sh/out.sh` (新規): リダイレクトと出力の受け渡しの 16 例。期待はホストの dash (`env -i PATH=/usr/bin:/bin`) で作った\n- `tests/stage019/test.sh`: sh6 の節に out.sh を追加\n- docs: `stage019-linux.md` 11.2 (第 2 段の分け方)，11.5 (解決の記録)，11.6 (新規)\n\n## 利用者から見て可能になったこと\n\n- stone の上で，`>` で結んだ出力を子や孫が書いても内容が残る (kernel31 では親が後から上書きしていた)\n- `>>` が追記になる。`{ ...; } > file` の中の外部コマンドの出力も正しく file に入る\n- `>&2`・`2>&1`・`2>/dev/null`・`2>>` が dash と同じに働く。命令置換が子の出力を取り込む\n- sh6 の `$$` (第 2 段 b) に使う `getpid` がカーネルにある\n\n## 確かめ\n\n作業環境で実際に組んで走らせた。\n\n- 直す前に，kernel31 と旧 sh6 で stone の上で out.sh を走らせ，子と孫の出力の継承・`>>`・`>&2`・命令置換・群のリダイレクトが dash と食い違うことを確かめた\n- `sh tools/build.sh stage019`: kernel32・libc28・sh6 を含めて組めた\n- `tests/stage019/test.sh`: **46 件すべて通る** (飛ばした節は無い)。うち sh6 の 7 件 (ホスト版の組立てと，c.sh・env.sh・out.sh がホスト・stone の両方で dash と一致)，stone の上の mk21 の 6 件，Kbuild を mk21 のホスト版で回して GNU make と 1,260 個一致\n- ホスト版の sh6 を ASan と UBSan 付きで組み，c.sh・env.sh・out.sh を走らせた: 出力は期待と一致し，誤りの報告は無い\n\n確かめられなかった点・環境の違い:\n\n- 第 1 段と同じく，**コンテナではなくホストで走らせた** (この作業環境ではイメージを作る段で apt がミラーに届かないため。docs/dev-notes.md 1.2)。QEMU は nixpkgs (597283ad) の 10.2.4。`tools/env.sh` のホスト用の変更は commit していない。CI の結果で同じになることを確かめる\n- 記述の表は 24 個で，入れ子の深さ 8 で 1 段あたり 3 個を積む数に合わせた。溢れた時は ENOMEM を返すが，溢れる場合の試験は書いていない\n\n## 次の段\n\n- 第 2 段 b: `trap`・`kill`・`$$`・`set -e`・`return`・`.`・`exec`・`( )` の分離・`printf`・`cmp`・`getconf`・`${x+}`・`${x-}`，表の動的化\n- 第 3 段: bc1。比べる相手はその前に相談する\n- 第 4 段: scripts/*.sh と Kbuild 全体の比較\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+            "comments": [],
+            "issues": []
+          }
+        },
+        {
+          "key": "sabas0ba/stone/pr-125",
+          "branch": "feat/stage019-s4-recipe",
+          "sources": [
+            "github"
+          ],
+          "state": "open",
+          "start": "2026-12-13",
+          "end": "2026-12-13",
+          "head_sha": "1ef6ffd7ae248da9d644ba9afa7b0b3993359012",
+          "commits": [
+            {
+              "sha": "168c8916ffc6328d706c55acf86b80b660d0270b",
+              "date": "2026-12-13",
+              "subject": "feat(stage019): add the recipe syntax Kbuild uses to sh6",
+              "additions": 1291,
+              "deletions": 319,
+              "pushed": true,
+              "author": "claude"
+            },
+            {
+              "sha": "1ef6ffd7ae248da9d644ba9afa7b0b3993359012",
+              "date": "2026-12-13",
+              "subject": "docs(stage019): describe the sh6 recipe syntax in 11.7",
+              "additions": 40,
+              "deletions": 1,
+              "pushed": true,
+              "author": "claude"
+            },
+            {
+              "sha": "4198845722209f76cc6b3703a2adb6bf186dd51b",
+              "date": "2026-12-13",
+              "subject": "test(stage019): check the sh6 recipe syntax against dash",
+              "additions": 461,
+              "deletions": 3,
+              "pushed": true,
+              "author": "claude"
+            }
+          ],
+          "ahead": 3,
+          "behind": 0,
+          "pr": {
+            "number": 125,
+            "title": "feat(stage019): sh6 のレシピの構文 (S4 第 2 段 b)",
+            "created_at": "2026-12-13T04:59:03Z",
+            "merged_at": null,
+            "closed_at": null,
+            "review_decision": null,
+            "comment_count": 0,
+            "closing_issues": [],
+            "updated_at": "2026-12-13T04:59:03Z",
+            "author": "sabas0ba"
+          },
+          "extract": {
+            "commit_types": {
+              "docs": 1,
+              "feat": 1,
+              "test": 1
+            },
+            "top_paths": [
+              "stage019",
+              "tests/stage019",
+              "docs"
+            ]
+          },
+          "input_hash": "fcd34141b81b12837125b711f063735390cf732dc7e52f6604a9b959cb562a8a",
+          "discussion": {
+            "body": "## 変更内容\n\nStage 19 の S4 (sh の新しい世代) の第 2 段 b，レシピの構文 (docs/stage019-linux.md 11.7)。[#124](https://github.com/sabas0ba/stone/pull/124) (2a: 出力の受け渡し) の上に積んでいる。\n\n- `stage019/sh6.c`\n  - 構文: `$$`・`trap` (EXIT・信号名・番号，一覧は dash と同じ形)・`kill` (相手は `$$` だけ。その場で trap を走らせ，無ければ 128+番号で終わる)・`set -e`/`-f` と `-o errexit`/`noglob`・`sh -e -c`/`-ec`・`return` (外ではそのシェルを終える)・`.` (PATH 探索，開けなければ状態 2 で終了)・`exec`・`( )` の分離 (変数・関数・位置引数・選択肢・trap・cwd・入出力を退避して戻す。命令置換も同じ)\n  - 組込み: `printf` (`%d %i %o %u %x %X %c %s %b %%`，旗・幅・精度・`*`，書式の繰り返し)・`cmp [-s]`・`getconf` (`LFS_*` は空の行)\n  - 展開: `${x-}` `${x=}` `${x?}` `${x+}` と `:` 付き，`${#x}`，`${10}`\n  - here-doc の作り直し: 本文は `<<` のある行の改行の後で集める。同じ行の後ろのリダイレクト (`cat <<X > f`) と 1 行に 2 つの `<<` が効く。引用した終端子なら本文を展開しない。`<<-` を受ける\n  - つなぎ替えの誤り: 開けない `<` を誤りにし (旧版は空の入力として進んだ)，状態を 2 にした。特殊組込みに付いていればシェルを終える (dash と同じ)\n  - 表の動的化: 構文木・語・リダイレクト・変数・関数・局所変数・位置引数・展開の器・引数・経路展開の結果・文字列の置き場を realloc で伸びる表にした (旧版は固定の大きさで，超えると黙って切った)\n- `tests/stage019/sh/recipe.sh` (新規): 上の構文を 1 本にまとめた台本。期待はホストの dash (`env -i PATH=/usr/bin:/bin`) で作った。Kbuild の HUP の trap の形，try-run の形，引数 300 語・16,384 字の語・関数 100 個・変数 600 個を含む\n- `tools/sh6.sh`・`tests/stage019/test.sh`: recipe.sh を加えた\n- docs: `stage019-linux.md` 11.7 (新規)，11.3 の `-e` の註\n\n## 利用者から見て可能になったこと\n\n- Kbuild のレシピの大半を占める `trap 'rm -f X; trap - HUP; kill -s HUP $$' HUP ...` の形と `TMP=.tmp_$$` が sh6 で dash と同じに動く\n- `set -e` が効き，失敗したレシピがそこで止まる。try-run の `( ... )` が親の変数や cwd を変えない\n- `cmp -s` で生成物を比べるレシピ，`getconf LFS_CFLAGS`，`printf` を使うレシピが通る\n- 大きな引数や多くの関数・変数を持つ台本でも黙って切られない\n\n## 確かめ\n\n作業環境で実際に組んで走らせた。\n\n- ホスト版の sh6 (`-Werror`): c.sh・env.sh・out.sh・recipe.sh が dash の期待と一致\n- ホスト版を ASan と UBSan 付きで組み，4 本を走らせた: 出力は期待と一致し，誤りの報告は無い\n- `sh tools/build.sh stage019` の後，stone の上 (kernel32) の sh6 で 4 本が一致\n- stone の上の mk21 (`tools/mk21.sh stone`): 5 つの記述と 2 度目の「Nothing to be done」が期待どおり\n- `tests/stage019/test.sh`: **48 件すべて通る** (飛ばした節は無い)。うち sh6 の 9 件 (ホスト版の組立てと，4 本がホスト・stone の両方で dash と一致)\n\n確かめられなかった点・環境の違い:\n\n- これまでと同じく，**コンテナではなくホストで走らせた** (この作業環境ではイメージを作る段で apt がミラーに届かないため。docs/dev-notes.md 1.2)。`tools/env.sh` のホスト用の変更は commit していない。CI の結果で同じになることを確かめる\n- `( )` は同じプロセスの中で走るので，その中の `kill $$` はサブシェルだけを終える (dash では親が終わる)。Kbuild のレシピと try-run にこの形は無い\n- 算術展開 `$(( ))` はまだ無い。レシピには現れない (11.1) ので，scripts/*.sh で要る分を第 4 段で扱う\n\n## 次の段\n\n- 第 3 段: bc1 (timeconst.bc の部分集合)。期待の作り方を先に相談する\n- 第 4 段: scripts/*.sh と Kbuild 全体の比較\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
             "comments": [],
             "issues": []
           }
@@ -4623,7 +5413,8 @@
               "subject": "build(deps): bump pypdf",
               "additions": 1,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "dependabot[bot]"
             }
           ],
           "ahead": 1,
@@ -4637,7 +5428,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-11-29T08:52:47Z"
+            "updated_at": "2026-11-29T08:52:47Z",
+            "author": "dependabot[bot]"
           },
           "extract": {
             "commit_types": {
@@ -4709,7 +5501,8 @@
               "subject": "feat(analysis): 部品ごとの線形弾性と定常熱伝導の voxel FEM (IR v13)",
               "additions": 3417,
               "deletions": 52,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "c8c140a999aac733f2ad283ed07ecb7e636df6d1",
@@ -4717,7 +5510,8 @@
               "subject": "fix(analysis): 異なる固定温度が節点を共有するケースを未評価にする",
               "additions": 45,
               "deletions": 1,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "1dda0bf33b2236420908702b2ce282144e241f71",
@@ -4725,7 +5519,8 @@
               "subject": "docs(analysis): Pi 4 欠陥版の熱の不合格の原因を shim に訂正",
               "additions": 5,
               "deletions": 5,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "dfb8e9c5967e008233fd0d6945ec9113ffb4cccd",
@@ -4733,7 +5528,8 @@
               "subject": "Merge remote-tracking branch 'origin/main' into claude/pr-nashi-code-kakunin-1s5kxw",
               "additions": 32,
               "deletions": 32,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -4747,7 +5543,14 @@
             "review_decision": null,
             "comment_count": 3,
             "closing_issues": [],
-            "updated_at": "2026-10-21T00:28:25Z"
+            "updated_at": "2026-10-21T00:28:25Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -4812,7 +5615,8 @@
               "subject": "feat(ir): 軸平行の辺に沿う丸み fillet (IR v14)",
               "additions": 432,
               "deletions": 34,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -4826,7 +5630,11 @@
             "review_decision": null,
             "comment_count": 1,
             "closing_issues": [],
-            "updated_at": "2026-10-22T00:33:00Z"
+            "updated_at": "2026-10-22T00:33:00Z",
+            "author": "sabas0ba",
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -4869,7 +5677,8 @@
               "subject": "fix(viewer): 上限が基準値以下の分布と2 pitchの標本化半径",
               "additions": 37,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "b34af00f1aafb2f89fa54dfea366e079cb803f2f",
@@ -4877,7 +5686,8 @@
               "subject": "feat(viewer): 解析の表面分布の色分け表示",
               "additions": 1317,
               "deletions": 52,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -4891,7 +5701,14 @@
             "review_decision": null,
             "comment_count": 4,
             "closing_issues": [],
-            "updated_at": "2026-10-26T10:48:15Z"
+            "updated_at": "2026-10-26T10:48:15Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -4960,7 +5777,8 @@
               "subject": "feat(analysis): 薄い部材と丸みの周りの局所的な細分",
               "additions": 1947,
               "deletions": 632,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "614ff0cd9cf83e4100352b2777705170ad5d9737",
@@ -4968,7 +5786,8 @@
               "subject": "fix(analysis): 拘束の面に乗る従属節点の周りを細分する",
               "additions": 212,
               "deletions": 30,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -4982,7 +5801,14 @@
             "review_decision": null,
             "comment_count": 3,
             "closing_issues": [],
-            "updated_at": "2026-10-30T00:31:18Z"
+            "updated_at": "2026-10-30T00:31:18Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -5045,7 +5871,8 @@
               "subject": "fix(analysis): 分布の標本化の距離を要素の最も長い辺で測る",
               "additions": 35,
               "deletions": 7,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             },
             {
               "sha": "7fa5dd629659b602c502bb8e35f1cebbae9981a8",
@@ -5053,7 +5880,8 @@
               "subject": "feat(analysis): 薄い壁の板の要素と代数的マルチグリッド",
               "additions": 2949,
               "deletions": 1999,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -5067,7 +5895,14 @@
             "review_decision": null,
             "comment_count": 3,
             "closing_issues": [],
-            "updated_at": "2026-12-01T23:53:43Z"
+            "updated_at": "2026-12-01T23:53:43Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -5145,7 +5980,8 @@
               "subject": "feat(tang): add Linux DDR platform and CRC UART boot ROM",
               "additions": 1927,
               "deletions": 681,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "4b54759b118ca7fb17b4f47da37d4368e6b663b0",
@@ -5153,7 +5989,8 @@
               "subject": "feat(tang): integrate Linux LCD console and framebuffer GUI",
               "additions": 1655,
               "deletions": 146,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "554685e9e0d45ed91d5f97e5c7fee6960b9bbdc3",
@@ -5161,7 +5998,8 @@
               "subject": "fix(usb): retry transient HID initialization failures",
               "additions": 68,
               "deletions": 10,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "7b65649384a52959a41bae80aee4866259ff5a7e",
@@ -5169,7 +6007,8 @@
               "subject": "fix(linux): boot Tang UART console and wait for child processes",
               "additions": 282,
               "deletions": 49,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "92c01c2d9035f2d69173b1a9603aa4486311a6be",
@@ -5177,7 +6016,8 @@
               "subject": "fix(tang): stabilize standalone USB and LCD timing",
               "additions": 235,
               "deletions": 107,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "a7704ab4f93e5f449c4b788ebca18adafd1ac85f",
@@ -5185,7 +6025,8 @@
               "subject": "feat(tang): add standalone SD boot and USB HID host paths",
               "additions": 3855,
               "deletions": 295,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "c0403c37770c09780a7984559dd39396796fa2e7",
@@ -5193,7 +6034,8 @@
               "subject": "feat(tang): add verified DDR LCD scanout pipeline",
               "additions": 1379,
               "deletions": 7,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "5825132f0eaf9972a0f133c024eafd7025c1f5ec",
@@ -5201,7 +6043,8 @@
               "subject": "docs(tang): investigate flash transfer stalls and page size workaround",
               "additions": 22,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "61766b3958ddaf9fdb95b84ab31c6d1b8ea8651a",
@@ -5209,7 +6052,8 @@
               "subject": "fix(tang): apply requested JTAG clock during SD boot detection",
               "additions": 11,
               "deletions": 4,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "7f8653a3b8beaf8ef9ba9f487244f30854f8140d",
@@ -5217,7 +6061,8 @@
               "subject": "test(tang): reproduce flash stalls with pinned loader variants",
               "additions": 458,
               "deletions": 9,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "7f9cdcdd644169b5b59eaeb2a0d502f4b07864e2",
@@ -5225,7 +6070,8 @@
               "subject": "docs(tang): record Linux recovery after flash transfer failure",
               "additions": 12,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "855490080bedca18c6caa8b101a37c5c0794433b",
@@ -5233,7 +6079,8 @@
               "subject": "test(tang): verify standalone Linux boot from microSD",
               "additions": 115,
               "deletions": 7,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "ae16f4d2286093cdbae9d57f1dacb167989784fb",
@@ -5241,7 +6088,8 @@
               "subject": "docs(tang): record flash cold boot and remaining verification gaps",
               "additions": 34,
               "deletions": 16,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "d41de7dbc22874de731bdf597bb9c58d5010767f",
@@ -5249,7 +6097,8 @@
               "subject": "test(lcd): verify rendered Linux boot console text",
               "additions": 76,
               "deletions": 7,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -5263,7 +6112,14 @@
             "review_decision": null,
             "comment_count": 13,
             "closing_issues": [],
-            "updated_at": "2026-11-29T23:52:23Z"
+            "updated_at": "2026-11-29T23:52:23Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
@@ -5388,7 +6244,8 @@
               "subject": "ci: stop the weekly scheduled run",
               "additions": 8,
               "deletions": 9,
-              "pushed": true
+              "pushed": true,
+              "author": "claude"
             }
           ],
           "ahead": null,
@@ -5402,7 +6259,8 @@
             "review_decision": null,
             "comment_count": 0,
             "closing_issues": [],
-            "updated_at": "2026-12-12T05:42:17Z"
+            "updated_at": "2026-12-12T05:42:17Z",
+            "author": "sabas0ba"
           },
           "extract": {
             "commit_types": {
@@ -5468,7 +6326,8 @@
               "subject": "test(liquid): await limb allocation in client simulation",
               "additions": 14,
               "deletions": 7,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "067fd4ce970a6ba4b61be2ee1ddabd50013cee1e",
@@ -5476,7 +6335,8 @@
               "subject": "feat(liquid): improve apartment materials and furnishings",
               "additions": 979,
               "deletions": 10,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "4e7a6e9a66c27d6e00b7e0c9b4e692503526c862",
@@ -5484,7 +6344,8 @@
               "subject": "fix(liquid): validate contact depth and shallow water steps",
               "additions": 120,
               "deletions": 19,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "59e397998071a9514fc82061a5faa0ab6dd4b233",
@@ -5492,7 +6353,8 @@
               "subject": "feat(liquid): add multiplayer indoor playroom sample",
               "additions": 353,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "8ef12c28d789a64e5225001bdc40e39b27fee785",
@@ -5500,7 +6362,8 @@
               "subject": "feat(liquid): simplify desktop contact and balloon testing",
               "additions": 383,
               "deletions": 14,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "91358e27c14bd7d746fa12bd9f6174ea9824d8dd",
@@ -5508,7 +6371,8 @@
               "subject": "feat(liquid): add limb contact transfer and splash tools",
               "additions": 1586,
               "deletions": 7,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "9eb932971bd384ae85960385aae3b45161a53a6a",
@@ -5516,7 +6380,8 @@
               "subject": "docs(liquid): illustrate the contact demo workflow",
               "additions": 2,
               "deletions": 0,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "b8a62d4569afe3f097c015a9bebb559a548c2e6b",
@@ -5524,7 +6389,8 @@
               "subject": "feat(liquid): add furnished apartment sample with household props",
               "additions": 441,
               "deletions": 2,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "dd59dc5d91a924a9dc5db75be413ed60b3a4bd70",
@@ -5532,7 +6398,8 @@
               "subject": "docs(liquid): organize contact demo and verification guidance",
               "additions": 31,
               "deletions": 8,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             },
             {
               "sha": "e3a44323ba8f791d255ff0250ae71451aadfdfe2",
@@ -5540,7 +6407,8 @@
               "subject": "fix(liquid): separate culling ranges and respect immersion shapes",
               "additions": 132,
               "deletions": 3,
-              "pushed": true
+              "pushed": true,
+              "author": "sabas0ba"
             }
           ],
           "ahead": null,
@@ -5554,7 +6422,14 @@
             "review_decision": null,
             "comment_count": 4,
             "closing_issues": [],
-            "updated_at": "2026-11-29T23:56:34Z"
+            "updated_at": "2026-11-29T23:56:34Z",
+            "author": "sabas0ba",
+            "reviewers": [
+              "chatgpt-codex-connector[bot]"
+            ],
+            "commenters": [
+              "chatgpt-codex-connector[bot]"
+            ]
           },
           "extract": {
             "commit_types": {
