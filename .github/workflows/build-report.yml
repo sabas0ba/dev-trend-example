@@ -3,8 +3,6 @@
 # summaries) を持つ。public リポジトリであり、対象もツールの仕様により public リポジトリに限られる。
 #
 # 依存する action はコミット SHA で固定する。末尾のコメントに対応する版または固定日を記す。
-# sabas0ba/dev-trend は private のため、同リポジトリの Actions の Access 設定で
-# 同一 owner からの利用を許可しておく。
 name: Build report
 
 on:
@@ -42,12 +40,12 @@ jobs:
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
 
       - name: Check out the data branch
-        uses: sabas0ba/dev-trend/data-branch@eb9dbd1c11f8b8049217ebfd8aad0c19861a89fd # main 2026-10-26 (PR #8 merge)
+        uses: sabas0ba/dev-trend/data-branch@521c550af92907402be7f201fd9ee2d80cbe8540 # main 2026-12-13 (PR #11 merge)
         with:
           command: checkout
 
       - name: Collect and prepare summary requests
-        uses: sabas0ba/dev-trend@eb9dbd1c11f8b8049217ebfd8aad0c19861a89fd # main 2026-10-26 (PR #8 merge)
+        uses: sabas0ba/dev-trend@521c550af92907402be7f201fd9ee2d80cbe8540 # main 2026-12-13 (PR #11 merge)
         with:
           phase: prepare
 
@@ -60,17 +58,17 @@ jobs:
           echo "::notice::要約のエージェント step は未設定です。.work/out/requests/ を入力に、.work/data/summaries/ へ結果を書く手段を用意してください。"
 
       - name: Validate summaries and render report
-        uses: sabas0ba/dev-trend@eb9dbd1c11f8b8049217ebfd8aad0c19861a89fd # main 2026-10-26 (PR #8 merge)
+        uses: sabas0ba/dev-trend@521c550af92907402be7f201fd9ee2d80cbe8540 # main 2026-12-13 (PR #11 merge)
         with:
           phase: render
 
       - name: Commit snapshots and summaries
-        uses: sabas0ba/dev-trend/data-branch@eb9dbd1c11f8b8049217ebfd8aad0c19861a89fd # main 2026-10-26 (PR #8 merge)
+        uses: sabas0ba/dev-trend/data-branch@521c550af92907402be7f201fd9ee2d80cbe8540 # main 2026-12-13 (PR #11 merge)
         with:
           command: commit
 
       - name: Commit report
-        uses: sabas0ba/dev-trend/data-branch@eb9dbd1c11f8b8049217ebfd8aad0c19861a89fd # main 2026-10-26 (PR #8 merge)
+        uses: sabas0ba/dev-trend/data-branch@521c550af92907402be7f201fd9ee2d80cbe8540 # main 2026-12-13 (PR #11 merge)
         with:
           command: commit
           dir: .
