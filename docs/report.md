@@ -1,44 +1,48 @@
-# dev-trend sabas0ba/\* 2026-10-19 .. 2026-12-13
+# dev-trend sabas0ba/\* 2026-10-26 .. 2026-12-14
 
 ```mermaid
 gantt
-    title dev-trend sabas0ba/* 2026-10-19 .. 2026-12-13
+    title dev-trend sabas0ba/* 2026-10-26 .. 2026-12-14
     dateFormat YYYY-MM-DD
     axisFormat %m-%d
     section deco
-    dependabot/cargo/graphics-1472c9d87f PR118 open :active, 2026-10-19, 10d
-    dependabot/cargo/log-0.4.34 PR119 merged :done, 2026-10-19, 56d
-    dependabot/cargo/thiserror-2.0.21 PR140 merged :done, 2026-10-19, 56d
-    dependabot/github_actions/dtolnay/rust-toolchain-e2a55d2ffb04f378e9626c28d38b36d230d1e12f PR154 merged :done, 2026-10-19, 56d
-    claude/deco-opus-readability-htotz8 PR156 merged :done, 2026-10-19, 4d
+    dependabot/cargo/log-0.4.34 PR119 merged :done, 2026-10-26, 49d
+    dependabot/cargo/graphics-1472c9d87f PR118 merged :done, 2026-10-26, 50d
+    dependabot/github_actions/softprops/action-gh-release-3.0.3 PR125 merged :done, 2026-10-26, 50d
+    dependabot/cargo/clap-4.6.7 PR132 merged :done, 2026-10-26, 50d
+    dependabot/cargo/thiserror-2.0.21 PR140 merged :done, 2026-10-26, 49d
+    docs/clarify-technical-prose-20261013 PR148 open :active, 2026-10-26, 50d
+    dependabot/github_actions/dtolnay/rust-toolchain-e2a55d2ffb04f378e9626c28d38b36d230d1e12f PR154 merged :done, 2026-10-26, 49d
+    dependabot/github_actions/actions/upload-artifact-7.0.2 PR151 merged :done, 2026-10-26, 50d
+    dependabot/github_actions/actions/setup-node-7.1.0 PR152 merged :done, 2026-10-26, 50d
+    dependabot/github_actions/actions/download-artifact-8.0.2 PR153 merged :done, 2026-10-26, 50d
     claude/deco-opus-readability-htotz8 PR157 merged :done, 2026-10-26, 3d
-    claude/deco-opus-readability-htotz8 PR158 open :active, 2026-10-30, 44d
+    claude/deco-opus-readability-htotz8 PR158 merged :done, 2026-10-30, 46d
     ci/drop-scheduled-run PR159 merged :done, 2026-12-11, 2d
     fix/e2e-find-language-server-example PR160 merged :done, 2026-12-11, 2d
     ci/dependabot-checks PR162 merged :done, 2026-12-12, 1d
     dependabot/cargo/zip-9.0.5 PR161 closed :crit, 2026-12-12, 2d
     fix/deny-advisories PR163 merged :done, 2026-12-12, 2d
+    build/flate2-1.1.11 PR164 open :active, 2026-12-14, 1d
     section dev-trend
-    ccr-41a4c240-oompxw PR7 merged :done, 2026-10-19, 2d
-    ccr-41a4c240-oompxw PR9 closed :crit, 2026-10-20, 3d
-    fix/unrelated-github-histories PR8 merged :done, 2026-10-20, 7d
+    fix/unrelated-github-histories PR8 merged :done, 2026-10-26, 1d
     feat/interactive-html-report PR10 merged :done, 2026-12-12, 2d
     fix/mobile-user-select-overflow PR11 merged :done, 2026-12-13, 1d
+    fix/author-link-and-count-units PR12 merged :done, 2026-12-13, 2d
     section dev-trend-example
-    ccr-41a4c240-oompxw PR1 merged :done, 2026-10-22, 5d
+    ccr-41a4c240-oompxw PR1 merged :done, 2026-10-26, 1d
     ci/update-dev-trend-pin PR2 merged :done, 2026-12-13, 1d
     section dotfiles
-    claude/pr1-continuation-amv60m PR48 merged :done, 2026-10-19, 2d
-    claude/pr1-continuation-amv60m PR49 merged :done, 2026-10-20, 41d
-    feat/antigravity-support PR50 merged :done, 2026-10-24, 29d
+    claude/pr1-continuation-amv60m PR49 merged :done, 2026-10-26, 35d
+    feat/antigravity-support PR50 merged :done, 2026-10-26, 27d
     section dowel_examples
     ci/drop-scheduled-run PR37 merged :done, 2026-12-11, 2d
     section easyfbt
-    dependabot/github_actions/actions/setup-python-7.0.0 PR2 closed :crit, 2026-10-19, 11d
+    dependabot/github_actions/actions/setup-python-7.0.0 PR2 closed :crit, 2026-10-26, 4d
     dependabot/github_actions/actions/setup-python-7.1.0 PR8 open :active, 2026-10-29, 1d
     section kicad_skills
-    dependabot/uv/python-8dbdf7cba2 PR34 closed :crit, 2026-10-19, 8d
-    dependabot/github_actions/actions-32e50ce78a PR35 closed :crit, 2026-10-19, 8d
+    dependabot/uv/python-8dbdf7cba2 PR34 closed :crit, 2026-10-26, 1d
+    dependabot/github_actions/actions-32e50ce78a PR35 closed :crit, 2026-10-26, 1d
     dependabot/github_actions/actions-c5c917b3c8 PR36 open :active, 2026-10-26, 1d
     dependabot/uv/python-83746162d3 PR37 closed :crit, 2026-10-26, 8d
     dependabot/uv/python-1b0665e32c PR38 closed :crit, 2026-11-02, 29d
@@ -63,15 +67,16 @@ gantt
     fix/orca-wayland-clipboard PR18 merged :done, 2026-12-12, 1d
     feat/binary-viewers PR19 merged :done, 2026-12-12, 1d
     feat/enable-pcscd PR20 merged :done, 2026-12-12, 1d
-    feat/pcsclite-delegate PR21 open :active, 2026-12-13, 1d
+    feat/pcsclite-delegate PR21 merged :done, 2026-12-13, 1d
+    flatpak-apps PR22 merged :done, 2026-12-13, 1d
+    fix/orca-secret-tool PR23 merged :done, 2026-12-13, 1d
+    orca-permission PR24 merged :done, 2026-12-13, 1d
+    feat/remote-provision PR25 open :active, 2026-12-13, 1d
+    test/provision-aarch64 PR26 open :active, 2026-12-14, 1d
     section printables
-    ccr-44dc0b6e-df7haj PR10 merged :done, 2026-10-20, 1d
-    fix/cmf-watch-dock-fit PR11 merged :done, 2026-10-24, 1d
-    ccr-47ebc950-w8bwz7 PR12 merged :done, 2026-10-24, 3d
+    ccr-47ebc950-w8bwz7 PR12 merged :done, 2026-10-26, 1d
     dependabot/uv/uv-059cbac841 PR13 open :active, 2026-11-29, 1d
     section stone
-    claude/opus5-phrasing-cleanup-1w4uvj PR117 merged :done, 2026-10-21, 2d
-    claude/opus5-phrasing-cleanup-1w4uvj PR118 merged :done, 2026-10-22, 3d
     claude/opus5-phrasing-cleanup-1w4uvj PR119 merged :done, 2026-10-26, 3d
     claude/opus5-phrasing-cleanup-1w4uvj PR120 merged :done, 2026-10-28, 35d
     claude/opus5-phrasing-cleanup-1w4uvj PR121 merged :done, 2026-12-01, 12d
@@ -79,19 +84,18 @@ gantt
     feat/stage019-s4-sh6 PR123 merged :done, 2026-12-12, 2d
     feat/stage019-s4-output PR124 open :active, 2026-12-13, 1d
     feat/stage019-s4-recipe PR125 open :active, 2026-12-13, 1d
+    feat/stage019-s4-bc PR126 open :active, 2026-12-14, 1d
     section tang_primer_20k_case
     dependabot/pip/pip-11b375465a PR2 open :active, 2026-11-29, 1d
     section typedsolid
-    claude/pr-nashi-code-kakunin-1s5kxw PR29 merged :done, 2026-10-19, 3d
-    claude/pr-nashi-code-kakunin-1s5kxw PR30 merged :done, 2026-10-21, 2d
-    claude/pr-nashi-code-kakunin-1s5kxw PR31 merged :done, 2026-10-22, 5d
+    claude/pr-nashi-code-kakunin-1s5kxw PR31 merged :done, 2026-10-26, 1d
     claude/pr-nashi-code-kakunin-1s5kxw PR32 merged :done, 2026-10-26, 5d
     claude/pr-nashi-code-kakunin-1s5kxw PR33 merged :done, 2026-12-01, 1d
     section variscite
-    feat/tang-linux-boot PR7 merged :done, 2026-10-19, 42d
+    feat/tang-linux-boot PR7 merged :done, 2026-10-26, 35d
     ci/drop-scheduled-run PR8 merged :done, 2026-12-11, 2d
     section vrc_sabaprops
-    feat/liquid-contact-transfer PR34 merged :done, 2026-10-19, 42d
+    feat/liquid-contact-transfer PR34 merged :done, 2026-10-26, 35d
 ```
 
 ## weekly commits
@@ -101,19 +105,19 @@ gantt
 ```mermaid
 xychart-beta
     title "claude-usage-tray"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-### deco (21)
+### deco (41)
 
 ```mermaid
 xychart-beta
     title "deco"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
-    y-axis "commits" 0 --> 12
-    bar [3, 6, 0, 0, 0, 0, 0, 12]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
+    y-axis "commits" 0 --> 21
+    bar [10, 0, 0, 0, 0, 3, 21, 7]
 ```
 
 ### dev-trend (10)
@@ -121,29 +125,29 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "dev-trend"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
-    y-axis "commits" 0 --> 6
-    bar [3, 1, 0, 0, 0, 0, 0, 6]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
+    y-axis "commits" 0 --> 8
+    bar [1, 0, 0, 0, 0, 0, 8, 1]
 ```
 
-### dev-trend-example (8)
+### dev-trend-example (7)
 
 ```mermaid
 xychart-beta
     title "dev-trend-example"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
-    y-axis "commits" 0 --> 4
-    bar [2, 2, 0, 0, 0, 0, 0, 4]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
+    y-axis "commits" 0 --> 5
+    bar [2, 0, 0, 0, 0, 0, 5, 0]
 ```
 
-### dotfiles (8)
+### dotfiles (2)
 
 ```mermaid
 xychart-beta
     title "dotfiles"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
-    y-axis "commits" 0 --> 6
-    bar [6, 0, 0, 0, 1, 1, 0, 0]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
+    y-axis "commits" 0 --> 1
+    bar [0, 0, 0, 1, 1, 0, 0, 0]
 ```
 
 ### dowel (0)
@@ -151,7 +155,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "dowel"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -161,9 +165,9 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "dowel_examples"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 3
-    bar [0, 0, 0, 0, 0, 0, 0, 3]
+    bar [0, 0, 0, 0, 0, 0, 3, 0]
 ```
 
 ### easyfbt (0)
@@ -171,7 +175,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "easyfbt"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -181,7 +185,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "font8x16-workbench"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -191,7 +195,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "hello_veryl"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -201,7 +205,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "hoshizora"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -211,7 +215,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "kicad_skills"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -221,19 +225,19 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "my-stackchan"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-### nixos-config (131)
+### nixos-config (140)
 
 ```mermaid
 xychart-beta
     title "nixos-config"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 94
-    bar [0, 0, 0, 0, 0, 94, 11, 26]
+    bar [0, 0, 0, 0, 94, 11, 35, 0]
 ```
 
 ### pages-style (0)
@@ -241,19 +245,19 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "pages-style"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-### printables (10)
+### printables (1)
 
 ```mermaid
 xychart-beta
     title "printables"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
-    y-axis "commits" 0 --> 9
-    bar [9, 1, 0, 0, 0, 0, 0, 0]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
+    y-axis "commits" 0 --> 1
+    bar [1, 0, 0, 0, 0, 0, 0, 0]
 ```
 
 ### qemu\_custom\_dev (0)
@@ -261,7 +265,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "qemu_custom_dev"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -271,7 +275,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "retrix"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -281,7 +285,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "rpi-provision"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -291,19 +295,19 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "rv32mbt"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-### sabas0ba (7)
+### sabas0ba (6)
 
 ```mermaid
 xychart-beta
     title "sabas0ba"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 2
-    bar [1, 0, 0, 1, 1, 1, 1, 2]
+    bar [0, 0, 1, 1, 1, 1, 2, 0]
 ```
 
 ### stl-viewer (0)
@@ -311,19 +315,19 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "stl-viewer"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-### stone (41)
+### stone (24)
 
 ```mermaid
 xychart-beta
     title "stone"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
-    y-axis "commits" 0 --> 17
-    bar [17, 9, 0, 0, 0, 0, 5, 10]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
+    y-axis "commits" 0 --> 10
+    bar [9, 0, 0, 0, 0, 5, 10, 0]
 ```
 
 ### tang\_nano\_9k\_case (0)
@@ -331,7 +335,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "tang_nano_9k_case"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -341,7 +345,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "tang_primer_20k_case"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -351,7 +355,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "test_vrc_sabax"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -361,7 +365,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "text-watermark-sample"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -371,19 +375,19 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "tig"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-### typedsolid (5)
+### typedsolid (3)
 
 ```mermaid
 xychart-beta
     title "typedsolid"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 2
-    bar [2, 2, 0, 0, 0, 0, 1, 0]
+    bar [2, 0, 0, 0, 0, 1, 0, 0]
 ```
 
 ### variscite (3)
@@ -391,9 +395,9 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "variscite"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 2
-    bar [0, 0, 0, 0, 0, 1, 0, 2]
+    bar [0, 0, 0, 0, 1, 0, 2, 0]
 ```
 
 ### vivado-container-suite (0)
@@ -401,7 +405,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "vivado-container-suite"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -411,7 +415,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "vr-dummy-headset"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -421,7 +425,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "vrc_sabaaccessory"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -431,9 +435,9 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "vrc_sabaprops"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
-    bar [0, 0, 0, 0, 0, 1, 0, 0]
+    bar [0, 0, 0, 0, 1, 0, 0, 0]
 ```
 
 ### vrc\_sabashader (0)
@@ -441,7 +445,7 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "vrc_sabashader"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
@@ -451,34 +455,49 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "vrc_sabatools"
-    x-axis [W43, W44, W45, W46, W47, W48, W49, W50]
+    x-axis [W44, W45, W46, W47, W48, W49, W50, W51]
     y-axis "commits" 0 --> 1
     bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
 ## items
 
-- **dependabot/cargo/graphics-1472c9d87f** PR118 open 08-26 .. 10-28, 1 commit  +27 -17
-  - title: build: bump wgpu from 30.0.0 to 30.0.1 in the graphics group across 1 directory
-  - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 15
 - **dependabot/cargo/log-0.4.34** PR119 merged 08-26 .. 12-13, 1 commit  +2 -2
   - title: build: bump log from 0.4.33 to 0.4.34
+  - types: build 1 \| paths: . \| comments 0
+- **dependabot/cargo/graphics-1472c9d87f** PR118 merged 08-26 .. 12-14, 1 commit  +27 -17
+  - title: build: bump wgpu from 30.0.0 to 30.0.1 in the graphics group across 1 directory
+  - types: build 1 \| paths: . \| comments 0
+- **dependabot/github\_actions/softprops/action-gh-release-3.0.3** PR125 merged 09-02 .. 12-14, 1 commit  +1 -1
+  - title: ci: bump softprops/action-gh-release from 3.0.2 to 3.0.3
+  - types: ci 1 \| paths: .github/workflows \| comments 0
+- **dependabot/cargo/clap-4.6.7** PR132 merged 09-23 .. 12-14, 1 commit  +6 -6
+  - title: build: bump clap from 4.6.6 to 4.6.7
   - types: build 1 \| paths: . \| comments 0
 - **dependabot/cargo/thiserror-2.0.21** PR140 merged 09-30 .. 12-13, 1 commit  +22 -22
   - title: build: bump thiserror from 2.0.20 to 2.0.21
   - types: build 1 \| paths: . \| comments 0
+- **docs/clarify-technical-prose-20261013** PR148 open 10-13 .. 12-14, 3 commits  +30897 -2304
+  - title: docs: clarify technical wording and remove unsupported comparisons
+  - types: docs 2, other 1 \| paths: crates/deco-encoding, crates/deco-term, crates/deco-tui \| comments 1 \| ahead 3 / behind 0
 - **dependabot/github\_actions/dtolnay/rust-toolchain-e2a55d2ffb04f378e9626c28d38b36d230d1e12f** PR154 merged 10-14 .. 12-13, 1 commit  +10 -10
   - title: ci: bump dtolnay/rust-toolchain from 6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 to e2a55d2ffb04f378e9626c28d38b36d230d1e12f
   - types: ci 1 \| paths: .github/workflows \| comments 0
-- **claude/deco-opus-readability-htotz8** PR156 merged 10-16 .. 10-22, 3 commits  +15629 -52
-  - title: feat: files.encoding with an in-house WHATWG implementation
-  - types: build 1, feat 1, fix 1 \| paths: crates/deco-encoding, crates/deco-tui, crates/deco-e2e \| comments 6
+- **dependabot/github\_actions/actions/upload-artifact-7.0.2** PR151 merged 10-14 .. 12-14, 1 commit  +1 -1
+  - title: ci: bump actions/upload-artifact from 7.0.1 to 7.0.2
+  - types: ci 1 \| paths: .github/workflows \| comments 0
+- **dependabot/github\_actions/actions/setup-node-7.1.0** PR152 merged 10-14 .. 12-14, 1 commit  +1 -1
+  - title: ci: bump actions/setup-node from 7.0.0 to 7.1.0
+  - types: ci 1 \| paths: .github/workflows \| comments 0
+- **dependabot/github\_actions/actions/download-artifact-8.0.2** PR153 merged 10-14 .. 12-14, 1 commit  +1 -1
+  - title: ci: bump actions/download-artifact from 8.0.1 to 8.0.2
+  - types: ci 1 \| paths: .github/workflows \| comments 0
 - **claude/deco-opus-readability-htotz8** PR157 merged 10-26 .. 10-28, 5 commits  +2147 -384
   - title: feat: encoding commands, remote tree changes, terminals, incremental LSP sync
   - types: feat 4, fix 1 \| paths: crates/deco-editor, crates/deco-remote, crates/deco-tui \| comments 5
-- **claude/deco-opus-readability-htotz8** PR158 open 10-30 .. 12-12, 15 commits  +5438 -1893
+- **claude/deco-opus-readability-htotz8** PR158 merged 10-30 .. 12-14, 15 commits  +5438 -1893
   - title: feat: GPU frontend on the shared renderer, and the mouse in both frontends
-  - types: fix 8, chore 3, feat 2, ci 1, test 1 \| paths: crates/deco-gui, xtask/src, crates/deco-tui \| comments 11 \| ahead 15 / behind 8
+  - types: fix 8, chore 3, feat 2, ci 1, test 1 \| paths: crates/deco-gui, xtask/src, crates/deco-tui \| comments 11
 - **ci/drop-scheduled-run** PR159 merged 12-11 .. 12-12, 2 commits  +82 -102
   - title: ci: stop the daily scheduled run
   - types: ci 1, other 1 \| paths: .github/workflows, crates/deco-e2e, crates/deco-lsp \| comments 1
@@ -494,12 +513,9 @@ xychart-beta
 - **fix/deny-advisories** PR163 merged 12-12 .. 12-13, 1 commit  +30 -30
   - title: build: fix rustsec advisories and yanked crates
   - types: build 1 \| paths: . \| comments 0
-- **ccr-41a4c240-oompxw** PR7 merged 10-15 .. 10-20, 6 commits  +489 -146
-  - title: feat: composite actions for report generation in a separate repository (stage 7)
-  - types: ci 2, build 1, docs 1, refactor 1, test 1 \| paths: .github/workflows, scripts, docs \| comments 3
-- **ccr-41a4c240-oompxw** PR9 closed 10-20 .. 10-22, 2 commits  +65 -12
-  - title: fix: skip branches without a common ancestor instead of failing
-  - types: fix 2 \| paths: src/devtrend, tests, tests/fixtures \| comments 5
+- **build/flate2-1.1.11** PR164 open 12-14 .. 12-14, 1 commit  +4 -4
+  - title: build: bump flate2 from 1.1.9 to 1.1.11
+  - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 0
 - **fix/unrelated-github-histories** PR8 merged 10-20 .. 10-26, 2 commits  +367 -21
   - title: fix: continue collection when Git histories are unrelated
   - types: fix 2 \| paths: tests, src/devtrend, tests/fixtures \| comments 2
@@ -509,15 +525,15 @@ xychart-beta
 - **fix/mobile-user-select-overflow** PR11 merged 12-13 .. 12-13, 1 commit  +12 -2
   - title: fix(render): keep the contributor select within narrow screens
   - types: fix 1 \| paths: tests, src/devtrend, tests/expected \| comments 0
+- **fix/author-link-and-count-units** PR12 merged 12-13 .. 12-14, 2 commits  +260 -112
+  - title: fix: link only GitHub logins as authors and use singular units for one
+  - types: fix 2 \| paths: src/devtrend, tests, tests/expected \| comments 0
 - **ccr-41a4c240-oompxw** PR1 merged 10-22 .. 10-26, 2 commits  +172 -6
   - title: ci: publish the public dev-trend report with GitHub Pages
   - types: ci 2 \| paths: ., .github/workflows, docs \| comments 4
 - **ci/update-dev-trend-pin** PR2 merged 12-13 .. 12-13, 1 commit  +5 -8
   - title: ci: update pinned dev-trend actions to main (PR \#11)
   - types: ci 1 \| paths: .github/workflows, . \| comments 0
-- **claude/pr1-continuation-amv60m** PR48 merged 10-15 .. 10-20, 2 commits  +27 -1
-  - title: feat(home): add the agent home target for tidyy sandbox containers
-  - types: docs 1, feat 1 \| paths: docs, . \| comments 4
 - **claude/pr1-continuation-amv60m** PR49 merged 10-20 .. 11-29, 1 commit  +1 -1
   - title: docs(home): note that replacing the agent volume discards agent state
   - types: docs 1 \| paths: docs \| comments 1
@@ -608,27 +624,30 @@ xychart-beta
 - **feat/enable-pcscd** PR20 merged 12-12 .. 12-12, 1 commit  +9 -4
   - title: feat(base): YubiKey 向けに pcscd サービスを有効化する
   - types: feat 1 \| paths: modules/nixos \| comments 0
-- **feat/pcsclite-delegate** PR21 open 12-13 .. 12-13, 1 commit  +5 -0
+- **feat/pcsclite-delegate** PR21 merged 12-13 .. 12-13, 2 commits  +6 -3
   - title: feat(base): Flake devShell 向けに LIBPCSCLITE\_DELEGATE を設定する
-  - types: feat 1 \| paths: modules/nixos \| comments 0 \| ahead 1 / behind 0
-- **ccr-44dc0b6e-df7haj** PR10 merged 10-20 .. 10-20, 2 commits  +739 -25
-  - title: feat: add the CMF Watch 3 Pro charging dock
-  - types: feat 2 \| paths: cmf-watch-3-pro-charging-dock, scripts, . \| comments 1
-- **fix/cmf-watch-dock-fit** PR11 merged 10-24 .. 10-24, 2 commits  +184 -186
-  - title: fix(cmf-watch-3-pro-charging-dock): fit the dock to the measured watch back, head and crown
-  - types: fix 2 \| paths: cmf-watch-3-pro-charging-dock, . \| comments 2
+  - types: docs 1, feat 1 \| paths: modules/nixos \| comments 0
+- **flatpak-apps** PR22 merged 12-13 .. 12-13, 1 commit  +98 -22
+  - title: feat(gaming): Flatpak 版 Steam の宣言的導入と権限 override 強化を追加する
+  - types: feat 1 \| paths: modules/nixos, docs \| comments 0
+- **fix/orca-secret-tool** PR23 merged 12-13 .. 12-13, 1 commit  +7 -1
+  - title: fix(orca): Antigravity 使用率取得のため PATH に secret-tool を追加する
+  - types: fix 1 \| paths: pkgs \| comments 0
+- **orca-permission** PR24 merged 12-13 .. 12-13, 1 commit  +7 -0
+  - title: fix(orca): 初回移行時の YOLO 引数・環境変数の自動注入を抑止する
+  - types: fix 1 \| paths: modules/home \| comments 0
+- **feat/remote-provision** PR25 open 12-13 .. 12-13, 2 commits  +1408 -15
+  - title: feat(provision): 起動媒体と LAN 越しの導入コマンドで専用機を構築する
+  - types: feat 1, refactor 1 \| paths: pkgs/provision, tests/provision, docs \| comments 0 \| ahead 2 / behind 6
+- **test/provision-aarch64** PR26 open 12-14 .. 12-14, 2 commits  +249 -85
+  - title: test(provision): agentbox-pi と共通の構成を aarch64 の VM で通しで検証する
+  - types: refactor 1, test 1 \| paths: tests/provision, hosts/agentbox-pi, . \| comments 0 \| ahead 2 / behind 0
 - **ccr-47ebc950-w8bwz7** PR12 merged 10-24 .. 10-26, 3 commits  +16669 -4630
   - title: feat(slipper-stand): widen the holder sole slot and extend the upper-tier tongue (v0.4)
   - types: feat 2, other 1 \| paths: slipper-stand/output, cmf-watch-3-pro-charging-dock, slipper-stand/docs \| comments 1
 - **dependabot/uv/uv-059cbac841** PR13 open 11-29 .. 11-29, 1 commit  +24 -19
   - title: build(deps): bump the uv group across 1 directory with 2 updates
   - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 0
-- **claude/opus5-phrasing-cleanup-1w4uvj** PR117 merged 10-21 .. 10-22, 8 commits  +17279 -361
-  - title: feat(stage018): psABI toolchain (M2–M6): link and boot Linux 5.4 with our tools
-  - types: feat 4, docs 2, chore 1, fix 1 \| paths: stage018, tests/stage018, tools \| comments 11
-- **claude/opus5-phrasing-cleanup-1w4uvj** PR118 merged 10-22 .. 10-24, 7 commits  +3145 -88
-  - title: Stage 19 S1: npp1 preprocessor and the in-stone build plan
-  - types: fix 3, docs 2, feat 1, test 1 \| paths: stage019, tools, tests/stage019 \| comments 12
 - **claude/opus5-phrasing-cleanup-1w4uvj** PR119 merged 10-26 .. 10-28, 3 commits  +2655 -21
   - title: Stage 19 S2: ncc driver and kernel30
   - types: fix 2, feat 1 \| paths: stage019, tools, tests/stage019 \| comments 3
@@ -650,15 +669,12 @@ xychart-beta
 - **feat/stage019-s4-recipe** PR125 open 12-13 .. 12-13, 3 commits  +1792 -323
   - title: feat(stage019): sh6 のレシピの構文 (S4 第 2 段 b)
   - types: docs 1, feat 1, test 1 \| paths: stage019, tests/stage019, docs \| comments 0 \| ahead 3 / behind 0
+- **feat/stage019-s4-bc** PR126 open 12-14 .. 12-14, 3 commits  +3795 -5
+  - title: feat(stage019): add bc1 for timeconst.bc (S4 step 3)
+  - types: docs 1, feat 1, test 1 \| paths: stage019, tests/stage019, tools \| comments 0 \| ahead 3 / behind 0
 - **dependabot/pip/pip-11b375465a** PR2 open 11-29 .. 11-29, 1 commit  +1 -1
   - title: build(deps): bump pypdf from 6.10.0 to 6.21.4 in the pip group across 1 directory
   - types: build 1 \| paths: . \| comments 0 \| ahead 1 / behind 0
-- **claude/pr-nashi-code-kakunin-1s5kxw** PR29 merged 10-13 .. 10-21, 4 commits  +3499 -90
-  - title: feat(analysis): 部品ごとの線形弾性と定常熱伝導の voxel FEM (IR v13)
-  - types: docs 1, feat 1, fix 1, other 1 \| paths: crates/typedsolid-core, python/typedsolid, docs \| comments 3
-- **claude/pr-nashi-code-kakunin-1s5kxw** PR30 merged 10-21 .. 10-22, 1 commit  +432 -34
-  - title: feat(ir): 軸平行の辺に沿う丸み fillet (IR v14)
-  - types: feat 1 \| paths: crates/typedsolid-core, python/typedsolid, tests \| comments 1
 - **claude/pr-nashi-code-kakunin-1s5kxw** PR31 merged 10-22 .. 10-26, 2 commits  +1354 -55
   - title: feat(viewer): 解析の表面分布の色分け表示
   - types: feat 1, fix 1 \| paths: python/typedsolid, crates/typedsolid-core, crates/typedsolid-python \| comments 4
